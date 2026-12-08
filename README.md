@@ -18,7 +18,7 @@ It's one command:
 lamarck compare --base CLAUDE.md --candidate CLAUDE.new.md
 ```
 
-> **Status: research prototype.** The engine is complete and tested (138 tests). The measurements below come from free models on open-source repositories, not yet from customer pilots.
+> **Status: research prototype.** The engine is complete and tested (140 tests). The measurements below come from free models on open-source repositories, not yet from customer pilots.
 
 ---
 
@@ -153,7 +153,7 @@ Free tiers may log prompts. Don't send private code to them.
 ```bash
 .venv/Scripts/python -m pytest -q
 ```
-138 tests, all offline. Tests never see real credentials or `.env`. The simulated world in `src/lamarck/sim.py` exercises the engine deterministically.
+140 tests, all offline. Tests never see real credentials or `.env`. The simulated world in `src/lamarck/sim.py` exercises the engine deterministically.
 
 ## License
 [Apache License 2.0](LICENSE). You may use, modify and distribute Lamarck, including commercially, under its terms. Copyright and research credits are in [NOTICE.md](NOTICE.md).

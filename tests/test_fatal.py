@@ -238,3 +238,54 @@ def test_agent_env_drops_a_parent_claude_session_but_keeps_api_keys(monkeypatch)
     env = agent_env()
     assert "ANTHROPIC_AUTH_TOKEN" not in env and "ANTHROPIC_BASE_URL" not in env and "CLAUDECODE" not in env
     assert env["ANTHROPIC_API_KEY"] == "user-key"
+
+
+def _mined_task(tmp_path):
+    import subprocess
+
+    from lamarck.gitmine import MineConfig, mine_git_tasks
+
+    r = tmp_path / "repo"
+    r.mkdir()
+    for args in (["init", "-q"], ["config", "user.email", "t@e.com"], ["config", "user.name", "t"]):
+        subprocess.run(["git", "-C", str(r), *args], check=True)
+    (r / "a.py").write_text("x = 1\n")
+    subprocess.run(["git", "-C", str(r), "add", "."], check=True)
+    subprocess.run(["git", "-C", str(r), "commit", "-qm", "init"], check=True)
+    (r / "a.py").write_text("x = 2\n")
+    (r / "test_a.py").write_text("import a\nassert a.x == 2\n")
+    subprocess.run(["git", "-C", str(r), "add", "."], check=True)
+    subprocess.run(["git", "-C", str(r), "commit", "-qm", "x=2"], check=True)
+    return mine_git_tasks(r, MineConfig(test_cmd="{python} {tests}", heldout_fraction=0.0)).tasks[0]
+
+
+def test_claude_code_usage_limit_pauses_even_without_api_error_fields(tmp_path):
+    # a plan usage limit may not set api_error_status/terminal_reason; scoring it as FAIL would bias a study
+    import json as _json
+
+    from lamarck.evaluate import FatalRunError
+    from lamarck.targets.command import CommandTarget
+
+    task = _mined_task(tmp_path)
+    limit = {"type": "result", "is_error": True, "subtype": "success", "result": "Claude AI usage limit reached|1765000000",
+             "usage": {"input_tokens": 0, "output_tokens": 0}}
+    script = tmp_path / "fake_claude.py"
+    script.write_text(f"print({_json.dumps(_json.dumps(limit))})\n", encoding="utf-8")
+    with pytest.raises(FatalRunError, match="usage limit"):
+        CommandTarget(agent_cmd=f'{{python}} "{script.as_posix()}"').run(Harness({}), task, 0)
+    # a genuine agent failure after real work (e.g. out of turns) is still scored as a failure
+    turns = {"type": "result", "is_error": True, "subtype": "error_max_turns", "result": "",
+             "usage": {"input_tokens": 5000, "output_tokens": 300}}
+    script.write_text(f"print({_json.dumps(_json.dumps(turns))})\n", encoding="utf-8")
+    trial = CommandTarget(agent_cmd=f'{{python}} "{script.as_posix()}"').run(Harness({}), task, 0)
+    assert trial.error is None and not trial.passed and trial.tokens == 5300
+
+
+def test_wait_for_subscription_usage_limit_reset():
+    import argparse
+
+    from lamarck.cli import _wait_for
+
+    args = argparse.Namespace(wait=True, max_wait=12.0)
+    assert _wait_for(RuntimeError("Claude Code API error : Claude AI usage limit reached, resets at 5pm"), args) == 1800.0
+    assert _wait_for(RuntimeError("Claude Code API error : Failed to authenticate: this login reached its time limit"), args) is None

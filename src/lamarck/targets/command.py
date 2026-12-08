@@ -70,6 +70,7 @@ def claude_code_result(out: str) -> dict | None:
     return None
 
 
+_LIMIT_TEXT = re.compile(r"usage limit|limit reached|rate limit|quota|overloaded|credit balance|authenticat|log ?in\b", re.IGNORECASE)
 _TOKENS = re.compile(r"^LAMARCK_TOKENS=(\d+)\s*$", flags=re.MULTILINE)
 
 
@@ -136,10 +137,14 @@ class CommandTarget:
             if cc is not None:
                 # e.g. 401 bad login, "Not logged in" (no status, terminal_reason api_error), 429, 529 overloaded:
                 # the model was never reached, so this is never the agent failing the task
-                if cc.get("is_error") and (cc.get("api_error_status") or cc.get("terminal_reason") == "api_error"):
-                    raise FatalRunError(f"Claude Code API error {cc.get('api_error_status') or ''}: {str(cc.get('result'))[:200]}")
                 u = cc.get("usage") or {}
                 tokens = sum(int(u.get(k) or 0) for k in ("input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"))
+                # An error before any model tokens were spent, or one that reads like a limit or login problem, means
+                # the model was never really reached. Plan usage limits may not set the API-error fields, and a
+                # scored FAIL there would silently bias a study (the showcase-1 failure mode).
+                if cc.get("is_error") and (cc.get("api_error_status") or cc.get("terminal_reason") == "api_error" or tokens == 0
+                                           or _LIMIT_TEXT.search(str(cc.get("result") or ""))):
+                    raise FatalRunError(f"Claude Code API error {cc.get('api_error_status') or ''}: {str(cc.get('result'))[:200]}")
                 models = sorted((cc.get("modelUsage") or {}).keys())  # what really answered (a gateway may swap models)
             v = verify(task, out, workdir=wd)
             trace = f"AGENT OUTPUT (tail):\n{out[-3000:]}\n\nAGENT STDERR (tail):\n{err[-1000:]}\n\nVERIFIER: {v.detail or 'PASS'}"
