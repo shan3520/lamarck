@@ -26,3 +26,17 @@ Claude Code with Sonnet 5.5 solved 79 of 80 attempts on 40 tasks from recent rea
 ## Known limits
 - **Small tasks.** 40 tasks with given tests from three Python libraries. A tie here doesn't mean Haiku matches Sonnet on harder work.
 - **Internet access.** The agent has internet access in both arms. See the calibration write-up for one attempt that used released library code.
+
+## Amendment 2: Haiku with the advisor off (registered 2026-12-08, before any attempt of this arm)
+**Why:** the first run was [INCONCLUSIVE](2026-12-08-sonnet-vs-haiku.md). In 13 of 80 Haiku attempts, Opus 5.5 answered part of the work, most likely through Claude Code's advisor tool.
+
+**What changes:** only the candidate agent. `agents/claude-code-haiku-no-advisor.json` is the same command plus `--settings "{\"advisorModel\":\"\"}"`, which turns the advisor off for that run only. The user's own settings are not changed.
+- **Checked beforehand:** a one-question canary asked Haiku to consult its advisor.
+  - Without the setting, the answer came from `claude-haiku-5-5` and `claude-opus-5-5`.
+  - With it, only `claude-haiku-5-5` answered, and the agent said it had no advisor tool.
+
+**Base:** Sonnet's same 80 attempts, reused again. None of them called another model.
+
+**Output:** a new directory, `compares/sonnet-vs-haiku-solo`, so that none of the first run's attempts are reused.
+
+**Verdict rule and reporting:** unchanged. `noise_mult` is 1.0, and any second answering model makes the result INCONCLUSIVE.
