@@ -1,0 +1,16 @@
+{
+  "harness_dir": "variants/baseline",
+  "tasks": "tasks.recent-pool.json",
+  "target": {
+    "type": "command",
+    "harness_file": "CLAUDE.md",
+    "timeout": 3600,
+    "agent_cmd": "claude -p --model sonnet --output-format json --permission-mode acceptEdits --allowedTools Bash PowerShell --strict-mcp-config --no-session-persistence < {prompt_file}"
+  },
+  "evolve": {
+    "workers": 2
+  },
+  "gate": {
+    "noise_mult": 1.0
+  }
+}
