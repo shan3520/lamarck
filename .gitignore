@@ -11,3 +11,6 @@ runs/
 examples/real-repo/repos/
 *.trials.jsonl
 trials-*.jsonl
+examples/claude-md-study/repos/
+examples/claude-md-study/*.log
+examples/claude-md-study/.taskenv/

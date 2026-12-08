@@ -98,3 +98,22 @@ def test_validate_keeps_fail_to_pass_and_drops_already_passing(repo):
     assert [t.id for t in kept.tasks] == [task.id]
     notes = {v.task_id: v.note for v in results}
     assert "already pass" in notes["git-already"] and "do not pass" in notes["git-broken"]
+
+
+def test_validate_drops_flaky_task(repo, monkeypatch):
+    """A test that passes with the real fix only some of the time is dropped, not kept on a lucky pass."""
+    import lamarck.tasks as tasks_mod
+    from lamarck.gitmine import validate_task
+    from lamarck.tasks import Verdict
+
+    task = mine_git_tasks(repo, MineConfig(test_cmd=f'"{sys.executable}" {{tests}}', heldout_fraction=0.0)).tasks[0]
+    assert validate_task(task).ok  # the honest task passes all repeats
+    results = iter([False, True, False])  # fails before the fix; passes once after it; then fails
+    monkeypatch.setattr(tasks_mod, "verify", lambda *a, **k: Verdict(next(results), score=0.0, detail=""))
+    v = validate_task(task, repeats=3)
+    assert not v.ok and "flaky" in v.note
+
+
+def test_mine_since_skips_older_commits(repo):
+    cfg = MineConfig(test_cmd=f'"{sys.executable}" {{tests}}', heldout_fraction=0.0, since="2090-01-01")
+    assert mine_git_tasks(repo, cfg).tasks == []

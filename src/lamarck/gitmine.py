@@ -52,12 +52,14 @@ class MineConfig:
     heldout_fraction: float = 0.3
     test_globs: tuple[str, ...] = DEFAULT_TEST_GLOBS
     max_files_changed: int = 15
+    since: str | None = None  # only commits after this date (e.g. "2026-07-01"): newer than the model's training data
 
 
 def mine_git_tasks(repo: str | Path, cfg: MineConfig | None = None) -> TaskSuite:
     cfg = cfg or MineConfig()
     repo = Path(repo).resolve()
-    log = _git(repo, "log", "--no-merges", f"-n{cfg.max_commits}", "--format=%H%x1f%P%x1f%s%x1f%b%x1e")
+    since = [f"--since={cfg.since}"] if cfg.since else []
+    log = _git(repo, "log", "--no-merges", f"-n{cfg.max_commits}", *since, "--format=%H%x1f%P%x1f%s%x1f%b%x1e")
     tasks: list[Task] = []
     for rec in log.split("\x1e"):
         rec = rec.strip("\n")
@@ -113,9 +115,11 @@ class Validation:
     note: str = ""
 
 
-def validate_task(task: Task, max_seconds: float = 120.0) -> Validation:
+def validate_task(task: Task, max_seconds: float = 120.0, repeats: int = 3) -> Validation:
     """SWE-bench-style fail-to-pass check: the task's tests must FAIL on the base snapshot
-    (with the new tests written in) and PASS on the fixing commit."""
+    (with the new tests written in) and PASS on the fixing commit, every one of `repeats` times.
+    The repeats catch flaky tests: a more-itertools test with a random zero denominator failed ~40% of runs
+    whatever the code did, and a single lucky pass had let it into the task pool."""
     import shutil
     import tempfile
     import time
@@ -125,6 +129,7 @@ def validate_task(task: Task, max_seconds: float = 120.0) -> Validation:
 
     meta = task.meta
     tmp = Path(tempfile.mkdtemp(prefix="lamarck-validate-"))
+    runs_after = 0
     try:
         before = materialize(meta["repo"], meta["base"], tmp / "before", meta["commit"], meta.get("test_files", []))
         fails_before = not verify(task, "", workdir=before, timeout=int(max_seconds) + 30).passed
@@ -132,10 +137,16 @@ def validate_task(task: Task, max_seconds: float = 120.0) -> Validation:
         t0 = time.monotonic()
         passes_after = verify(task, "", workdir=after, timeout=int(max_seconds) + 30).passed
         secs = time.monotonic() - t0
+        runs_after = 1
+        while passes_after and runs_after < repeats:
+            passes_after = verify(task, "", workdir=after, timeout=int(max_seconds) + 30).passed
+            runs_after += 1
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     note = ""
-    if not passes_after:
+    if not passes_after and runs_after > 1:
+        note = f"flaky: tests passed with the real fix, then failed on run {runs_after} of {repeats}"
+    elif not passes_after:
         note = "tests do not pass even with the real fix (environment or dependencies?)"
     elif not fails_before:
         note = "tests already pass before the fix (nothing to do)"
@@ -144,10 +155,10 @@ def validate_task(task: Task, max_seconds: float = 120.0) -> Validation:
     return Validation(task.id, fails_before and passes_after and secs <= max_seconds, fails_before, passes_after, secs, note)
 
 
-def validate_suite(suite: TaskSuite, max_seconds: float = 120.0, log=print) -> tuple[TaskSuite, list[Validation]]:
+def validate_suite(suite: TaskSuite, max_seconds: float = 120.0, log=print, repeats: int = 3) -> tuple[TaskSuite, list[Validation]]:
     results = []
     for t in suite.tasks:
-        v = validate_task(t, max_seconds)
+        v = validate_task(t, max_seconds, repeats)
         results.append(v)
         if log:
             log(f"  {'OK  ' if v.ok else 'DROP'} {t.id} ({v.seconds:.1f}s) {v.note}")

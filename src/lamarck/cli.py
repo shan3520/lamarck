@@ -137,7 +137,8 @@ def cmd_init(args) -> int:
 
 
 def cmd_mine_git(args) -> int:
-    cfg = MineConfig(test_cmd=args.test_cmd, max_commits=args.max_commits, max_tasks=args.max_tasks, heldout_fraction=args.heldout)
+    cfg = MineConfig(test_cmd=args.test_cmd, max_commits=args.max_commits, max_tasks=args.max_tasks, heldout_fraction=args.heldout,
+                    since=args.since)
     suite = mine_git_tasks(args.repo, cfg)
     suite.save(args.out)
     print(f"Mined {len(suite.tasks)} tasks ({len(suite.train())} train / {len(suite.heldout())} held-out) -> {args.out}")
@@ -149,7 +150,7 @@ def cmd_mine_git(args) -> int:
 def cmd_validate(args) -> int:
     suite = TaskSuite.load(args.tasks)
     print(f"Validating {len(suite.tasks)} tasks (fail before fix, pass after fix)...")
-    kept, _ = validate_suite(suite, args.max_seconds)
+    kept, _ = validate_suite(suite, args.max_seconds, repeats=args.repeats)
     if args.heldout is not None:
         kept = kept.assign_splits(args.heldout)
     kept.save(args.out)
@@ -506,12 +507,14 @@ def main(argv: list[str] | None = None) -> int:
     m.add_argument("--max-commits", type=int, default=300)
     m.add_argument("--max-tasks", type=int, default=60)
     m.add_argument("--heldout", type=float, default=0.3)
+    m.add_argument("--since", help="only commits after this date, e.g. 2026-07-01 (newer than the model's training data, so it can't remember the fix)")
     m.set_defaults(fn=cmd_mine_git)
 
     v = sub.add_parser("validate-tasks", help="keep only tasks whose tests fail before the fix and pass after it")
     v.add_argument("tasks")
     v.add_argument("--out", required=True)
     v.add_argument("--max-seconds", type=float, default=120.0, help="drop tasks whose tests take longer than this")
+    v.add_argument("--repeats", type=int, default=3, help="run the tests this many times with the real fix; drop tasks that fail any run (flaky)")
     v.add_argument("--heldout", type=float, default=None, help="re-assign the train/held-out split with this held-out fraction")
     v.set_defaults(fn=cmd_validate)
 

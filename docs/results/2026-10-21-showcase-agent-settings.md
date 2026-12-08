@@ -27,7 +27,7 @@
 | Tokens per solved task | ~159k | ~196k (+23%) |
 | Technical failures | 0 / 64 | 0 / 64 |
 
-- **Spread across tasks:** 11 of 16 tasks improved, 2 got slightly worse, 3 were unchanged (2 of those never solved by either). Several tasks went from 0/4 to 4/4.
+- **Spread across tasks:** 11 of 16 tasks improved, 2 got slightly worse, 3 were unchanged (2 of those never solved by either). Several tasks went from 0/4 to 4/4. *Later finding (2026-12-08):* one of the two never-solved tasks, `git-6887a7bd5a`, has a test that fails at random ([details](2026-12-08-claude-code-calibration.md#the-broken-task)). It scored 0/4 on both sides, so the verdict is unchanged.
 - **Full report:** [2026-10-21-showcase2-compare-report.md](2026-10-21-showcase2-compare-report.md).
 
 ## Showcase 1 was invalid, and what it fixed
