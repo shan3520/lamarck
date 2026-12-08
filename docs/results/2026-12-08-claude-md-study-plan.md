@@ -71,3 +71,6 @@ Decision after the calibration above: **don't run the ceiling study. Move to tas
   - 10–15: all of them;
   - 6–9: all of them, plus 2-of-2 tasks in hash order up to 16, disclosed.
 - **Disclosed:** whenever's repository has an `AGENTS.md`, which is identical for every variant. The model's exact training cutoff isn't published; July 2026 was chosen to be after it as far as is known.
+
+## Outcome of amendment 1 (recorded 2026-12-08)
+Calibration on the recent pool: 39 tasks were solved 2 of 2, **1 was learnable** (`git-3bf1b93748`, cantools) and none were solved 0 of 2. There were 0 technical failures across 80 attempts. That is fewer than 6 learnable tasks, so under the stopping rule **the tips study is not run**. The calibration results are published in [2026-12-08-claude-code-calibration.md](2026-12-08-claude-code-calibration.md).

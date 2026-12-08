@@ -1,0 +1,322 @@
+[
+  {
+    "task_id": "git-5920f7cd81",
+    "rate": 1.0,
+    "k": 2,
+    "zone": "solved",
+    "split": "train",
+    "errors": 0
+  },
+  {
+    "task_id": "git-a1ec36bd78",
+    "rate": 1.0,
+    "k": 2,
+    "zone": "solved",
+    "split": "train",
+    "errors": 0
+  },
+  {
+    "task_id": "git-e4027f7fd7",
+    "rate": 1.0,
+    "k": 2,
+    "zone": "solved",
+    "split": "train",
+    "errors": 0
+  },
+  {
+    "task_id": "git-18ff77d0b1",
+    "rate": 1.0,
+    "k": 2,
+    "zone": "solved",
+    "split": "train",
+    "errors": 0
+  },
+  {
+    "task_id": "git-b1df3d7f1c",
+    "rate": 1.0,
+    "k": 2,
+    "zone": "solved",
+    "split": "train",
+    "errors": 0
+  },
+  {
+    "task_id": "git-e48ac98aa6",
+    "rate": 1.0,
+    "k": 2,
+    "zone": "solved",
+    "split": "train",
+    "errors": 0
+  },
+  {
+    "task_id": "git-7cf61495b1",
+    "rate": 1.0,
+    "k": 2,
+    "zone": "solved",
+    "split": "train",
+    "errors": 0
+  },
+  {
+    "task_id": "git-f06a9a2a18",
+    "rate": 1.0,
+    "k": 2,
+    "zone": "solved",
+    "split": "train",
+    "errors": 0
+  },
+  {
+    "task_id": "git-de5ca0cbc4",
+    "rate": 1.0,
+    "k": 2,
+    "zone": "solved",
+    "split": "train",
+    "errors": 0
+  },
+  {
+    "task_id": "git-04ff4000e3",
+    "rate": 1.0,
+    "k": 2,
+    "zone": "solved",
+    "split": "train",
+    "errors": 0
+  },
+  {
+    "task_id": "git-a3d0351f12",
+    "rate": 1.0,
+    "k": 2,
+    "zone": "solved",
+    "split": "train",
+    "errors": 0
+  },
+  {
+    "task_id": "git-3bf1b93748",
+    "rate": 0.5,
+    "k": 2,
+    "zone": "learnable",
+    "split": "train",
+    "errors": 0
+  },
+  {
+    "task_id": "git-3e1426a159",
+    "rate": 1.0,
+    "k": 2,
+    "zone": "solved",
+    "split": "train",
+    "errors": 0
+  },
+  {
+    "task_id": "git-e1835d95d9",
+    "rate": 1.0,
+    "k": 2,
+    "zone": "solved",
+    "split": "train",
+    "errors": 0
+  },
+  {
+    "task_id": "git-c22ad31a81",
+    "rate": 1.0,
+    "k": 2,
+    "zone": "solved",
+    "split": "train",
+    "errors": 0
+  },
+  {
+    "task_id": "git-5276912e88",
+    "rate": 1.0,
+    "k": 2,
+    "zone": "solved",
+    "split": "train",
+    "errors": 0
+  },
+  {
+    "task_id": "git-807559cc50",
+    "rate": 1.0,
+    "k": 2,
+    "zone": "solved",
+    "split": "train",
+    "errors": 0
+  },
+  {
+    "task_id": "git-0ac7e6f0cc",
+    "rate": 1.0,
+    "k": 2,
+    "zone": "solved",
+    "split": "train",
+    "errors": 0
+  },
+  {
+    "task_id": "git-3e65b953f4",
+    "rate": 1.0,
+    "k": 2,
+    "zone": "solved",
+    "split": "train",
+    "errors": 0
+  },
+  {
+    "task_id": "git-9eb96a1835",
+    "rate": 1.0,
+    "k": 2,
+    "zone": "solved",
+    "split": "train",
+    "errors": 0
+  },
+  {
+    "task_id": "git-4d20690df7",
+    "rate": 1.0,
+    "k": 2,
+    "zone": "solved",
+    "split": "train",
+    "errors": 0
+  },
+  {
+    "task_id": "git-fb3aca757d",
+    "rate": 1.0,
+    "k": 2,
+    "zone": "solved",
+    "split": "train",
+    "errors": 0
+  },
+  {
+    "task_id": "git-f9ac2e9253",
+    "rate": 1.0,
+    "k": 2,
+    "zone": "solved",
+    "split": "train",
+    "errors": 0
+  },
+  {
+    "task_id": "git-853637f7a8",
+    "rate": 1.0,
+    "k": 2,
+    "zone": "solved",
+    "split": "train",
+    "errors": 0
+  },
+  {
+    "task_id": "git-97a26a66e7",
+    "rate": 1.0,
+    "k": 2,
+    "zone": "solved",
+    "split": "train",
+    "errors": 0
+  },
+  {
+    "task_id": "git-2303b80aef",
+    "rate": 1.0,
+    "k": 2,
+    "zone": "solved",
+    "split": "train",
+    "errors": 0
+  },
+  {
+    "task_id": "git-ffec11cfb7",
+    "rate": 1.0,
+    "k": 2,
+    "zone": "solved",
+    "split": "train",
+    "errors": 0
+  },
+  {
+    "task_id": "git-adea475a61",
+    "rate": 1.0,
+    "k": 2,
+    "zone": "solved",
+    "split": "train",
+    "errors": 0
+  },
+  {
+    "task_id": "git-af0d6a0c1f",
+    "rate": 1.0,
+    "k": 2,
+    "zone": "solved",
+    "split": "train",
+    "errors": 0
+  },
+  {
+    "task_id": "git-5863064720",
+    "rate": 1.0,
+    "k": 2,
+    "zone": "solved",
+    "split": "train",
+    "errors": 0
+  },
+  {
+    "task_id": "git-569608e40f",
+    "rate": 1.0,
+    "k": 2,
+    "zone": "solved",
+    "split": "train",
+    "errors": 0
+  },
+  {
+    "task_id": "git-d6753a9f57",
+    "rate": 1.0,
+    "k": 2,
+    "zone": "solved",
+    "split": "train",
+    "errors": 0
+  },
+  {
+    "task_id": "git-2616dec795",
+    "rate": 1.0,
+    "k": 2,
+    "zone": "solved",
+    "split": "train",
+    "errors": 0
+  },
+  {
+    "task_id": "git-862944bc38",
+    "rate": 1.0,
+    "k": 2,
+    "zone": "solved",
+    "split": "train",
+    "errors": 0
+  },
+  {
+    "task_id": "git-cfcf5d7c7c",
+    "rate": 1.0,
+    "k": 2,
+    "zone": "solved",
+    "split": "train",
+    "errors": 0
+  },
+  {
+    "task_id": "git-9d624188ef",
+    "rate": 1.0,
+    "k": 2,
+    "zone": "solved",
+    "split": "train",
+    "errors": 0
+  },
+  {
+    "task_id": "git-93640a7dde",
+    "rate": 1.0,
+    "k": 2,
+    "zone": "solved",
+    "split": "train",
+    "errors": 0
+  },
+  {
+    "task_id": "git-588a14b897",
+    "rate": 1.0,
+    "k": 2,
+    "zone": "solved",
+    "split": "train",
+    "errors": 0
+  },
+  {
+    "task_id": "git-43d5d3331f",
+    "rate": 1.0,
+    "k": 2,
+    "zone": "solved",
+    "split": "train",
+    "errors": 0
+  },
+  {
+    "task_id": "git-cee9718949",
+    "rate": 1.0,
+    "k": 2,
+    "zone": "solved",
+    "split": "train",
+    "errors": 0
+  }
+]
