@@ -186,7 +186,7 @@ def _wait_for(exc: BaseException, args) -> float | None:
     hint = retry_hint(text)
     if hint is not None:
         return min(hint, args.max_wait * 3600)
-    if re.search(r"usage limit|limit reached|resets?\b|hit your .{0,20}limit|\b429\b", text, re.IGNORECASE):  # subscription windows reset in hours
+    if re.search(r"usage limit|limit reached|resets?\b|hit your .{0,20}limit", text, re.IGNORECASE):  # subscription windows reset in hours
         return min(1800.0, args.max_wait * 3600)
     if re.search(r"network|rate limit|quota|per-day|HTTP 429|HTTP 5\d\d|overloaded", text, re.IGNORECASE):
         return min(300.0, args.max_wait * 3600)
