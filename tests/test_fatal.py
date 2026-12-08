@@ -289,6 +289,8 @@ def test_wait_for_subscription_usage_limit_reset():
     args = argparse.Namespace(wait=True, max_wait=12.0)
     assert _wait_for(RuntimeError("Claude Code API error : Claude AI usage limit reached, resets at 5pm"), args) == 1800.0
     assert _wait_for(RuntimeError("Claude Code API error : Failed to authenticate: this login reached its time limit"), args) is None
+    # the wording seen on 2026-12-08, which used to pause the run instead of waiting
+    assert _wait_for(RuntimeError("Claude Code API error 429: You've hit your 5-hour limit · resets 4:30pm (Asia/Kolkata)"), args) == 1800.0
 
 
 def test_agent_env_keeps_a_setup_token_for_unattended_runs(monkeypatch):
