@@ -1,0 +1,1022 @@
+{
+  "tasks": [
+    {
+      "id": "git-5920f7cd81",
+      "prompt": "clarify internal gap/fold field naming\n\n\nImplement this change in the repository. These tests describe the expected behavior and must pass (do not modify them): tests/test_tz_posix.py\nRun them with: {python} -m pytest -q -o pythonpath=pysrc tests/test_tz_posix.py",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q -o pythonpath=pysrc tests/test_tz_posix.py"
+      },
+      "split": "train",
+      "tags": [
+        "git"
+      ],
+      "meta": {
+        "repo": "repos/whenever",
+        "base": "ec9673534621089ac8f98fbad670f61d1a1e1873",
+        "commit": "5920f7cd81e1d7d06738b38ad48e67c8cbd8be47",
+        "test_files": [
+          "tests/test_tz_posix.py"
+        ],
+        "src_files": [
+          "pysrc/whenever/_pywhenever.py",
+          "pysrc/whenever/_tz/ambiguity.py",
+          "pysrc/whenever/_tz/common.py",
+          "src/classes/instant.rs",
+          "src/classes/offset_datetime.rs",
+          "src/classes/plain_datetime.rs",
+          "src/classes/zoned_datetime.rs",
+          "src/common/ambiguity.rs",
+          "src/common/round.rs",
+          "src/docstrings.rs",
+          "src/pymodule/def.rs",
+          "src/tz/posix.rs",
+          "src/tz/store.rs",
+          "src/tz/tzif.rs"
+        ]
+      }
+    },
+    {
+      "id": "git-a1ec36bd78",
+      "prompt": "Give _FracTrim a __repr__ so format errors raise ValueError\n\nIn the pure-Python implementation, _FracTrim inherited _Field.__repr__, which\nreads self.pattern. _FracTrim never sets that instance attribute (pattern is a\nclass-only annotation), so rendering such a field inside an error message -\nduplicate-field detection or unsupported-field rejection - raised\nAttributeError: '_FracTrim' object has no attribute 'pattern' instead of the\nintended ValueError. The Rust extension already renders these correctly.\n\nAdd a __repr__ returning the field's letter repeated by its width (e.g. 'FFF'),\nmirroring the sibling _FracExact, so the error paths render and raise ValueError.\n\nImplement this change in the repository. These tests describe the expected behavior and must pass (do not modify them): tests/test_format_parse.py\nRun them with: {python} -m pytest -q -o pythonpath=pysrc tests/test_format_parse.py",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q -o pythonpath=pysrc tests/test_format_parse.py"
+      },
+      "split": "train",
+      "tags": [
+        "git"
+      ],
+      "meta": {
+        "repo": "repos/whenever",
+        "base": "1230fc00eb6487933c91f7e670a3d3c47d915302",
+        "commit": "a1ec36bd78231f960a6a2b16a4db0c8e17b661f1",
+        "test_files": [
+          "tests/test_format_parse.py"
+        ],
+        "src_files": [
+          "CHANGELOG.md",
+          "pysrc/whenever/_format.py"
+        ]
+      }
+    },
+    {
+      "id": "git-e4027f7fd7",
+      "prompt": "polish delta and partial types\n\n\nImplement this change in the repository. These tests describe the expected behavior and must pass (do not modify them): tests/test_itemized_delta.py, tests/test_year_month.py\nRun them with: {python} -m pytest -q -o pythonpath=pysrc tests/test_itemized_delta.py tests/test_year_month.py",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q -o pythonpath=pysrc tests/test_itemized_delta.py tests/test_year_month.py"
+      },
+      "split": "train",
+      "tags": [
+        "git"
+      ],
+      "meta": {
+        "repo": "repos/whenever",
+        "base": "901669c0cc07415fc6d0991e60da571ca59d1521",
+        "commit": "e4027f7fd73ef8fbc643a9c3f6de4c2c73f206ab",
+        "test_files": [
+          "tests/test_itemized_delta.py",
+          "tests/test_year_month.py"
+        ],
+        "src_files": [
+          "CHANGELOG.md",
+          "docs/adr/0005-one-subsecond-component.md",
+          "docs/design.md",
+          "docs/faq.md",
+          "docs/glossary.md",
+          "docs/guide/deltas.md",
+          "docs/guide/warnings.md",
+          "docs/llms-summaries.lock",
+          "docs/reference/deltas.md",
+          "docs/reference/partial-types.md",
+          "pysrc/whenever/_ideltas.py",
+          "pysrc/whenever/_shared.py",
+          "src/docstrings.rs"
+        ]
+      }
+    },
+    {
+      "id": "git-18ff77d0b1",
+      "prompt": "harden unpickling routines\n\n\nImplement this change in the repository. These tests describe the expected behavior and must pass (do not modify them): tests/test_pickle_compatibility.py\nRun them with: {python} -m pytest -q -o pythonpath=pysrc tests/test_pickle_compatibility.py",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q -o pythonpath=pysrc tests/test_pickle_compatibility.py"
+      },
+      "split": "train",
+      "tags": [
+        "git"
+      ],
+      "meta": {
+        "repo": "repos/whenever",
+        "base": "a3d0351f121b0494617a6fe1522a783ecf30d64e",
+        "commit": "18ff77d0b1fd234cab786b560dfdad98e585b75b",
+        "test_files": [
+          "tests/test_pickle_compatibility.py"
+        ],
+        "src_files": [
+          "pysrc/whenever/_pywhenever.py",
+          "src/classes/date_delta.rs",
+          "src/classes/datetime_delta.rs"
+        ]
+      }
+    },
+    {
+      "id": "git-b1df3d7f1c",
+      "prompt": "Reconcile zoned pickles with current timezone rules\n\n\nImplement this change in the repository. These tests describe the expected behavior and must pass (do not modify them): tests/test_pickle_compatibility.py\nRun them with: {python} -m pytest -q -o pythonpath=pysrc tests/test_pickle_compatibility.py",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q -o pythonpath=pysrc tests/test_pickle_compatibility.py"
+      },
+      "split": "train",
+      "tags": [
+        "git"
+      ],
+      "meta": {
+        "repo": "repos/whenever",
+        "base": "efddc58fb76f88e639e3e1f2169bd5155f320326",
+        "commit": "b1df3d7f1ce29d9f42ee6dea1eeca4aeb535d560",
+        "test_files": [
+          "tests/test_pickle_compatibility.py"
+        ],
+        "src_files": [
+          "pysrc/whenever/__init__.py",
+          "pysrc/whenever/_pywhenever.py"
+        ]
+      }
+    },
+    {
+      "id": "git-e48ac98aa6",
+      "prompt": "make ItemizedDelta and ItemizedDateDelta with the same components compare equal\n\n\nImplement this change in the repository. These tests describe the expected behavior and must pass (do not modify them): tests/test_itemized_date_delta.py, tests/test_itemized_delta.py, tests/test_value_semantics.py\nRun them with: {python} -m pytest -q -o pythonpath=pysrc tests/test_itemized_date_delta.py tests/test_itemized_delta.py tests/test_value_semantics.py",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q -o pythonpath=pysrc tests/test_itemized_date_delta.py tests/test_itemized_delta.py tests/test_value_semantics.py"
+      },
+      "split": "train",
+      "tags": [
+        "git"
+      ],
+      "meta": {
+        "repo": "repos/whenever",
+        "base": "cef337c9dc6218b07356e11f18500f44daf11962",
+        "commit": "e48ac98aa6bdd529dba057671e9689f6b3867935",
+        "test_files": [
+          "tests/test_itemized_date_delta.py",
+          "tests/test_itemized_delta.py",
+          "tests/test_value_semantics.py"
+        ],
+        "src_files": [
+          "CHANGELOG.md",
+          "docs/llms-summaries.lock",
+          "docs/reference/deltas.md",
+          "pysrc/whenever/_ideltas.py"
+        ]
+      }
+    },
+    {
+      "id": "git-7cf61495b1",
+      "prompt": "Finalize Python pattern grammar\n\n\nImplement this change in the repository. These tests describe the expected behavior and must pass (do not modify them): tests/test_format_parse.py\nRun them with: {python} -m pytest -q -o pythonpath=pysrc tests/test_format_parse.py",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q -o pythonpath=pysrc tests/test_format_parse.py"
+      },
+      "split": "train",
+      "tags": [
+        "git"
+      ],
+      "meta": {
+        "repo": "repos/whenever",
+        "base": "eab64da83237f23a8e1d4d245f68693f9b92960d",
+        "commit": "7cf61495b17dd0b6a2682ba731a07c96108b0054",
+        "test_files": [
+          "tests/test_format_parse.py"
+        ],
+        "src_files": [
+          "pysrc/whenever/_format.py",
+          "pysrc/whenever/_pywhenever.py"
+        ]
+      }
+    },
+    {
+      "id": "git-f06a9a2a18",
+      "prompt": "Fix rounding with an odd increment expanding one step early\n\nThe Rust threshold tables derive the half point with increment / 2, which\ntruncates for an odd increment, so a remainder strictly below half still\nrounded away from zero. The pure-Python half_ceil/half_floor have the same\ndefect through their (expanded -+ sign) adjustment. Compare against the\nhalf without dividing, as custom_round already does for the other modes.\n\nImplement this change in the repository. These tests describe the expected behavior and must pass (do not modify them): tests/test_time_delta.py\nRun them with: {python} -m pytest -q -o pythonpath=pysrc tests/test_time_delta.py",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q -o pythonpath=pysrc tests/test_time_delta.py"
+      },
+      "split": "train",
+      "tags": [
+        "git"
+      ],
+      "meta": {
+        "repo": "repos/whenever",
+        "base": "dbe0faf66872de090d18faedea3feb1ad1c15c05",
+        "commit": "f06a9a2a18593366c5ebb1f3b1e88ba6ecc95653",
+        "test_files": [
+          "tests/test_time_delta.py"
+        ],
+        "src_files": [
+          "CHANGELOG.md",
+          "pysrc/whenever/_math.py",
+          "src/domain/scalar.rs",
+          "src/domain/time_delta.rs"
+        ]
+      }
+    },
+    {
+      "id": "git-de5ca0cbc4",
+      "prompt": "Tighten optional-seconds patterns\n\n\nImplement this change in the repository. These tests describe the expected behavior and must pass (do not modify them): tests/test_format_parse.py\nRun them with: {python} -m pytest -q -o pythonpath=pysrc tests/test_format_parse.py",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q -o pythonpath=pysrc tests/test_format_parse.py"
+      },
+      "split": "train",
+      "tags": [
+        "git"
+      ],
+      "meta": {
+        "repo": "repos/whenever",
+        "base": "dcb12140060bac261700a130614a6eb5b34a6f47",
+        "commit": "de5ca0cbc48cda2331b18b7aa544cbf6e6424bfe",
+        "test_files": [
+          "tests/test_format_parse.py"
+        ],
+        "src_files": [
+          "CHANGELOG.md",
+          "docs/reference/pattern-format.md",
+          "pysrc/whenever/_format.py",
+          "src/common/pattern.rs"
+        ]
+      }
+    },
+    {
+      "id": "git-04ff4000e3",
+      "prompt": "Consolidate resolution, shift, and difference helpers; fix parse/subclass gaps\n\n\nImplement this change in the repository. These tests describe the expected behavior and must pass (do not modify them): tests/test_format_parse.py, tests/test_itemized_date_delta.py, tests/test_itemized_delta.py\nRun them with: {python} -m pytest -q -o pythonpath=pysrc tests/test_format_parse.py tests/test_itemized_date_delta.py tests/test_itemized_delta.py",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q -o pythonpath=pysrc tests/test_format_parse.py tests/test_itemized_date_delta.py tests/test_itemized_delta.py"
+      },
+      "split": "train",
+      "tags": [
+        "git"
+      ],
+      "meta": {
+        "repo": "repos/whenever",
+        "base": "a9049b7333fc56b3e9b41d42f7024a2c592dc061",
+        "commit": "04ff4000e351ebe2cdf7c9466ca3cfaf20176933",
+        "test_files": [
+          "tests/test_format_parse.py",
+          "tests/test_itemized_date_delta.py",
+          "tests/test_itemized_delta.py"
+        ],
+        "src_files": [
+          "CHANGELOG.md",
+          "pysrc/whenever/_common.py",
+          "pysrc/whenever/_format.py",
+          "pysrc/whenever/_ideltas.py",
+          "pysrc/whenever/_parse.py",
+          "pysrc/whenever/_pywhenever.py",
+          "pysrc/whenever/_shared.py",
+          "scripts/generate_docstrings.py",
+          "src/classes/instant.rs",
+          "src/docstrings.rs"
+        ]
+      }
+    },
+    {
+      "id": "git-a3d0351f12",
+      "prompt": "fix errors in CI\n\n\nImplement this change in the repository. These tests describe the expected behavior and must pass (do not modify them): tests/test_pickle_compatibility.py\nRun them with: {python} -m pytest -q -o pythonpath=pysrc tests/test_pickle_compatibility.py",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q -o pythonpath=pysrc tests/test_pickle_compatibility.py"
+      },
+      "split": "train",
+      "tags": [
+        "git"
+      ],
+      "meta": {
+        "repo": "repos/whenever",
+        "base": "d13c7510c96a11d78d165483ec07196059939bbf",
+        "commit": "a3d0351f121b0494617a6fe1522a783ecf30d64e",
+        "test_files": [
+          "tests/test_pickle_compatibility.py"
+        ],
+        "src_files": [
+          "pysrc/whenever/_pywhenever.py"
+        ]
+      }
+    },
+    {
+      "id": "git-3bf1b93748",
+      "prompt": "DBC: rename `dbc.py` to `dbc_loader.py` and outsource the writing code to `dbc_writer.py`\n\nSigned-off-by: Andreas Lauser <andreas.lauser@mercedes-benz.com>\nApproved-by: Alexander Walz <alexander.walz@mercedes-benz.com>\n\nImplement this change in the repository. These tests describe the expected behavior and must pass (do not modify them): tests/test_database.py\nRun them with: {python} -m pytest -q -o pythonpath=src tests/test_database.py",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q -o pythonpath=src tests/test_database.py"
+      },
+      "split": "train",
+      "tags": [
+        "git"
+      ],
+      "meta": {
+        "repo": "repos/cantools",
+        "base": "c2c0b0b02a2b9c7e173875a06538a296d280c315",
+        "commit": "3bf1b937488451db8894d34938c9eefcca66c22d",
+        "test_files": [
+          "tests/test_database.py"
+        ],
+        "src_files": [
+          "docs/conf.py",
+          "src/cantools/database/can/formats/dbc/__init__.py",
+          "src/cantools/database/can/formats/dbc/dbc.py",
+          "src/cantools/database/can/formats/dbc/dbc_loader.py",
+          "src/cantools/database/can/formats/dbc/dbc_specifics.py",
+          "src/cantools/database/can/formats/dbc/dbc_writer.py"
+        ]
+      }
+    },
+    {
+      "id": "git-3e1426a159",
+      "prompt": "fix: use raw Tester initial values when scaling is disabled\n\nSelect declared initial metadata in the same units consumed by the\nencoder. Retain a valid zero and raw wide-integer precision without an\ninverse floating conversion. Cover payloads, choices, floats and ordinary\nmissing-initial fallback controls.\n\nAI assistance: Codex prepared the implementation, tests and local checks.\n\nImplement this change in the repository. These tests describe the expected behavior and must pass (do not modify them): tests/test_tester.py\nRun them with: {python} -m pytest -q -o pythonpath=src tests/test_tester.py",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q -o pythonpath=src tests/test_tester.py"
+      },
+      "split": "train",
+      "tags": [
+        "git"
+      ],
+      "meta": {
+        "repo": "repos/cantools",
+        "base": "2e4bbb8dc4cdc1fbe244f1eb3262a7ad317830e8",
+        "commit": "3e1426a1597db1b772c77ff4e1e6c20706ac4ac6",
+        "test_files": [
+          "tests/test_tester.py"
+        ],
+        "src_files": [
+          "src/cantools/tester.py"
+        ]
+      }
+    },
+    {
+      "id": "git-e1835d95d9",
+      "prompt": "dbc: dump integer GenSigStartValue without a float suffix\n\nSince the type hints were added in 1fdc109, _dump_attributes() wraps\nSignal.raw_initial in float(), so an integer start value of 47 is\ndumped as 47.0. Many DBCs declare GenSigStartValue as INT, so loading\nand dumping such a DBC changes these lines and writes a float literal\nfor an INT attribute.\n\nThe attribute now uses the database's own GenSigStartValue definition,\nlike GenMsgCycleTime and SPN, and the value keeps its own type, as\nbefore 43.0.0.\n\nAll 133 databases in tests/files dump the same DBC text as before,\nexcept for 30 GenSigStartValue lines in 9 files (5 DBC, 4 ARXML).\n\nImplement this change in the repository. These tests describe the expected behavior and must pass (do not modify them): tests/test_database.py\nRun them with: {python} -m pytest -q -o pythonpath=src tests/test_database.py",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q -o pythonpath=src tests/test_database.py"
+      },
+      "split": "train",
+      "tags": [
+        "git"
+      ],
+      "meta": {
+        "repo": "repos/cantools",
+        "base": "3f407d8e76487208c376ec74411fb134bdf832c9",
+        "commit": "e1835d95d9c0e5fc206cff38c239be4d8580c4ae",
+        "test_files": [
+          "tests/test_database.py"
+        ],
+        "src_files": [
+          "src/cantools/database/can/formats/dbc/dbc_writer.py"
+        ]
+      }
+    },
+    {
+      "id": "git-c22ad31a81",
+      "prompt": "cdd: keep STRUCT data objects out of a DID with a DIDDATAREF\n\nSince #608 the loader adds SIMPLECOMPCONT/STRUCT/DATAOBJ to every\nDID. Control_Digital_IO in example-diddatarefs.cdd has a DIDDATAREF\nfor its control states and a STRUCT for its control enable mask, both\nwith the data objects IO_State and Pin_ID. The DID got four data\nobjects with duplicate names, could no longer be encoded or decoded,\nand test_datarefs failed.\n\nRead the STRUCT only when the DID has no DIDDATAREF, and add a test\nfor that case.\n\nImplement this change in the repository. These tests describe the expected behavior and must pass (do not modify them): tests/test_diagnostics_database.py\nRun them with: {python} -m pytest -q -o pythonpath=src tests/test_diagnostics_database.py",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q -o pythonpath=src tests/test_diagnostics_database.py"
+      },
+      "split": "train",
+      "tags": [
+        "git"
+      ],
+      "meta": {
+        "repo": "repos/cantools",
+        "base": "32db032da95eb4f27e3a02d0263e6c9c378480e4",
+        "commit": "c22ad31a81fd1e16062a651767f0903c68f5cfc4",
+        "test_files": [
+          "tests/test_diagnostics_database.py"
+        ],
+        "src_files": [
+          "src/cantools/database/diagnostics/formats/cdd.py"
+        ]
+      }
+    },
+    {
+      "id": "git-5276912e88",
+      "prompt": "formats: raise ParseError for input that cannot be loaded\n\n\nImplement this change in the repository. These tests describe the expected behavior and must pass (do not modify them): tests/test_database.py\nRun them with: {python} -m pytest -q -o pythonpath=src tests/test_database.py",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q -o pythonpath=src tests/test_database.py"
+      },
+      "split": "train",
+      "tags": [
+        "git"
+      ],
+      "meta": {
+        "repo": "repos/cantools",
+        "base": "a2a35a63aa82c6ce37015f4e7d8de1d8719770b2",
+        "commit": "5276912e885e83014d037026f65e1bcf9534bede",
+        "test_files": [
+          "tests/test_database.py"
+        ],
+        "src_files": [
+          "src/cantools/database/can/formats/arxml/__init__.py",
+          "src/cantools/database/can/formats/arxml/ecu_extract_loader.py",
+          "src/cantools/database/can/formats/arxml/system_loader.py",
+          "src/cantools/database/can/formats/arxml/utils.py",
+          "src/cantools/database/can/formats/dbc/dbc_loader.py",
+          "src/cantools/database/can/formats/kcd.py",
+          "src/cantools/database/can/formats/sym.py",
+          "src/cantools/database/can/formats/utils.py",
+          "src/cantools/database/diagnostics/formats/cdd.py"
+        ]
+      }
+    },
+    {
+      "id": "git-807559cc50",
+      "prompt": "sym: write a leading 0 for multiplexer ids that start with A-F\n\nA SYM hex number must start with a digit, so a multiplexer id of 10\nwritten as 'Ah' is read as a word and the dumped file cannot be loaded\nagain. Write it as '0Ah', the form already used for frame ids.\n\nImplement this change in the repository. These tests describe the expected behavior and must pass (do not modify them): tests/test_database.py\nRun them with: {python} -m pytest -q -o pythonpath=src tests/test_database.py",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q -o pythonpath=src tests/test_database.py"
+      },
+      "split": "train",
+      "tags": [
+        "git"
+      ],
+      "meta": {
+        "repo": "repos/cantools",
+        "base": "2aa9e80b463faf481ae26de13c7d4d3f50d83a08",
+        "commit": "807559cc505ce1d5e4130e7b7e26d6fb2470094b",
+        "test_files": [
+          "tests/test_database.py"
+        ],
+        "src_files": [
+          "src/cantools/database/can/formats/sym.py"
+        ]
+      }
+    },
+    {
+      "id": "git-0ac7e6f0cc",
+      "prompt": "Escape quoted display text in DBC serialization\n\n\nImplement this change in the repository. These tests describe the expected behavior and must pass (do not modify them): tests/test_dbc_display_text.py\nRun them with: {python} -m pytest -q -o pythonpath=src tests/test_dbc_display_text.py",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q -o pythonpath=src tests/test_dbc_display_text.py"
+      },
+      "split": "train",
+      "tags": [
+        "git"
+      ],
+      "meta": {
+        "repo": "repos/cantools",
+        "base": "3fcf1d1f013faffad13ff9b2425388df96dd734a",
+        "commit": "0ac7e6f0ccf93ae98f487caf632ad490187654d5",
+        "test_files": [
+          "tests/test_dbc_display_text.py"
+        ],
+        "src_files": [
+          "src/cantools/database/can/formats/dbc/dbc_writer.py"
+        ]
+      }
+    },
+    {
+      "id": "git-3e65b953f4",
+      "prompt": "logreader: accept candump remote frames that carry a DLC\n\n\nImplement this change in the repository. These tests describe the expected behavior and must pass (do not modify them): tests/test_logreader.py\nRun them with: {python} -m pytest -q -o pythonpath=src tests/test_logreader.py",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q -o pythonpath=src tests/test_logreader.py"
+      },
+      "split": "train",
+      "tags": [
+        "git"
+      ],
+      "meta": {
+        "repo": "repos/cantools",
+        "base": "28ba239c3045313acf82a0118ae330686aa03da4",
+        "commit": "3e65b953f4420744fa826ccfc7ba2ce7753286af",
+        "test_files": [
+          "tests/test_logreader.py"
+        ],
+        "src_files": [
+          "src/cantools/logreader.py"
+        ]
+      }
+    },
+    {
+      "id": "git-9eb96a1835",
+      "prompt": "arxml: report unsupported variants as NotImplementedError\n\n\nImplement this change in the repository. These tests describe the expected behavior and must pass (do not modify them): tests/test_database.py\nRun them with: {python} -m pytest -q -o pythonpath=src tests/test_database.py",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q -o pythonpath=src tests/test_database.py"
+      },
+      "split": "train",
+      "tags": [
+        "git"
+      ],
+      "meta": {
+        "repo": "repos/cantools",
+        "base": "5276912e885e83014d037026f65e1bcf9534bede",
+        "commit": "9eb96a18350b7a08d89cf99b8b2cfe7c44004ac7",
+        "test_files": [
+          "tests/test_database.py"
+        ],
+        "src_files": [
+          "src/cantools/database/can/formats/arxml/system_loader.py"
+        ]
+      }
+    },
+    {
+      "id": "git-4d20690df7",
+      "prompt": "sym: keep each definition of signals that share a name\n\nThe SYM writer put one definition per signal name in {SIGNALS} and made\nevery message refer to it. When messages had signals with the same name\nbut a different length, scaling, range, byte order or choices, all of them\nwere written with the first one's definition, so the file decoded wrongly.\n\nWrite such signals as Var= lines in their message instead, and give\ndiffering choices their own enum.\n\nImplement this change in the repository. These tests describe the expected behavior and must pass (do not modify them): tests/test_database.py\nRun them with: {python} -m pytest -q -o pythonpath=src tests/test_database.py",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q -o pythonpath=src tests/test_database.py"
+      },
+      "split": "train",
+      "tags": [
+        "git"
+      ],
+      "meta": {
+        "repo": "repos/cantools",
+        "base": "a2a35a63aa82c6ce37015f4e7d8de1d8719770b2",
+        "commit": "4d20690df71ae836c567dc9aab701a7313963307",
+        "test_files": [
+          "tests/test_database.py"
+        ],
+        "src_files": [
+          "src/cantools/database/can/formats/sym.py"
+        ]
+      }
+    },
+    {
+      "id": "git-fb3aca757d",
+      "prompt": "Read PCAN trace records from buses 10 through 16\n\n\nImplement this change in the repository. These tests describe the expected behavior and must pass (do not modify them): tests/test_logreader.py\nRun them with: {python} -m pytest -q -o pythonpath=src tests/test_logreader.py",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q -o pythonpath=src tests/test_logreader.py"
+      },
+      "split": "train",
+      "tags": [
+        "git"
+      ],
+      "meta": {
+        "repo": "repos/cantools",
+        "base": "a82b95fc5262ce489f12617f8dfed60248f92ceb",
+        "commit": "fb3aca757d59ab5de37a794140559ee9fb150782",
+        "test_files": [
+          "tests/test_logreader.py"
+        ],
+        "src_files": [
+          "src/cantools/logreader.py"
+        ]
+      }
+    },
+    {
+      "id": "git-f9ac2e9253",
+      "prompt": "fix(database): address metadata merge review and stage message updates\n\n\nImplement this change in the repository. These tests describe the expected behavior and must pass (do not modify them): tests/test_database_merge.py\nRun them with: {python} -m pytest -q -o pythonpath=src tests/test_database_merge.py",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q -o pythonpath=src tests/test_database_merge.py"
+      },
+      "split": "train",
+      "tags": [
+        "git"
+      ],
+      "meta": {
+        "repo": "repos/cantools",
+        "base": "333aedca8e0ca142807cb0d49834541329245332",
+        "commit": "f9ac2e9253ad2c10b379ab94839d564279734347",
+        "test_files": [
+          "tests/test_database_merge.py"
+        ],
+        "src_files": [
+          "src/cantools/database/can/database.py",
+          "src/cantools/database/can/formats/dbc/dbc_attribute.py",
+          "src/cantools/database/can/formats/dbc/dbc_attribute_definition.py",
+          "src/cantools/database/can/formats/dbc/dbc_specifics.py"
+        ]
+      }
+    },
+    {
+      "id": "git-853637f7a8",
+      "prompt": "Preserve KCD document descriptions as database comments\n\n\nImplement this change in the repository. These tests describe the expected behavior and must pass (do not modify them): tests/test_database.py\nRun them with: {python} -m pytest -q -o pythonpath=src tests/test_database.py",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q -o pythonpath=src tests/test_database.py"
+      },
+      "split": "train",
+      "tags": [
+        "git"
+      ],
+      "meta": {
+        "repo": "repos/cantools",
+        "base": "a82b95fc5262ce489f12617f8dfed60248f92ceb",
+        "commit": "853637f7a85e500bb3d6a33591a888ac20462e85",
+        "test_files": [
+          "tests/test_database.py"
+        ],
+        "src_files": [
+          "src/cantools/database/__init__.py",
+          "src/cantools/database/can/database.py",
+          "src/cantools/database/can/formats/kcd.py"
+        ]
+      }
+    },
+    {
+      "id": "git-97a26a66e7",
+      "prompt": "DBC: fall back to no frame format when VFrameFormat has no default\n\nget_message_frame_format only assigns frame_format inside the if/elif, so a\nVFrameFormat ENUM with no BA_DEF_DEF_ default and a message that does not set\nit returned an unbound local and failed the whole load with a misleading\nUnsupportedDatabaseFormatError. Start it as None, which is what the code\nalready means by no frame format.\n\nImplement this change in the repository. These tests describe the expected behavior and must pass (do not modify them): tests/test_database.py\nRun them with: {python} -m pytest -q -o pythonpath=src tests/test_database.py",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q -o pythonpath=src tests/test_database.py"
+      },
+      "split": "train",
+      "tags": [
+        "git"
+      ],
+      "meta": {
+        "repo": "repos/cantools",
+        "base": "8d884136f09f6feccdf243eb35d8da57720c2fe5",
+        "commit": "97a26a66e78101022f5cf41a453745bc5a0bbd1a",
+        "test_files": [
+          "tests/test_database.py"
+        ],
+        "src_files": [
+          "src/cantools/database/can/formats/dbc/dbc_loader.py"
+        ]
+      }
+    },
+    {
+      "id": "git-2303b80aef",
+      "prompt": ".transform() preserves check constraints, refs #762\n\n\nImplement this change in the repository. These tests describe the expected behavior and must pass (do not modify them): tests/test_mutator_transactions.py, tests/test_transform.py\nRun them with: {python} -m pytest -q tests/test_mutator_transactions.py tests/test_transform.py",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_mutator_transactions.py tests/test_transform.py"
+      },
+      "split": "train",
+      "tags": [
+        "git"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "3db0c57a3bc9d8468db430ebe0ffd0da213fdda3",
+        "commit": "2303b80aef69abe418636dc980c5350958d55411",
+        "test_files": [
+          "tests/test_mutator_transactions.py",
+          "tests/test_transform.py"
+        ],
+        "src_files": [
+          "docs/changelog.rst",
+          "docs/python-api.rst",
+          "sqlite_utils/create_table_parser.py",
+          "sqlite_utils/db.py"
+        ]
+      }
+    },
+    {
+      "id": "git-ffec11cfb7",
+      "prompt": "enable_wal() and disable_wal() refuse to run inside a transaction\n\nChanging the journal mode assigns conn.isolation_level, which\ncommits any open transaction as a side effect - silently breaking\nthe rollback guarantee of atomic() blocks and of user-managed\ntransactions. Both methods now raise RuntimeError if a transaction\nis open. Calling them when the database is already in the requested\nmode remains a no-op.\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01UnLnhsH25Nnv7LHhekUfPd\n\nImplement this change in the repository. These tests describe the expected behavior and must pass (do not modify them): tests/test_wal.py\nRun them with: {python} -m pytest -q tests/test_wal.py",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_wal.py"
+      },
+      "split": "train",
+      "tags": [
+        "git"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "d6753a9f57f3d58b89c40bbbebbbbea465a33327",
+        "commit": "ffec11cfb7875120e34d52d89dc5a06e79de0f9d",
+        "test_files": [
+          "tests/test_wal.py"
+        ],
+        "src_files": [
+          "docs/changelog.rst",
+          "docs/python-api.rst",
+          "sqlite_utils/db.py"
+        ]
+      }
+    },
+    {
+      "id": "git-adea475a61",
+      "prompt": "Remove View.enable_fts()\n\nThe method existed only to raise NotImplementedError, since\nfull-text search is not supported for views, and it showed up in\nthe generated API reference as a documented View method. Calling\nenable_fts() on a View now raises AttributeError like any other\nmissing method. The sqlite-utils enable-fts command uses db.table()\nand shows a clean error when pointed at a view instead of a\ntraceback.\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01UnLnhsH25Nnv7LHhekUfPd\n\nImplement this change in the repository. These tests describe the expected behavior and must pass (do not modify them): tests/test_fts.py\nRun them with: {python} -m pytest -q tests/test_fts.py",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_fts.py"
+      },
+      "split": "train",
+      "tags": [
+        "git"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "70055d74323f5a4d15d27f1d13b83590ade68258",
+        "commit": "adea475a618e94d037caf8cc17fec3a3537a58b3",
+        "test_files": [
+          "tests/test_fts.py"
+        ],
+        "src_files": [
+          "docs/changelog.rst",
+          "docs/upgrading.rst",
+          "sqlite_utils/cli.py",
+          "sqlite_utils/db.py"
+        ]
+      }
+    },
+    {
+      "id": "git-af0d6a0c1f",
+      "prompt": "Partial upsert of an existing row no longer fails on an omitted NOT NULL column (#971)\n\n* Fix partial upsert of existing row omitting a NOT NULL column\n\nThe native INSERT ... ON CONFLICT DO UPDATE path failed with\nIntegrityError when an upsert omitted a NOT NULL column without a\ndefault, because SQLite checks NOT NULL on the would-be inserted row\nbefore the conflict clause applies.\n\nWhen the target table has such columns missing from the statement,\nadd them to the INSERT column list filled by a scalar subquery against\nthe existing row, and leave them out of DO UPDATE SET. Existing rows\nkeep their value; a genuinely new row gets NULL from the subquery and\nstill fails the constraint. SQL for the common case is unchanged.\n\nCloses #878\n\n* Look up NOT NULL columns once per upsert_all() call, not per chunk\n\nImplement this change in the repository. These tests describe the expected behavior and must pass (do not modify them): tests/test_upsert.py\nRun them with: {python} -m pytest -q tests/test_upsert.py",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_upsert.py"
+      },
+      "split": "train",
+      "tags": [
+        "git"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "9d624188ef046b69872e708cc8dc3556e19fba26",
+        "commit": "af0d6a0c1fdd04cba37e60432bb1b93800fedc9a",
+        "test_files": [
+          "tests/test_upsert.py"
+        ],
+        "src_files": [
+          "sqlite_utils/db.py"
+        ]
+      }
+    },
+    {
+      "id": "git-5863064720",
+      "prompt": "Preserve one-shot column iterables in full-text search queries (#943)\n\n* Preserve one-shot column iterables in full-text search queries\n\n* Replace new test file with a single test in test_fts.py\n\nOne test in the existing FTS test file covers the fix: search() with an\niterator for columns= returns the selected columns.\n\nCo-authored-by: Pengyi Peng <pengpengyi92@users.noreply.github.com>\nCo-authored-by: Simon Willison <swillison@gmail.com>\n\nImplement this change in the repository. These tests describe the expected behavior and must pass (do not modify them): tests/test_fts.py\nRun them with: {python} -m pytest -q tests/test_fts.py",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_fts.py"
+      },
+      "split": "train",
+      "tags": [
+        "git"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "588a14b89746cc3e64d6d0b9d54699387ce3e03a",
+        "commit": "5863064720b6d0608ef0da85c259c342942b02cd",
+        "test_files": [
+          "tests/test_fts.py"
+        ],
+        "src_files": [
+          "sqlite_utils/db.py"
+        ]
+      }
+    },
+    {
+      "id": "git-569608e40f",
+      "prompt": "sqlite-utils insert --code option, closes #684\n\n\nImplement this change in the repository. These tests describe the expected behavior and must pass (do not modify them): tests/test_cli_insert.py\nRun them with: {python} -m pytest -q tests/test_cli_insert.py",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_cli_insert.py"
+      },
+      "split": "train",
+      "tags": [
+        "git"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "23a21c1d6bc8aa1c17a49b37181aadffd7abb8be",
+        "commit": "569608e40f28893262d727adadddbf3d077112da",
+        "test_files": [
+          "tests/test_cli_insert.py"
+        ],
+        "src_files": [
+          "docs/changelog.rst",
+          "docs/cli-reference.rst",
+          "docs/cli.rst",
+          "sqlite_utils/cli.py"
+        ]
+      }
+    },
+    {
+      "id": "git-d6753a9f57",
+      "prompt": "upsert() now requires a value for every primary key column\n\nA record missing a primary key value - or with None for one - can\nnever match an existing row, because a NULL primary key never\nsatisfies ON CONFLICT. Such records were previously inserted as\nbrand new rows (silently, for multi-record upsert_all calls) or\ntriggered a KeyError after the insert had already happened. Both\ncases, including upserting an empty record, now raise\nPrimaryKeyRequired before any SQL is executed.\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01UnLnhsH25Nnv7LHhekUfPd\n\nImplement this change in the repository. These tests describe the expected behavior and must pass (do not modify them): tests/test_upsert.py\nRun them with: {python} -m pytest -q tests/test_upsert.py",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_upsert.py"
+      },
+      "split": "train",
+      "tags": [
+        "git"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "286a87dba4b93c034614a1fe931fcf503b5e643d",
+        "commit": "d6753a9f57f3d58b89c40bbbebbbbea465a33327",
+        "test_files": [
+          "tests/test_upsert.py"
+        ],
+        "src_files": [
+          "docs/changelog.rst",
+          "docs/python-api.rst",
+          "sqlite_utils/db.py"
+        ]
+      }
+    },
+    {
+      "id": "git-2616dec795",
+      "prompt": ".extract() and .lookup() no longer extract null values, closes #186\n\n- table.extract() and the sqlite-utils extract command now skip rows\n  where every extracted column is null: the new foreign key column is\n  left null and no all-null record is added to the lookup table. Rows\n  with at least one non-null extracted column are extracted as before.\n- The extracts= option to insert() and friends keeps None values as\n  null instead of creating a lookup record for them - previously each\n  insert batch added a duplicate null row to the lookup table.\n- table.lookup() compares values using IS rather than = so lookup\n  values containing None match existing rows correctly, instead of\n  inserting a duplicate row on every call.\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n\nImplement this change in the repository. These tests describe the expected behavior and must pass (do not modify them): tests/test_extract.py, tests/test_extracts.py, tests/test_lookup.py\nRun them with: {python} -m pytest -q tests/test_extract.py tests/test_extracts.py tests/test_lookup.py",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_extract.py tests/test_extracts.py tests/test_lookup.py"
+      },
+      "split": "train",
+      "tags": [
+        "git"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "b8aa1368571b09f765af37783579224f74812bf3",
+        "commit": "2616dec7957a366da3260cf87eb79c78bae39d14",
+        "test_files": [
+          "tests/test_extract.py",
+          "tests/test_extracts.py",
+          "tests/test_lookup.py"
+        ],
+        "src_files": [
+          "docs/changelog.rst",
+          "docs/cli.rst",
+          "docs/python-api.rst",
+          "docs/upgrading.rst",
+          "sqlite_utils/db.py"
+        ]
+      }
+    },
+    {
+      "id": "git-862944bc38",
+      "prompt": "drop-table and drop-view now refuse to drop the wrong object type\n\ndrop-table on a view name silently dropped the view, and drop-view\non a table name silently dropped the table, because both used\ndb[name].drop() which dispatches on the actual object type. They\nnow use db.table() / db.view() and exit with an explanatory error\npointing at the correct command. --ignore still exits cleanly but\nno longer drops anything.\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01UnLnhsH25Nnv7LHhekUfPd\n\nImplement this change in the repository. These tests describe the expected behavior and must pass (do not modify them): tests/test_cli.py\nRun them with: {python} -m pytest -q tests/test_cli.py",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_cli.py"
+      },
+      "split": "train",
+      "tags": [
+        "git"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "d36639ed73a1e05e425dd3cfa666a389c9fa26d6",
+        "commit": "862944bc38381ea4cb23fe050e0481c4a7495447",
+        "test_files": [
+          "tests/test_cli.py"
+        ],
+        "src_files": [
+          "sqlite_utils/cli.py"
+        ]
+      }
+    },
+    {
+      "id": "git-cfcf5d7c7c",
+      "prompt": "Fix analyze_column() handling of columns containing nulls (#972)\n\ncount(distinct col) ignores nulls, which analyze_column() did not account for:\n\n- A column of nulls plus a single other value took the \"one distinct\n  value\" shortcut and reported that value with the total row count.\n  The shortcut now requires the column to contain no nulls.\n- Sorting most_common / least_common raised TypeError when a null (or\n  values of different types, e.g. int and str) tied on count. Ties are\n  now broken using SQLite's type ordering: null, numbers, text, blobs.\n- value_truncate turned a null into the string \"None\", making it\n  indistinguishable from the text \"None\" (including in --save output).\n  Nulls are now returned unchanged.\n- least_common was skipped when num_distinct <= common_limit even though\n  the null group made one more group than that, so a value could be\n  missing from both lists. The null group is now counted for that check.\n\nnum_distinct keeps its existing count(distinct) meaning, which excludes null.\n\nRefs #887\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\n\nImplement this change in the repository. These tests describe the expected behavior and must pass (do not modify them): tests/test_analyze_tables.py\nRun them with: {python} -m pytest -q tests/test_analyze_tables.py",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_analyze_tables.py"
+      },
+      "split": "train",
+      "tags": [
+        "git"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "1c271c36d72c3594e247978df5118d713efd9d68",
+        "commit": "cfcf5d7c7c32e50585deccc6ce7f24177ad13f1e",
+        "test_files": [
+          "tests/test_analyze_tables.py"
+        ],
+        "src_files": [
+          "sqlite_utils/db.py"
+        ]
+      }
+    },
+    {
+      "id": "git-9d624188ef",
+      "prompt": "upsert_all() no longer nulls out columns a record omits (#970)\n\n* upsert_all() no longer nulls out columns a record omits\n\nWhen records in a single upsert_all() batch supplied different keys,\nevery record was padded to the batch-wide column list with None and\nthe upsert assigned all of those columns, overwriting existing values\nwith NULL. The same happened across chunks, since all_columns\naccumulates columns seen in earlier chunks.\n\nUpserts in dict mode now split each chunk into consecutive runs of\nrecords that supply the same columns and emit one statement per run,\nso each record only assigns the columns it provided. Runs are\nconsecutive rather than globally grouped so records are still applied\nin order. Homogeneous batches still produce a single, unchanged\nstatement. The use_old_upsert / SQLite < 3.24 path likewise only\nUPDATEs the columns each record supplied.\n\nCloses #873\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\nImplement this change in the repository. These tests describe the expected behavior and must pass (do not modify them): tests/test_conversions.py, tests/test_upsert.py\nRun them with: {python} -m pytest -q tests/test_conversions.py tests/test_upsert.py",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_conversions.py tests/test_upsert.py"
+      },
+      "split": "train",
+      "tags": [
+        "git"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "8c3da23ae856055a67bb5325364e52fde8074ec4",
+        "commit": "9d624188ef046b69872e708cc8dc3556e19fba26",
+        "test_files": [
+          "tests/test_conversions.py",
+          "tests/test_upsert.py"
+        ],
+        "src_files": [
+          "sqlite_utils/db.py"
+        ]
+      }
+    },
+    {
+      "id": "git-93640a7dde",
+      "prompt": "migrate --list is read-only with legacy sqlite-migrate classes too\n\nThe docs promise --list will not create the database file or the\n_sqlite_migrations table, but legacy sqlite_migrate.Migrations classes\ncreate the table (in the legacy schema) from their pending()/applied()\nmethods. The listing now runs inside a transaction that is rolled back,\nkeeping --list read-only regardless of what the migration class does.\n\nRefs https://github.com/simonw/sqlite-utils/issues/769#issuecomment-4900034150\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n\nImplement this change in the repository. These tests describe the expected behavior and must pass (do not modify them): tests/test_cli_migrate.py\nRun them with: {python} -m pytest -q tests/test_cli_migrate.py",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_cli_migrate.py"
+      },
+      "split": "train",
+      "tags": [
+        "git"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "548a886ca1d2ba6c259676da2c8e00f022bacc2c",
+        "commit": "93640a7ddedf008036427a3e5bbd033d17cbe9df",
+        "test_files": [
+          "tests/test_cli_migrate.py"
+        ],
+        "src_files": [
+          "docs/changelog.rst",
+          "sqlite_utils/cli.py"
+        ]
+      }
+    },
+    {
+      "id": "git-588a14b897",
+      "prompt": "Escape table names when detecting full-text indexes (#931)\n\nFixes #930\n\nCo-authored-by: Claude Fable 5.2 <noreply@anthropic.com>\n\nImplement this change in the repository. These tests describe the expected behavior and must pass (do not modify them): tests/test_introspect.py, tests/test_tracer.py\nRun them with: {python} -m pytest -q tests/test_introspect.py tests/test_tracer.py",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_introspect.py tests/test_tracer.py"
+      },
+      "split": "train",
+      "tags": [
+        "git"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "f5bd18a167c2b58d01080235054d6f20fca4b590",
+        "commit": "588a14b89746cc3e64d6d0b9d54699387ce3e03a",
+        "test_files": [
+          "tests/test_introspect.py",
+          "tests/test_tracer.py"
+        ],
+        "src_files": [
+          "sqlite_utils/db.py"
+        ]
+      }
+    },
+    {
+      "id": "git-43d5d3331f",
+      "prompt": "Emit LIMIT -1 when offset is used without limit (#821)\n\n* Emit LIMIT -1 when offset is used without limit, closes #816\n\nSQLite requires a LIMIT clause to appear before OFFSET, so passing offset\nwithout limit generated invalid SQL such as:\n\n    select * from \"t\" offset 2\n\nwhich raised OperationalError: near \"2\": syntax error.\n\nA negative limit means \"no upper bound\" in SQLite, so \"limit -1 offset N\"\nreturns all rows from position N onwards.\n\nFixed in three places that build LIMIT/OFFSET SQL:\n\n- Queryable.rows_where() - also covers pks_and_rows_where()\n- Table.search_sql() - also covers search()\n- the \"sqlite-utils rows\" CLI command\n\n* Remove duplicate comments\n\n---------\n\nCo-authored-by: ethanhawkes-gif <259455325+ethanhawkes-gif@users.noreply.github.com>\n\nImplement this change in the repository. These tests describe the expected behavior and must pass (do not modify them): tests/test_cli.py, tests/test_fts.py, tests/test_rows.py\nRun them with: {python} -m pytest -q tests/test_cli.py tests/test_fts.py tests/test_rows.py",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_cli.py tests/test_fts.py tests/test_rows.py"
+      },
+      "split": "train",
+      "tags": [
+        "git"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "2d3c6b9a1e5068fcee6923c9ed74cbd158ee9db4",
+        "commit": "43d5d3331f5bd056d20ee61903142b86a2ee0efb",
+        "test_files": [
+          "tests/test_cli.py",
+          "tests/test_fts.py",
+          "tests/test_rows.py"
+        ],
+        "src_files": [
+          "sqlite_utils/cli.py",
+          "sqlite_utils/db.py"
+        ]
+      }
+    },
+    {
+      "id": "git-cee9718949",
+      "prompt": "Apply SQL conversions once during upsert updates\n\nPR #947\n\nImplement this change in the repository. These tests describe the expected behavior and must pass (do not modify them): tests/test_conversions.py\nRun them with: {python} -m pytest -q tests/test_conversions.py",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_conversions.py"
+      },
+      "split": "train",
+      "tags": [
+        "git"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "704d4a3e674fcff439275e836f3c4cfe57f8092e",
+        "commit": "cee97189496bffeb2fd9b130da67147e9c6fe741",
+        "test_files": [
+          "tests/test_conversions.py"
+        ],
+        "src_files": [
+          "docs/python-api.rst",
+          "sqlite_utils/db.py"
+        ]
+      }
+    }
+  ]
+}

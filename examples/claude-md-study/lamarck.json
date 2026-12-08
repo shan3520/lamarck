@@ -1,6 +1,6 @@
 {
   "harness_dir": "variants/baseline",
-  "tasks": "tasks.calibration-pool.json",
+  "tasks": "tasks.recent-pool.json",
   "target": {
     "type": "command",
     "harness_file": "CLAUDE.md",

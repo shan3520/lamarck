@@ -52,3 +52,22 @@ Claude Code CLI with Claude Sonnet 5.5 (`--model sonnet`), in non-interactive mo
 - **The 40th task (`git-6887a7bd5a`, more-itertools "Add running_median") has a broken test, not a hard problem.** The test builds `Fraction(randrange(-500, 500), randrange(1_000))`, so the denominator is sometimes 0 and the test fails at random whatever the code does. Claude pointed this out in both attempts. The task is treated as defective. It was also in Showcase 2, where it scored 0/4 on both sides, so that verdict is unchanged.
 - Calibration used 80 attempts, all answered by `claude-sonnet-5-5`, with no technical failures, at about $9.60 API-equivalent (on a subscription it counts against plan limits instead).
 - **No study attempt has been run.** Whether to run the set as registered or register a harder task set is decided and recorded here before any attempt at seeds 30000+.
+
+## Amendment 1: harder, recent tasks (registered 2026-12-08, before any attempt on them)
+Decision after the calibration above: **don't run the ceiling study. Move to tasks the model can't have seen.** Everything not mentioned here (variants, agent, verdict rule, attempts, seeds) stays as registered.
+
+- **Source:** commits made **after 1 July 2026** in three actively developed Python libraries:
+  - [sqlite-utils](https://github.com/simonw/sqlite-utils) at `ced72c7`,
+  - [whenever](https://github.com/ariebovenberg/whenever) at `c21e352` (pure-Python part, `pysrc/`),
+  - [cantools](https://github.com/cantools/cantools) at `53a6c6b`.
+
+  They were picked for recent activity and light, pure-Python dependencies, before any agent attempt on them.
+- **Mining and checks:** `mine-git --since 2026-07-01`, then `validate-tasks --repeats 3`. A task's tests must fail before the real commit and pass after it, 3 times in a row. 144 of 228 mined tasks passed: sqlite-utils 94, cantools 39, whenever 11. The rest already passed before the fix, or their tests can't run on this Windows machine (symlinks, system time zones, subprocesses).
+- **Pool:** 40 tasks, chosen by SHA-256 of `"claude-study-2:" + task id` within each repository: all 11 from whenever, 14 from cantools and 15 from sqlite-utils. The list is in `examples/claude-md-study/tasks.recent-pool.json`. `setup.sh` recreates the repositories and the test environment.
+- **Calibration:** as before. `baseline`, 2 attempts per task, seeds 20000+; **learnable** means exactly 1 of 2 passed.
+- **New stopping rule:** if **fewer than 6** tasks are learnable, the study is **not run**. The calibration result is published instead. This avoids a second ceiling study.
+- **Study set:** if 6 or more are learnable, the rule above applies, with `"study-set-2:"` as the hash salt:
+  - 16 or more learnable: the first 16 by hash;
+  - 10–15: all of them;
+  - 6–9: all of them, plus 2-of-2 tasks in hash order up to 16, disclosed.
+- **Disclosed:** whenever's repository has an `AGENTS.md`, which is identical for every variant. The model's exact training cutoff isn't published; July 2026 was chosen to be after it as far as is known.

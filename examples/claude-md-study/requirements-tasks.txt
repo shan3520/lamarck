@@ -1,0 +1,27 @@
+# Test dependencies of the study's three repositories (sqlite-utils, whenever, cantools)
+pytest>=9.0.3,<10
+hypothesis>=6,<7
+pytest-benchmark>=5.3.0,<6
+pytest-order>=1.4,<2
+time_machine>=3.2,<4
+tzdata
+tzlocal
+pydantic>=2.10,<3
+typing-extensions
+click>=8.4.2
+click-default-group
+pluggy
+python-dateutil
+sqlite-fts4
+tabulate>=0.10.0
+cogapp
+bitstruct>=8.16.1
+python-can>=4.6.0
+textparser>=0.26
+argparse_addons
+crccheck
+diskcache
+parameterized
+freezegun>=1.5.2,<1.6
+matplotlib
+windows-curses; platform_system == "Windows" and platform_python_implementation == "CPython"
