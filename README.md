@@ -139,7 +139,8 @@ Free tiers may log prompts. Don't send private code to them.
 - **Python test suites only, so far.** Mining and validation assume a test command that names test files.
 - **Cost and time:** an A/B test on 15 tasks × 4 attempts × 2 versions is 120 agent runs. That's minutes to hours with a paid API, and days on free tiers.
 - **Memorization and easy tasks:** popular libraries' older commits may already be known to the model. Claude Code with Sonnet 5.5 solved 39 of 40 such tasks every time ([details](docs/results/2026-12-08-claude-code-calibration.md)). Mine recent commits with `mine-git --since`.
-- **The model you pick isn't always the model that answers:** in Claude Code, `--model haiku` also called Opus 5.5 in 13 of 80 attempts. Lamarck's model guard flags this as INCONCLUSIVE ([details](docs/results/2026-12-08-sonnet-vs-haiku.md)).
+- **The model you pick isn't always the model that answers:** in Claude Code, `--model haiku` also called Opus 5.5 in 13 of 80 attempts. Lamarck's model guard flagged this as INCONCLUSIVE. With the advisor off, Haiku alone solved all 80 attempts at about 30% of Sonnet's price ([details](docs/results/2026-12-08-sonnet-vs-haiku.md)).
+- **Verdicts at the ceiling:** when the baseline solves almost everything, the noise band gets very narrow and a single attempt can decide the verdict. Check how many tasks actually differ.
 
 ## Documentation map
 | Document | What's in it |
