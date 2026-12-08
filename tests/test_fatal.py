@@ -291,6 +291,7 @@ def test_wait_for_subscription_usage_limit_reset():
     assert _wait_for(RuntimeError("Claude Code API error : Failed to authenticate: this login reached its time limit"), args) is None
     # the wording seen on 2026-12-08, which used to pause the run instead of waiting
     assert _wait_for(RuntimeError("Claude Code API error 429: You've hit your 5-hour limit · resets 4:30pm (Asia/Kolkata)"), args) == 1800.0
+    assert _wait_for(RuntimeError("Claude Code API error : API Error: Can't reach the API server — check your internet or DNS (ENOTFOUND)"), args) == 300.0
 
 
 def test_agent_env_keeps_a_setup_token_for_unattended_runs(monkeypatch):
