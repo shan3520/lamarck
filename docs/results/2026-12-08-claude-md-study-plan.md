@@ -46,3 +46,9 @@ Claude Code CLI with Claude Sonnet 5.5 (`--model sonnet`), in non-interactive mo
   - more than 10% of either side's attempts failing for technical reasons (login, usage limits, outages);
   - or the answering model changing between attempts.
 - **Reporting:** all five results are reported, each with its per-task table and its token-cost difference. The study may pause and resume over several days because of plan usage limits; saved attempts are never re-run.
+
+## Calibration outcome (recorded 2026-12-08, before any study attempt at seeds 30000+)
+- **Sonnet 5.5 in Claude Code solved 39 of the 40 pool tasks on both attempts.** By the rule above there are 0 learnable tasks, so the study set would be 16 tasks the baseline always solves. A study on that set can show a tip making Claude **worse**, but not better.
+- **The 40th task (`git-6887a7bd5a`, more-itertools "Add running_median") has a broken test, not a hard problem.** The test builds `Fraction(randrange(-500, 500), randrange(1_000))`, so the denominator is sometimes 0 and the test fails at random whatever the code does. Claude pointed this out in both attempts. The task is treated as defective. It was also in Showcase 2, where it scored 0/4 on both sides, so that verdict is unchanged.
+- Calibration used 80 attempts, all answered by `claude-sonnet-5-5`, with no technical failures, at about $9.60 API-equivalent (on a subscription it counts against plan limits instead).
+- **No study attempt has been run.** Whether to run the set as registered or register a harder task set is decided and recorded here before any attempt at seeds 30000+.
