@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="250" viewBox="0 0 720 250" role="img"
+  aria-label="Tasks fully solved: default agent settings 28.1%, roomy settings 68.8%. Verdict BETTER, +40.6 points, noise plus or minus 4.7.">
+<style>
+  .bg{fill:#ffffff} .t1{fill:#191919} .t2,.tick{fill:#666666} .grid{stroke:#e8e8e8;stroke-width:1} .bar{fill:#257de0}
+  @media (prefers-color-scheme: dark){ .bg{fill:#191919} .t1{fill:#efefef} .t2,.tick{fill:#9c9c9c} .grid{stroke:#333333} .bar{fill:#338ced} }
+  text{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+  .h{font-size:18px;font-weight:600} .s{font-size:13px} .lab{font-size:14px} .val{font-size:14px;font-weight:600} .tick{font-size:11px} .f{font-size:12.5px}
+</style>
+<rect class="bg" width="720" height="250" rx="10"/>
+<text class="t1 h" x="24" y="36">Same model, same instructions, more room for the agent</text>
+<text class="t2 s" x="24" y="60">Real tasks fully solved: 16 tasks from git history, 4 attempts each (Nemotron-3-Ultra)</text>
+<line class="grid" x1="200" y1="88" x2="200" y2="178"/><text class="tick" x="200" y="194" text-anchor="middle">0%</text><line class="grid" x1="320" y1="88" x2="320" y2="178"/><text class="tick" x="320" y="194" text-anchor="middle">25%</text><line class="grid" x1="440" y1="88" x2="440" y2="178"/><text class="tick" x="440" y="194" text-anchor="middle">50%</text><line class="grid" x1="560" y1="88" x2="560" y2="178"/><text class="tick" x="560" y="194" text-anchor="middle">75%</text><line class="grid" x1="680" y1="88" x2="680" y2="178"/><text class="tick" x="680" y="194" text-anchor="middle">100%</text>
+<path class="bar" d="M200 96 h130.9 a4 4 0 0 1 4 4 v22 a4 4 0 0 1 -4 4 h-130.9 z"/><path class="bar" d="M200 140 h326.2 a4 4 0 0 1 4 4 v22 a4 4 0 0 1 -4 4 h-326.2 z"/>
+<text class="t1 lab" x="188" y="116" text-anchor="end">Default settings</text>
+<text class="t1 lab" x="188" y="160" text-anchor="end">Roomy settings</text>
+<text class="t1 val" x="343" y="116">28.1%</text>
+<text class="t1 val" x="538" y="160">68.8%</text>
+<text class="t1 f" x="24" y="226">Verdict: BETTER, +40.6 pts (noise ±4.7). Cost: +201% tokens per attempt. Measured with lamarck compare.</text>
+</svg>

@@ -1,18 +1,22 @@
 # Lamarck
 
-**A/B tests for your AI coding agent: its instructions, its settings and its model.**
+**Find out whether a change to your AI coding agent actually makes it better.**
 
-Coding agents like Claude Code, Codex and Cursor read an instruction file before every task (`CLAUDE.md`, `AGENTS.md`, skill files). Teams edit that file all the time, by gut feeling. A new rule *sounds* helpful, so it ships.
+You add a rule to your `CLAUDE.md` or `AGENTS.md`, switch to a new model, or give the agent more steps, and it *feels* better. Usually nobody checks.
 
-Lamarck tests the change instead. It runs your agent with the old and new instructions on **verified tasks from your own repository's history** and tells you whether the change helped, hurt, or made no difference you can measure:
+Lamarck checks:
+- It takes real bug fixes from **your own git history**.
+- It lets your agent attempt them with the old setup and with the new one, several times each.
+- It counts how many each one really solved, checked by your repo's own tests.
 
+The answer is **BETTER**, **WORSE** or **NO CLEAR DIFFERENCE**, depending on whether the gap is bigger than luck could produce. It also tells you what the change costs in tokens.
+
+![Default vs roomy agent settings: 28.1% vs 68.8% of real tasks solved](docs/img/showcase-settings.svg)
+
+It's one command:
 ```
 lamarck compare --base CLAUDE.md --candidate CLAUDE.new.md
-
-Score: 49.2% -> 41.7%  (-7.5 pts, noise 5.4 pts)
-Verdict: WORSE (-7.5 pts is below minus the noise band of 5.4 pts)
 ```
-*(Numbers from a real re-test in our experiments: 10 never-seen tasks, 12 attempts per task and version.)*
 
 > **Status: research prototype.** The engine is complete and tested (138 tests). The measurements below come from free models on open-source repositories, not yet from customer pilots.
 
