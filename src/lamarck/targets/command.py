@@ -46,7 +46,8 @@ AGENT_CRASH_EXIT_CODE = 70
 # Variables a *parent* Claude Code session sets for itself. An agent launched from inside one (e.g. Lamarck run by
 # an agent, or from the Claude desktop app) must not inherit them: they are that session's private connection,
 # and the nested `claude` failed with 401 until they were removed. The user's own ANTHROPIC_API_KEY is kept.
-_PARENT_SESSION = re.compile(r"^(CLAUDECODE|CLAUDE_CODE_\w+|CLAUDE_AGENT_SDK_\w+|CLAUDE_PID|CLAUDE_EFFORT|CLAUDE_PREVIEW_\w+|"
+# So is CLAUDE_CODE_OAUTH_TOKEN (from `claude setup-token`, set in .env), the documented way to run unattended jobs.
+_PARENT_SESSION = re.compile(r"^(CLAUDECODE|CLAUDE_CODE_(?!OAUTH_TOKEN$)\w+|CLAUDE_AGENT_SDK_\w+|CLAUDE_PID|CLAUDE_EFFORT|CLAUDE_PREVIEW_\w+|"
                              r"ANTHROPIC_AUTH_TOKEN|ANTHROPIC_BASE_URL|ANTHROPIC_MODEL|ANTHROPIC_SMALL_FAST_MODEL)$")
 
 

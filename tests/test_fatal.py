@@ -289,3 +289,13 @@ def test_wait_for_subscription_usage_limit_reset():
     args = argparse.Namespace(wait=True, max_wait=12.0)
     assert _wait_for(RuntimeError("Claude Code API error : Claude AI usage limit reached, resets at 5pm"), args) == 1800.0
     assert _wait_for(RuntimeError("Claude Code API error : Failed to authenticate: this login reached its time limit"), args) is None
+
+
+def test_agent_env_keeps_a_setup_token_for_unattended_runs(monkeypatch):
+    from lamarck.targets.command import agent_env
+
+    monkeypatch.setenv("CLAUDECODE", "1")
+    monkeypatch.setenv("CLAUDE_CODE_SESSION_ID", "parent")
+    monkeypatch.setenv("CLAUDE_CODE_OAUTH_TOKEN", "user-setup-token")
+    env = agent_env()
+    assert "CLAUDE_CODE_SESSION_ID" not in env and env["CLAUDE_CODE_OAUTH_TOKEN"] == "user-setup-token"

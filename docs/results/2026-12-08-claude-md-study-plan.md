@@ -1,0 +1,48 @@
+# Pre-registered plan: do popular CLAUDE.md tips help Claude Code?
+
+*Registered 2026-12-08, before any run of this study. Results are published whatever they show.*
+
+## Question
+Five popular `CLAUDE.md` tips: does adding one to a plain instruction file make Claude Code solve more real coding tasks, fewer, or no measurably different number? Three are tips Anthropic's own [Claude Code best practices](https://code.claude.com/docs/en/best-practices) list under "what you can stop doing". Two are practices it recommends.
+
+## Variants
+Each variant is the baseline plus one line, in `examples/claude-md-study/variants/<name>/system.md`.
+
+| Variant | Added line (verbatim) | Source |
+|---|---|---|
+| `baseline` | *(none)*: "You are a software engineer working in this repository. Implement the requested change." | n/a |
+| `think-hard` | "Think hard before you act." | Best practices → What you can stop doing: "`think hard`, `think harder`, `be thorough` in the prompt" |
+| `keep-going` | "Keep going until the task is fully done. Don't be lazy." | Best practices → What you can stop doing: "Tell Claude to keep going, loop until done, don't be lazy" |
+| `caps-minimal` | "IMPORTANT: YOU MUST keep your changes minimal and focused." | Best practices → What you can stop doing: "Add IMPORTANT or ALL CAPS to instructions Claude keeps missing" |
+| `tests-until-pass` | "Run the tests after your change, and keep going until they pass." | Best practices, recommended: "run the auth tests after, and keep going until they pass" |
+| `failing-test-first` | "First write a failing test that reproduces the problem, then fix it." | Best practices, recommended: "write a failing test that reproduces it, then fix it" |
+
+**Known confound:** `caps-minimal` adds an instruction (minimal changes) as well as the emphasis style, so its result can't separate the two.
+
+## Agent
+Claude Code CLI with Claude Sonnet 5.5 (`--model sonnet`), in non-interactive mode:
+- **Mode:** `claude -p --output-format json --permission-mode acceptEdits --allowedTools Bash PowerShell --strict-mcp-config --no-session-persistence`. The full spec is in `examples/claude-md-study/agents/claude-code-sonnet.json`.
+- **Instructions:** the variant is written to `CLAUDE.md` in a fresh snapshot of the repository at the task's base commit, with no `.git` directory.
+- **Account:** the author's Claude subscription. No global or parent-folder `CLAUDE.md` exists on the machine (checked 2026-12-08).
+- **Model guard:** each attempt records which models answered. A comparison is INCONCLUSIVE if that set changes between attempts.
+
+## Tasks
+1. **Pool:** 40 tasks, chosen by SHA-256 of `"claude-study:" + task id` (no outcomes seen) from the 74 validated tasks in `examples/real-repo/tasks.pool.json`. They come from itsdangerous, python-slugify and more-itertools commits, and each one's tests fail before the real fix and pass after it. The list is in `examples/claude-md-study/tasks.calibration-pool.json`.
+2. **Calibration:** run `baseline` on all 40, 2 attempts each, with seeds 20000 and up, which are never reused. A task is **learnable** if it passes exactly 1 of 2.
+3. **Study set:**
+   - If 16 or more tasks are learnable, use the 16 that come first by SHA-256 of `"study-set:" + task id`.
+   - If 10–15 are learnable, use all of them.
+   - If fewer than 10 are learnable, add the tasks that passed 2 of 2, in the same hash order, until there are 16. Disclosed in the results.
+
+## Measurement
+- **Attempts:** each variant runs 4 times per study task, with seeds 30000–30003. The baseline arm is run **once** and its saved attempts are shared by all five comparisons. It has the same instructions, agent, tasks and seeds in each, so the results are identical by construction.
+- **Command:** one `lamarck compare` per tip, `--base variants/baseline --candidate variants/<tip>`, with `gate.noise_mult = 2.0`.
+
+## Verdict rule, fixed now
+- **BETTER / WORSE:** the candidate's mean score minus the baseline's exceeds **2 ×** the combined bootstrap noise band (in either direction). The factor of 2 instead of 1 is there because five comparisons are made at once.
+- **NO CLEAR DIFFERENCE:** anything else.
+- **INCONCLUSIVE:**
+  - fewer than 20 attempts per variant;
+  - more than 10% of either side's attempts failing for technical reasons (login, usage limits, outages);
+  - or the answering model changing between attempts.
+- **Reporting:** all five results are reported, each with its per-task table and its token-cost difference. The study may pause and resume over several days because of plan usage limits; saved attempts are never re-run.
