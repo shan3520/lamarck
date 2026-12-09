@@ -53,6 +53,7 @@ def test_compare_cli_end_to_end_and_plan_cannot_change(tmp_path):
     assert main(args) == 0  # BETTER
     report = (out / "compare_report.md").read_text(encoding="utf-8")
     assert report.startswith("# Agent change test (instructions): BETTER") and "| Task | Base | Candidate |" in report
+    assert "Tasks that changed: **" in report
     assert json.loads((out / "compare.json").read_text(encoding="utf-8"))["verdict"] == BETTER
     assert main(args) == 0  # same plan: replayed from saved attempts
     with pytest.raises(SystemExit, match="different comparison plan"):
@@ -153,3 +154,34 @@ def test_wait_only_for_problems_that_pass(monkeypatch):
     assert _wait_for(RuntimeError("model provider unavailable inside the agent (exit 75): HTTP 404: Not Found"), args) is None
     assert _wait_for(RuntimeError("Claude Code API error : Not logged in"), args) is None
     assert _wait_for(RuntimeError("HTTP 429: rate limit"), argparse.Namespace(wait=False, max_wait=12.0)) is None
+
+
+def test_sign_test_over_tasks():
+    from lamarck.compare import sign_test_p, task_moves
+
+    assert sign_test_p(0, 0) == 1.0
+    assert sign_test_p(1, 0) == 0.5
+    assert sign_test_p(4, 0) == 0.0625  # 4 tasks all one way: not enough
+    assert sign_test_p(5, 0) == 0.03125  # 5: enough
+    assert abs(sign_test_p(11, 2) - 92 / 8192) < 1e-12  # showcase 2: 11 tasks up, 2 down
+    assert task_moves({"a": 0.5, "b": 1.0, "c": 0.0}, {"a": 1.0, "b": 1.0, "c": 0.0}) == (1, 0)
+
+
+def test_one_task_cannot_decide_a_verdict_at_the_ceiling():
+    # Sonnet vs Haiku (2026-12-08): 79/80 vs 80/80 on 40 tasks. The noise band was 0.9 pts, so +1.2 pts read
+    # BETTER, but the whole difference was one attempt on one task.
+    verdict, reason = decide(0.9875, 1.0, 0.009, 80, tasks_better=1, tasks_worse=0)
+    assert verdict == UNCLEAR and "1 task scored higher" in reason and "p = 0.50" in reason
+    assert decide(0.9875, 1.0, 0.009, 80)[0] == BETTER  # the noise band alone would have said BETTER
+    assert decide(0.40, 0.55, 0.10, 40, tasks_better=11, tasks_worse=2)[0] == BETTER
+    assert decide(0.55, 0.40, 0.10, 40, tasks_better=2, tasks_worse=11)[0] == WORSE
+    assert decide(0.55, 0.40, 0.10, 40, tasks_better=1, tasks_worse=3)[0] == UNCLEAR  # 3 tasks down: too few
+    assert decide(0.40, 0.45, 0.10, 40, tasks_better=20, tasks_worse=0)[0] == UNCLEAR  # inside the band: still unclear
+
+
+def test_compare_result_reports_task_moves():
+    tasks = demo_suite().tasks
+    base = Harness({SYSTEM: "You are a careful engineer.\n"})
+    helpful = Harness({SYSTEM: "You are a careful engineer.\n", "skills/all.md": "\n".join(fix for _, fix in CATALOG.values())})
+    r = compare_harnesses(SimulatedTarget(), base, helpful, tasks, k=4, workers=1)
+    assert r.verdict == BETTER and r.tasks_better >= 5 and r.sign_p < 0.05

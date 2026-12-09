@@ -18,7 +18,7 @@ It's one command:
 lamarck compare --base CLAUDE.md --candidate CLAUDE.new.md
 ```
 
-> **Status: research prototype.** The engine is complete and tested (143 tests). The measurements below come from free models on open-source repositories, not yet from customer pilots.
+> **Status: research prototype.** The engine is complete and tested (146 tests). The measurements below come from free models on open-source repositories, not yet from customer pilots.
 
 ---
 
@@ -45,7 +45,7 @@ That's a large, real effect, with a cost you can weigh. [Write-up](docs/results/
 1. **Tasks from your git history** (`mine-git`). Every past commit that changed code *and* tests becomes a task: start from the commit's parent, make its tests pass. The commit message is the issue text.
 2. **Only real tasks** (`validate-tasks`). A task is kept only if its tests **fail before** the real fix and **pass after** it, the same check SWE-bench uses. The after-fix run is repeated 3 times, so a flaky test can't sneak in on a lucky pass.
 3. **Only informative tasks** (`calibrate`). Your agent tries every task. Tasks it never solves or always solves score the same under any instructions, so they're dropped. In our runs, only 15–35% of real tasks were informative.
-4. **The A/B test** (`compare`). Both versions run on the same tasks, several attempts each. A difference counts only if it clears the **bootstrap noise band**, and the report states the smallest difference the test *could* have detected.
+4. **The A/B test** (`compare`). Both versions run on the same tasks, several attempts each. A difference counts only if it clears the **bootstrap noise band** *and* enough tasks moved the same way (a sign test over tasks). The report states the smallest difference the test *could* have detected.
 5. **No re-rolling.** The plan (tasks, attempts, rule) is written to disk *before* anything runs. Re-running with a different plan into the same folder is refused, so a test can't be repeated until it happens to pass.
 
 Each run starts from a fresh snapshot of the repository at the task's base commit, **with no `.git` directory**, so the agent can't look up the real fix.
@@ -140,7 +140,7 @@ Free tiers may log prompts. Don't send private code to them.
 - **Cost and time:** an A/B test on 15 tasks × 4 attempts × 2 versions is 120 agent runs. That's minutes to hours with a paid API, and days on free tiers.
 - **Memorization and easy tasks:** popular libraries' older commits may already be known to the model. Claude Code with Sonnet 5.5 solved 39 of 40 such tasks every time ([details](docs/results/2026-12-08-claude-code-calibration.md)). Mine recent commits with `mine-git --since`.
 - **The model you pick isn't always the model that answers:** in Claude Code, `--model haiku` also called Opus 5.5 in 13 of 80 attempts. Lamarck's model guard flagged this as INCONCLUSIVE. With the advisor off, Haiku alone solved all 80 attempts at about 30% of Sonnet's price ([details](docs/results/2026-12-08-sonnet-vs-haiku.md)).
-- **Verdicts at the ceiling:** when the baseline solves almost everything, the noise band gets very narrow and a single attempt can decide the verdict. Check how many tasks actually differ.
+- **Verdicts at the ceiling:** when the baseline solves almost everything, the noise band gets very narrow. A single attempt once decided a verdict this way. Since 2026-12-09, a verdict also needs at least 5 tasks moving the same way, so a test on easy tasks needs many tasks to show anything.
 
 ## Documentation map
 | Document | What's in it |
@@ -155,7 +155,7 @@ Free tiers may log prompts. Don't send private code to them.
 ```bash
 .venv/Scripts/python -m pytest -q
 ```
-143 tests, all offline. Tests never see real credentials or `.env`. The simulated world in `src/lamarck/sim.py` exercises the engine deterministically.
+146 tests, all offline. Tests never see real credentials or `.env`. The simulated world in `src/lamarck/sim.py` exercises the engine deterministically.
 
 ## License
 [Apache License 2.0](LICENSE). You may use, modify and distribute Lamarck, including commercially, under its terms. Copyright and research credits are in [NOTICE.md](NOTICE.md).

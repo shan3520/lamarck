@@ -253,7 +253,7 @@ def cmd_compare(args) -> int:
     """A/B test two agent variants on the config's verified tasks: different instructions, agent settings or models."""
     import hashlib
 
-    from .compare import COMPARE_SEED, EXIT_CODES, compare_variants, load_instructions, load_target_spec, render, settings_rows
+    from .compare import COMPARE_SEED, EXIT_CODES, SIGN_ALPHA, compare_variants, load_instructions, load_target_spec, render, settings_rows
     from .evaluate import TrialCache
 
     cfg_path, base_dir, conf, suite, cfg_harness, _ = _load_project(args.config)
@@ -279,7 +279,8 @@ def cmd_compare(args) -> int:
         "base_fingerprint": base.fingerprint(), "candidate_fingerprint": cand.fingerprint(),
         "base_agent": base_spec, "candidate_agent": cand_spec,
         "tasks": [t.id for t in tasks], "k": args.k, "seeds": [COMPARE_SEED, COMPARE_SEED + args.k - 1],
-        "rule": f"BETTER / WORSE only if the score difference exceeds noise_mult ({gate.noise_mult}) x the combined bootstrap noise band "
+        "rule": f"BETTER / WORSE only if the score difference exceeds noise_mult ({gate.noise_mult}) x the combined bootstrap noise band, "
+                f"enough tasks moved the same way (one-sided sign test over tasks, p < {SIGN_ALPHA:g}) "
                 f"and each version has >= {gate.min_heldout_rollouts} attempts; otherwise NO CLEAR DIFFERENCE / INCONCLUSIVE.",
         "registered": time.strftime("%Y-%m-%d %H:%M"),
     }

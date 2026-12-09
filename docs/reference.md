@@ -63,11 +63,14 @@ A/B test of two **agent variants** on the config's verified tasks. The variants 
 Anything not given defaults to the config's harness and target. Both variants run on the same tasks with the same number of attempts and the same seeds (30000 and up, disjoint from `run`, `calibrate` and `confirm`). Each variant's attempts are saved separately (`trials-base.jsonl`, `trials-candidate.jsonl`): saved attempts are keyed by instructions, so variants that share instructions would otherwise collide.
 
 **Verdict:**
-- **BETTER** / **WORSE**: the score difference exceeds `gate.noise_mult` × the combined bootstrap noise band.
-- **NO CLEAR DIFFERENCE**: it doesn't.
+- **BETTER** / **WORSE** need both of these:
+  - The score difference exceeds `gate.noise_mult` × the combined bootstrap noise band.
+  - Enough tasks moved the same way, by a one-sided sign test over the tasks whose score changed, with p < 0.05. If no task moved the other way, that means at least 5 tasks. If some did, it takes more: 6 up and 1 down is not enough, 7 up and 1 down is.
+- **NO CLEAR DIFFERENCE**: either check fails.
+- **Why the second check:** when the base solves nearly every task, the noise band shrinks to almost nothing. In the [Sonnet vs Haiku test](results/2026-12-08-sonnet-vs-haiku.md), a single attempt on a single task cleared it.
 - **INCONCLUSIVE**: fewer than `gate.min_heldout_rollouts` attempts per version, or the models answering one side changed between attempts. Lamarck reads which models answered from agents that report them, such as Claude Code's JSON output. A gateway falling back to another model would otherwise be measured as an effect of your change.
 
-The report also gives the noise band itself: the smallest difference this test could have detected.
+The report also gives the noise band itself, which is the smallest difference this test could have detected, and how many tasks scored higher, lower and the same.
 
 **Exit codes**, for CI: `0` better, `2` no clear difference or inconclusive, `3` worse, `4` paused.
 

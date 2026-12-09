@@ -4,7 +4,7 @@
 - **Score:** Claude Code with Haiku 5.5, with its Opus advisor turned off, passed **80 of 80** attempts. Sonnet 5.5 passed **79 of 80**.
 - **Cost:** Haiku cost about **$5.01** API-equivalent, against Sonnet's **$16.35**.
 - **Trade-off:** Haiku was about twice as slow and used about 3 times as many tokens.
-- **Verdict:** Lamarck's pre-registered verdict is **BETTER** for Haiku. That rests on one task, though, so the honest reading is: **on these tasks, Haiku did at least as well as Sonnet for about 30% of the price.**
+- **Verdict:** Lamarck's pre-registered verdict is **BETTER** for Haiku. That rests on one task, though. Under the [stricter rule added on 2026-12-09](#re-test-haiku-with-the-advisor-off) it reads **NO CLEAR DIFFERENCE**, so the honest reading is: **on these tasks, Haiku did at least as well as Sonnet for about 30% of the price.**
 
 **First run** (below): INCONCLUSIVE. In 13 of 80 Haiku attempts, Claude Code's advisor sent part of the work to Opus 5.5, so they were not Haiku-only.
 
@@ -74,7 +74,7 @@ One Haiku attempt's cost was cut off in the stored output, so Haiku's total is a
 - Lamarck's bootstrap noise band is very narrow when almost every task is solved every time. So a single failed attempt clears it.
 - A paired sign test over tasks (1 task differs, 39 tie) gives p = 1.0, which is no evidence either way.
 - So "BETTER" is what the pre-registered rule says, but the defensible claim is **"no sign Haiku is worse here, at about 30% of the price."**
-- This is a weakness in Lamarck's verdict rule when the baseline is at the ceiling. The rule needs a minimum number of tasks that differ, and it has been noted as a fix.
+- This was a weakness in Lamarck's verdict rule when the baseline is at the ceiling. **It is fixed as of 2026-12-09.** A verdict now also needs enough tasks moving the same way: a one-sided sign test over tasks, p < 0.05. Under the new rule, this test reads **NO CLEAR DIFFERENCE**. The pre-registered verdict above stays as it was registered.
 
 ### What the re-test means
 - **For small, well-specified tasks with tests in Claude Code, Haiku 5.5 is a credible cheaper choice.** It solved all 40 tasks for about 30% of Sonnet's API-equivalent price.

@@ -4,7 +4,9 @@ Teams change their agent's instruction file by feel. Lamarck's own experiments s
 is risky: plausible, generic edits often *hurt* on tasks they were not tuned on (real-repo
 run 7: +12.5 pts in-loop, -5.0 held-out; run 8: +5.0 held-out on 4 rollouts per task, then
 -7.5 on 12). `compare` gives a change the same treatment: both versions run on the same
-verified tasks, and a difference counts only if it clears the bootstrap noise band.
+verified tasks, and a difference counts only if it clears the bootstrap noise band AND enough tasks
+moved the same way (a sign test over tasks). The second check matters at the ceiling: when the base
+solves nearly everything, the noise band shrinks to almost nothing and one lucky attempt can clear it.
 """
 
 from __future__ import annotations
@@ -48,6 +50,9 @@ class CompareResult:
     rows: list[TaskRow] = field(default_factory=list)
     base_models: list[str] = field(default_factory=list)  # models that answered, when the agent reports them
     cand_models: list[str] = field(default_factory=list)
+    tasks_better: int = 0  # tasks where the candidate scored higher than the base
+    tasks_worse: int = 0
+    sign_p: float = 1.0  # one-sided sign test over the tasks that differ, in the direction of the change
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -58,15 +63,48 @@ def _tokens(res: EvalResult) -> float:
     return res.tokens / n if n else 0.0
 
 
-def decide(base_mean: float, cand_mean: float, noise: float, n_rollouts: int, min_rollouts: int = 20) -> tuple[str, str]:
+SIGN_ALPHA = 0.05  # one-sided; with no task moving the other way, at least 5 tasks must move (0.5**5 = 0.031)
+_EPS = 1e-9
+
+
+def sign_test_p(up: int, down: int) -> float:
+    """One-sided exact sign test: the chance of >= `up` of the (up + down) differing tasks moving up if each
+    were a coin flip. Tasks with the same score in both versions carry no direction and are left out."""
+    n = up + down
+    if n == 0:
+        return 1.0
+    return sum(math.comb(n, i) for i in range(up, n + 1)) / 2 ** n
+
+
+def task_moves(base_rates: dict[str, float], cand_rates: dict[str, float]) -> tuple[int, int]:
+    """(tasks the candidate scored higher on, tasks it scored lower on)."""
+    ids = base_rates.keys() & cand_rates.keys()
+    up = sum(cand_rates[t] > base_rates[t] + _EPS for t in ids)
+    down = sum(cand_rates[t] < base_rates[t] - _EPS for t in ids)
+    return up, down
+
+
+def decide(base_mean: float, cand_mean: float, noise: float, n_rollouts: int, min_rollouts: int = 20,
+           tasks_better: int | None = None, tasks_worse: int | None = None, alpha: float = SIGN_ALPHA) -> tuple[str, str]:
+    """BETTER / WORSE need two things: the mean difference clears the noise band, and enough tasks moved the
+    same way (one-sided sign test p < alpha). Leave the task counts out to apply only the noise band."""
     delta = cand_mean - base_mean
     if n_rollouts < min_rollouts:
         return INCONCLUSIVE, f"only {n_rollouts} rollouts per version (need >= {min_rollouts})"
-    if delta > noise:
-        return BETTER, f"{delta * 100:+.1f} pts clears the noise band of {noise * 100:.1f} pts"
-    if delta < -noise:
-        return WORSE, f"{delta * 100:+.1f} pts is below minus the noise band of {noise * 100:.1f} pts"
-    return UNCLEAR, f"{delta * 100:+.1f} pts is inside the noise band of {noise * 100:.1f} pts"
+    if abs(delta) <= noise:
+        return UNCLEAR, f"{delta * 100:+.1f} pts is inside the noise band of {noise * 100:.1f} pts"
+    verdict = BETTER if delta > 0 else WORSE
+    band = (f"{delta * 100:+.1f} pts clears the noise band of {noise * 100:.1f} pts" if delta > 0
+            else f"{delta * 100:+.1f} pts is below minus the noise band of {noise * 100:.1f} pts")
+    if tasks_better is None or tasks_worse is None:
+        return verdict, band
+    with_, against = (tasks_better, tasks_worse) if delta > 0 else (tasks_worse, tasks_better)
+    p = sign_test_p(with_, against)
+    moved = f"{tasks_better} task{'s' * (tasks_better != 1)} scored higher and {tasks_worse} lower"
+    if p >= alpha:
+        return UNCLEAR, (f"{band}, but only {moved}: too few tasks to tell a real change from luck "
+                         f"(sign test p = {p:.2f}, needs < {alpha:g})")
+    return verdict, f"{band}, and {moved} (sign test p = {p:.3f})"
 
 
 def model_sets(res: EvalResult) -> set[tuple[str, ...]]:
@@ -75,14 +113,17 @@ def model_sets(res: EvalResult) -> set[tuple[str, ...]]:
 
 
 def compare_harnesses(target: Target, base: Harness, cand: Harness, tasks: list[Task], k: int = 4, workers: int = 3,
-                      cache: TrialCache | None = None, noise_mult: float = 1.0, min_rollouts: int = 20) -> CompareResult:
+                      cache: TrialCache | None = None, noise_mult: float = 1.0, min_rollouts: int = 20,
+                      sign_alpha: float = SIGN_ALPHA) -> CompareResult:
     """Same agent, two versions of its instructions."""
-    return compare_variants(target, base, target, cand, tasks, k, workers, cache, cache, noise_mult, min_rollouts)
+    return compare_variants(target, base, target, cand, tasks, k, workers, cache, cache, noise_mult, min_rollouts,
+                            sign_alpha=sign_alpha)
 
 
 def compare_variants(base_target: Target, base: Harness, cand_target: Target, cand: Harness, tasks: list[Task], k: int = 4,
                      workers: int = 3, base_cache: TrialCache | None = None, cand_cache: TrialCache | None = None,
-                     noise_mult: float = 1.0, min_rollouts: int = 20, max_infra_frac: float = 0.1) -> CompareResult:
+                     noise_mult: float = 1.0, min_rollouts: int = 20, max_infra_frac: float = 0.1,
+                     sign_alpha: float = SIGN_ALPHA) -> CompareResult:
     """Two agent variants: they may differ in instructions, agent settings (steps, memory, timeout) or model.
 
     Saved attempts are keyed by the instructions' fingerprint only, so variants that share instructions
@@ -92,7 +133,10 @@ def compare_variants(base_target: Target, base: Harness, cand_target: Target, ca
     b = evaluate(base_target, base, tasks, k, seed=COMPARE_SEED, workers=workers, cache=base_cache)
     c = evaluate(cand_target, cand, tasks, k, seed=COMPARE_SEED, workers=workers, cache=cand_cache)
     noise = noise_mult * math.sqrt(noise_band(b) ** 2 + noise_band(c) ** 2)
-    verdict, reason = decide(b.mean, c.mean, noise, len(tasks) * k, min_rollouts)
+    up, down = task_moves(b.rates, c.rates)
+    verdict, reason = decide(b.mean, c.mean, noise, len(tasks) * k, min_rollouts, up, down, sign_alpha)
+    delta = c.mean - b.mean
+    sign_p = sign_test_p(up, down) if delta >= 0 else sign_test_p(down, up)
     # A gateway (e.g. OmniRoute) can silently switch models when one is rate-limited. If the models behind a
     # variant changed between attempts, the test no longer measures the change you made: refuse a verdict.
     # Technical failures (crashes, a model the provider removed mid-test) count as failures in the score. If
@@ -111,7 +155,8 @@ def compare_variants(base_target: Target, base: Harness, cand_target: Target, ca
             for t in tasks]
     return CompareResult(verdict, reason, len(tasks), k, b.mean, c.mean, b.pass_rate, c.pass_rate, (c.mean - b.mean) * 100,
                          noise * 100, _tokens(b), _tokens(c), b.infra_errors + c.infra_errors, rows,
-                         sorted({m for s in model_sets(b) for m in s}), sorted({m for s in model_sets(c) for m in s}))
+                         sorted({m for s in model_sets(b) for m in s}), sorted({m for s in model_sets(c) for m in s}),
+                         up, down, sign_p)
 
 
 def render(r: CompareResult, base_name: str, cand_name: str, settings: dict | None = None) -> str:
@@ -138,6 +183,8 @@ def render(r: CompareResult, base_name: str, cand_name: str, settings: dict | No
         "",
         f"**Verdict: {r.verdict}.** {r.reason[0].upper() + r.reason[1:]}.",
         f"With this many tasks and attempts, differences smaller than about **{r.noise_pts:.1f} pts** can't be told apart from luck.",
+        f"Tasks that changed: **{r.tasks_better} higher, {r.tasks_worse} lower**, {r.tasks - r.tasks_better - r.tasks_worse} the same. "
+        "A verdict also needs enough tasks moving the same way (sign test p < 0.05; with none moving the other way, that is at least 5).",
     ]
     if r.base_models or r.cand_models:
         lines.append(f"Models that answered: base {', '.join(r.base_models) or 'not reported'}; candidate {', '.join(r.cand_models) or 'not reported'}.")
