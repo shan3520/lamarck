@@ -61,7 +61,8 @@ def build_target(spec: dict):
     if kind == "command":
         from .targets.command import CommandTarget
 
-        return CommandTarget(agent_cmd=spec["agent_cmd"], harness_file=spec.get("harness_file", "CLAUDE.md"), timeout=spec.get("timeout", 1800))
+        return CommandTarget(agent_cmd=spec["agent_cmd"], harness_file=spec.get("harness_file", "CLAUDE.md"), timeout=spec.get("timeout", 1800),
+                             env=spec.get("env"))
     raise SystemExit(f"unknown target type {kind!r} (expected simulated | llm | command)")
 
 
@@ -147,6 +148,16 @@ def cmd_mine_git(args) -> int:
     print(f"Mined {len(suite.tasks)} tasks ({len(suite.train())} train / {len(suite.heldout())} held-out) -> {args.out}")
     if not suite.tasks:
         print("No commits changed both tests and source. Try a larger --max-commits or a different --test-cmd/glob.")
+    return 0
+
+
+def cmd_hide_tests(args) -> int:
+    from .gitmine import hide_tests
+
+    suite = hide_tests(TaskSuite.load(args.tasks))
+    suite.save(args.out)
+    print(f"Wrote {len(suite.tasks)} hidden-test tasks -> {args.out}. The agent sees only the change description; "
+          "the tests are written in after it finishes. Task ids end in '-h', so earlier attempts are never reused.")
     return 0
 
 
@@ -514,6 +525,11 @@ def main(argv: list[str] | None = None) -> int:
     m.add_argument("--heldout", type=float, default=0.3)
     m.add_argument("--since", help="only commits after this date, e.g. 2026-07-01 (newer than the model's training data, so it can't remember the fix)")
     m.set_defaults(fn=cmd_mine_git)
+
+    h = sub.add_parser("hide-tests", help="make harder versions of git-mined tasks: the agent gets the change description, not the tests")
+    h.add_argument("tasks")
+    h.add_argument("--out", required=True)
+    h.set_defaults(fn=cmd_hide_tests)
 
     v = sub.add_parser("validate-tasks", help="keep only tasks whose tests fail before the fix and pass after it")
     v.add_argument("tasks")

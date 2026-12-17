@@ -32,6 +32,13 @@ Turns commits that changed both source and tests into tasks.
 
 Skipped automatically: merge commits, root commits, commits touching more than 15 files, commits with no added or modified test file.
 
+### `lamarck hide-tests TASKS --out FILE`
+Makes harder versions of git-mined tasks.
+- **What the agent gets:** only the change description (the commit message) and the repository's test command, without file names. The task's tests are not shown.
+- **How it's checked:** after the agent finishes, the real test files are written over whatever is at those paths, and then run. So the agent can neither see nor edit them.
+- **New ids:** each converted task's id ends in `-h`, so attempts saved for the shown-tests version are never replayed.
+- **Some tasks become impossible rather than hard.** Hidden tests may check names the description never mentions. Calibration sets those aside, because they are solved on no attempt.
+
 ### `lamarck validate-tasks TASKS --out FILE`
 Keeps only tasks whose tests **fail** on the base snapshot (with the new tests written in) and **pass** at the fixing commit. Prints `OK` / `DROP` and the reason for each task.
 
@@ -146,7 +153,7 @@ Paths are relative to the config file.
 | `type` | Fields |
 |---|---|
 | `llm` (alias `anthropic`) | `provider` (`anthropic` \| `groq`, default `anthropic`), `model`, `effort` (`low`/`medium`/`high`, or `null` for models without effort), `max_tokens` (default 4000). The harness becomes the system prompt and the task the user message: one call per rollout. |
-| `command` | `agent_cmd` (template with `{prompt_file}`, `{workdir}`, `{python}`), `harness_file` (default `CLAUDE.md`), `timeout` seconds (default 1800). Runs a coding agent in a snapshot; see the agent protocol below. |
+| `command` | `agent_cmd` (template with `{prompt_file}`, `{workdir}`, `{python}`), `harness_file` (default `CLAUDE.md`), `timeout` seconds (default 1800), `env`, which holds extra environment variables for the agent. For example, `{"PIP_NO_INDEX": "1"}` stops it installing released packages. Runs a coding agent in a snapshot; see the agent protocol below. |
 | `simulated` | none. For tests and demos. |
 
 ### `proposer`

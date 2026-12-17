@@ -74,3 +74,37 @@ Decision after the calibration above: **don't run the ceiling study. Move to tas
 
 ## Outcome of amendment 1 (recorded 2026-12-08)
 Calibration on the recent pool: 39 tasks were solved 2 of 2, **1 was learnable** (`git-3bf1b93748`, cantools) and none were solved 0 of 2. There were 0 technical failures across 80 attempts. That is fewer than 6 learnable tasks, so under the stopping rule **the tips study is not run**. The calibration results are published in [2026-12-08-claude-code-calibration.md](2026-12-08-claude-code-calibration.md).
+
+## Amendment 2: hidden tests (registered 2026-12-17, before any calibration attempt on them)
+**Decision:** the recent tasks were at the ceiling mostly because the agent was shown the tests. This amendment keeps the same 40 tasks and hides their tests. Everything not mentioned here (variants, agent model, verdict rule, attempts, seeds) stays as registered.
+
+**Presentation**
+- `lamarck hide-tests tasks.recent-pool.json --out tasks.recent-hidden.json` builds the new task file.
+- The agent gets the commit message plus one line: "Implement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own." It also gets the repository's test command, without file names.
+- Test file names and contents are not shown.
+- After the agent finishes, the real test files from the commit are written over whatever is at those paths, and only then run. So the agent can't see or edit them.
+- **New task ids:** each task id gains the suffix `-h`, so no attempt from round 2 can be replayed.
+- The fail-before and pass-after checks don't depend on what the agent sees, so all 40 tasks stay valid.
+
+**Agent** (`examples/claude-md-study/lamarck-hidden.json`): the same Claude Code command with Sonnet, plus three settings.
+- `--disallowedTools WebFetch WebSearch`.
+- pip's package index is turned off for the agent (`PIP_NO_INDEX=1`, a dead `PIP_INDEX_URL`, `UV_OFFLINE=1`), so it can't install a released version of the library.
+- **Network access is reduced, not removed.** `curl` and `git clone` from the shell still work, which is the limit of what's possible on this Windows machine without a container.
+- The Opus advisor is turned off: `--settings "{\"advisorModel\":\"\"}"`. This way only Sonnet answers, as the [Haiku test](2026-12-08-sonnet-vs-haiku.md) showed is necessary.
+
+**Calibration**
+- As before: `baseline`, 2 attempts per task, seeds 20000+, saved to a new file (`tasks.hidden-calibrated.trials.jsonl`).
+- **Learnable** means exactly 1 of 2 attempts passed.
+- **Reported separately:**
+  - tasks solved 0 of 2, which may be hard or may be underspecified (hidden tests checking names the description never gives);
+  - tasks solved 2 of 2;
+  - the change from round 2's 79/80 with the tests shown.
+
+**Stopping rule:** unchanged. With fewer than 6 learnable tasks, the study is not run and the calibration is published. With 6 or more, the study set follows amendment 1's rule, with `"study-set-3:"` as the hash salt.
+
+**Next lever if it stays at the ceiling:** larger changes, by filtering the 144 validated tasks on the number of source lines changed. That would be registered as its own amendment before it runs. The definition of "learnable" is not loosened after seeing the data.
+
+**Checked before registering:**
+- 151 offline tests, including one where the agent can't see the hidden test and its own fake test at that path is overwritten.
+- `pip download cantools` fails under the agent's settings.
+- One Sonnet attempt on `git-9d624188ef-h`, at seed 99999 and outside calibration, passed. It was answered by `claude-sonnet-5-5` alone, used 179k tokens and took 99 s.

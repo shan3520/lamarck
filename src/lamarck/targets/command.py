@@ -2,7 +2,8 @@
 
 For each rollout:
   1. materialize a *snapshot* of the repo at the task's base commit (no `.git` inside),
-  2. write in the task's test files from the fixing commit,
+  2. write in the task's test files from the fixing commit (for hidden-test tasks, `meta["hidden_tests"]`,
+     this happens only after the agent has finished, so the agent never sees them and can't edit them),
   3. write the rendered harness to the agent's instruction file (CLAUDE.md / AGENTS.md / AGENT.md),
   4. run the agent command with the task prompt,
   5. run the task's verifier (the tests) in the snapshot,
@@ -93,11 +94,16 @@ def materialize(repo: str | Path, ref: str, dest: str | Path, overlay_commit: st
             tar.extractall(dest, filter="data")
         except TypeError:  # Python without extraction filters
             tar.extractall(dest)
-    for rel in overlay_files:
-        target = dest / rel
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(_git_bytes(repo, "show", f"{overlay_commit}:{rel}"))
+    overlay(repo, overlay_commit, dest, overlay_files)
     return dest
+
+
+def overlay(repo: str | Path, commit: str | None, dest: str | Path, files: list[str] | tuple) -> None:
+    """Write `files` into `dest` with their content at `commit`, replacing whatever is there."""
+    for rel in files:
+        target = Path(dest) / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(_git_bytes(repo, "show", f"{commit}:{rel}"))
 
 
 @dataclass
@@ -106,6 +112,7 @@ class CommandTarget:
     harness_file: str = "CLAUDE.md"
     timeout: int = 1800
     name: str = "command"
+    env: dict | None = None  # extra environment variables for the agent, e.g. {"PIP_NO_INDEX": "1"}
 
     def run(self, harness: Harness, task: Task, seed: int) -> Trial:
         meta = task.meta
@@ -114,12 +121,16 @@ class CommandTarget:
                 raise ValueError(f"task {task.id} lacks meta[{key!r}]; CommandTarget needs git-mined tasks")
         tmp = Path(tempfile.mkdtemp(prefix="lamarck-"))
         try:
-            wd = materialize(meta["repo"], meta["base"], tmp / "wd", meta["commit"], meta.get("test_files", []))
+            hidden = bool(meta.get("hidden_tests"))
+            tests = meta.get("test_files", [])
+            wd = materialize(meta["repo"], meta["base"], tmp / "wd", meta["commit"], [] if hidden else tests)
             (wd / self.harness_file).write_text(harness.render(), encoding="utf-8")
             prompt_file = tmp / "prompt.md"
             prompt_file.write_text(expand_python(task.prompt), encoding="utf-8")
             cmd = expand_python(self.agent_cmd).format(prompt_file=prompt_file.as_posix(), workdir=wd.as_posix())
-            res = _proc.run(cmd, shell=True, cwd=wd, timeout=self.timeout, env=agent_env())
+            env = agent_env()
+            env.update({str(k): str(v) for k, v in (self.env or {}).items()})
+            res = _proc.run(cmd, shell=True, cwd=wd, timeout=self.timeout, env=env)
             out, err, code = res.stdout, res.stderr + ("\nagent timed out" if res.timed_out else ""), res.returncode
             if code == QUOTA_EXIT_CODE:
                 raise FatalRunError("model provider unavailable inside the agent (exit 75): " + " ".join(err.split())[-400:])
@@ -147,6 +158,8 @@ class CommandTarget:
                                            or _LIMIT_TEXT.search(str(cc.get("result") or ""))):
                     raise FatalRunError(f"Claude Code API error {cc.get('api_error_status') or ''}: {str(cc.get('result'))[:200]}")
                 models = sorted((cc.get("modelUsage") or {}).keys())  # what really answered (a gateway may swap models)
+            if hidden:  # the real tests go in only now, over anything the agent wrote at those paths
+                overlay(meta["repo"], meta["commit"], wd, tests)
             v = verify(task, out, workdir=wd)
             trace = f"AGENT OUTPUT (tail):\n{out[-3000:]}\n\nAGENT STDERR (tail):\n{err[-1000:]}\n\nVERIFIER: {v.detail or 'PASS'}"
             return Trial(task.id, v.passed, output=out[-4000:], detail=v.detail, trace=trace, tokens=tokens, score=v.score, models=models)

@@ -164,3 +164,41 @@ def validate_suite(suite: TaskSuite, max_seconds: float = 120.0, log=print, repe
             log(f"  {'OK  ' if v.ok else 'DROP'} {t.id} ({v.seconds:.1f}s) {v.note}")
     keep = {v.task_id for v in results if v.ok}
     return TaskSuite([t for t in suite.tasks if t.id in keep]), results
+
+
+HIDDEN_SUFFIX = "-h"
+
+
+def hide_tests(suite: TaskSuite) -> TaskSuite:
+    """Harder versions of git-mined tasks: the agent gets only the change description, not the tests.
+
+    With the tests shown, a strong agent solves almost every task ("make these failing tests pass" is mostly
+    spelled out): Claude Code with Sonnet 5.5 solved 79 of 80 attempts on recent commits. Here the agent sees
+    the commit message and may run and add its own tests; the real tests are written in only after it
+    finishes (see CommandTarget) and decide the result. The fail-before / pass-after check doesn't depend on
+    what the agent is shown, so validated tasks stay valid.
+
+    Converted tasks get new ids (suffix "-h"): saved attempts are keyed by task id, so reusing the old ids
+    would silently replay attempts made with the tests shown.
+
+    Expect some tasks to become impossible rather than hard: hidden tests may check exact names a commit
+    message never mentions. Calibration sets those aside (solved on no attempt)."""
+    out = []
+    for t in suite.tasks:
+        if t.meta.get("hidden_tests"):
+            out.append(t)
+            continue
+        meta = t.meta
+        for key in ("repo", "commit", "test_files"):
+            if key not in meta:
+                raise ValueError(f"task {t.id} lacks meta[{key!r}]: only git-mined tasks can hide their tests")
+        message = _git(meta["repo"], "log", "-1", "--format=%s%n%n%b", meta["commit"]).strip()
+        run_cmd = str(t.verifier.get("cmd", ""))
+        for f in meta["test_files"]:
+            run_cmd = run_cmd.replace(f" {f}", "")
+        prompt = (f"{message}\n\nImplement this change in the repository. After you finish, hidden tests will check it. "
+                  f"You may run the existing tests and add your own.\n"
+                  + (f"The test suite runs with: {run_cmd}\n" if run_cmd else ""))
+        out.append(Task(f"{t.id}{HIDDEN_SUFFIX}", prompt, dict(t.verifier), t.split, [*t.tags, "hidden-tests"],
+                        {**meta, "hidden_tests": True, "shown_tests_id": t.id}))
+    return TaskSuite(out)

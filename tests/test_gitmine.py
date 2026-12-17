@@ -117,3 +117,47 @@ def test_validate_drops_flaky_task(repo, monkeypatch):
 def test_mine_since_skips_older_commits(repo):
     cfg = MineConfig(test_cmd=f'"{sys.executable}" {{tests}}', heldout_fraction=0.0, since="2090-01-01")
     assert mine_git_tasks(repo, cfg).tasks == []
+
+
+def _hidden_task(repo):
+    from lamarck.gitmine import hide_tests
+    from lamarck.tasks import TaskSuite
+
+    shown = mine_git_tasks(repo, MineConfig(test_cmd=f'"{sys.executable}" {{tests}}', heldout_fraction=0.0))
+    return shown.tasks[0], hide_tests(TaskSuite(list(shown.tasks))).tasks[0]
+
+
+def test_hide_tests_gives_only_the_change_description(repo):
+    shown, hidden = _hidden_task(repo)
+    assert hidden.id == shown.id + "-h"  # new id: attempts saved for the shown-tests task are never replayed
+    assert hidden.prompt.startswith("Add mul()") and "Users need multiplication." in hidden.prompt
+    assert "test_mul.py" not in hidden.prompt and "hidden tests" in hidden.prompt
+    assert hidden.meta["hidden_tests"] and hidden.verifier == shown.verifier and "hidden-tests" in hidden.tags
+
+
+def test_hidden_tests_are_absent_during_the_run_and_restored_for_the_check(repo, tmp_path):
+    _, task = _hidden_task(repo)
+    probe = tmp_path / "probe.py"
+    probe.write_text(
+        "import pathlib, sys\n"
+        "seen = pathlib.Path('test_mul.py').exists()\n"
+        "pathlib.Path('test_mul.py').write_text('print(\"agent wrote a test that always passes\")\\n')\n"
+        f"pathlib.Path({str(tmp_path / 'seen.txt')!r}).write_text(str(seen))\n"
+    )
+    lazy = CommandTarget(agent_cmd=f'"{sys.executable}" "{probe.as_posix()}"').run(Harness({}), task, 0)
+    assert (tmp_path / "seen.txt").read_text() == "False"  # the agent never saw the real test
+    assert not lazy.passed  # its own always-passing test at that path was replaced by the real one
+
+    fix = tmp_path / "fix.py"
+    fix.write_text("import pathlib\npathlib.Path('calc.py').write_text("
+                   "'def add(a, b):\\n    return a + b\\n\\n\\ndef mul(a, b):\\n    return a * b\\n')\n")
+    good = CommandTarget(agent_cmd=f'"{sys.executable}" "{fix.as_posix()}"').run(Harness({}), task, 0)
+    assert good.passed
+
+
+def test_command_target_passes_extra_env_to_the_agent(repo, tmp_path):
+    shown, _ = _hidden_task(repo)
+    show = tmp_path / "env.py"
+    show.write_text(f"import os, pathlib\npathlib.Path({str(tmp_path / 'env.txt')!r}).write_text(os.environ.get('PIP_NO_INDEX', 'unset'))\n")
+    CommandTarget(agent_cmd=f'"{sys.executable}" "{show.as_posix()}"', env={"PIP_NO_INDEX": 1}).run(Harness({}), shown, 0)
+    assert (tmp_path / "env.txt").read_text() == "1"
