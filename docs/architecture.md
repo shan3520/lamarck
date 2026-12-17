@@ -30,7 +30,7 @@ tasks ──► evaluate seed (avg@k) ──► archive root
 | `evaluate.py` | Runs k rollouts per task (`avg@k`) and estimates a bootstrap noise band. Infrastructure errors count as failures; fatal errors (out of credits, auth, daily quota) stop the run. `TrialCache` stores every rollout for resume. |
 | `miner.py` | Splits tasks into reliable / variance / wall, clusters failures by a normalized signature, and pairs passing with failing rollouts of the same task. Raw traces are kept, because summarized feedback loses the signal (Meta-Harness). |
 | `critic.py` | A cheap, deterministic screen before any rollout is spent: leakage, size, edit budget, allowed files. Plus the annealed edit budget. |
-| `selection.py` | DarwinX preserve-and-extend: gain g = ΣΔ, regression R on the preservation set; solved-set classes; screen and confirm decisions; cost rule; held-out gate. |
+| `selection.py` | DarwinX preserve-and-extend: gain g = ΣΔ, regression R on the preservation set; solved-set classes; screen and confirm decisions; cost rule; held-out gate (noise band plus a sign test over tasks, shared with `compare`). |
 | `archive.py` | Tree of every variant. Parent selection exploits the best confirmed lineage with probability 1−β and broadens otherwise. Finds specialists for merging. |
 | `evolve.py` | The loop above. |
 | `proposers/llm.py` | LLM proposer: sees the current harness, failure clusters with trace excerpts, and the history of tried hypotheses; returns JSON proposals. |
@@ -72,5 +72,5 @@ tasks ──► evaluate seed (avg@k) ──► archive root
 2. Prefer commits newer than the target model's training data, to avoid memorization.
 3. Drop huge refactors. A task should be a focused change.
 4. `calibrate` with the agent you will evolve: keep only tasks it sometimes solves. Walls and already-solved tasks score the same under every harness, so they hide real gains in noise. Calibration rollouts use their own seeds and are never reused by the run, because tasks are selected on them.
-5. Use at least 20 held-out rollouts (tasks × `k_heldout`), or the verdict will be INCONCLUSIVE.
+5. Use at least 20 held-out rollouts (tasks × `k_heldout`), or the verdict will be INCONCLUSIVE. Use at least 5 held-out tasks, and in practice more: SHIP also needs enough held-out tasks to improve (one-sided sign test over tasks, p < 0.05).
 6. Use `{python}` in commands, so tests run in the same environment as Lamarck.

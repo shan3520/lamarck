@@ -88,7 +88,7 @@ The report also gives the noise band itself, which is the smallest difference th
 The plan is written before any attempt runs. Re-running the same command resumes from saved attempts. Running a *different* plan into the same `--out` is refused, so a test can't be quietly repeated until it passes.
 
 ### `lamarck confirm RUN_DIR`
-One **pre-registered** re-test of a finished run's held-out verdict, for when it lands inside the noise band. The seed and best harnesses get `--extra-k` more rollouts on the *same* held-out tasks, with seeds the run never used. These are pooled with the run's own held-out rollouts, and the run's gate is applied once.
+One **pre-registered** re-test of a finished run's held-out verdict, for when it lands inside the noise band. The seed and best harnesses get `--extra-k` more rollouts on the *same* held-out tasks, with seeds the run never used. These are pooled with the run's own held-out rollouts, and the run's gate is applied once: the noise band plus the sign test over tasks, as for `compare`.
 
 - The plan (tasks, rollouts, seeds, rule) is written to `RUN_DIR/confirmation_plan.json` before anything runs, and it can't be changed afterwards.
 - The result goes to `RUN_DIR/confirmation.json`. A second confirmation of the same run is refused: re-testing until something passes is p-hacking.
@@ -116,7 +116,7 @@ Evolves the harness.
 ### Exit codes (`run`)
 | Code | Meaning |
 |---|---|
-| 0 | **SHIP**: a variant beat the seed on held-out tasks by more than the noise band |
+| 0 | **SHIP**: a variant beat the seed on held-out tasks by more than the noise band, and enough held-out tasks improved (sign test p < 0.05, so at least 5) |
 | 1 | Aborted at the confirmation prompt |
 | 2 | Not shipped: DO NOT SHIP, INCONCLUSIVE, or no variant beat the seed |
 | 4 | **Paused**: out of credits/quota, or an authentication error. Progress is saved; fix the cause, then `--resume` |

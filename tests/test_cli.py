@@ -9,7 +9,12 @@ def test_demo_writes_run_directory(tmp_path):
     assert main(["demo", "--iterations", "4", "--out", str(out)]) == 0
     for f in ("report.md", "archive.json", "summary.json", "best_harness.rendered.md", "log.txt"):
         assert (out / f).exists(), f
-    assert json.loads((out / "summary.json").read_text())["rollouts"] > 0
+    summary = json.loads((out / "summary.json").read_text())
+    assert summary["rollouts"] > 0
+    # per-task held-out scores are kept, so the sign test behind the verdict can be re-checked
+    from lamarck.selection import sign_test_p, task_moves
+    up, down = task_moves(summary["root_heldout_rates"], summary["best_heldout_rates"])
+    assert summary["ship"] and sign_test_p(up, down) < 0.05
 
 
 def test_init_then_run_with_simulated_backends(tmp_path):

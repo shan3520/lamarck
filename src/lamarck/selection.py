@@ -13,6 +13,7 @@ Implements, clean-room from the papers:
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 
 IMPROVER = "improver"
@@ -118,10 +119,46 @@ def _cost_rule(cmp: Comparison, token_delta: float, cfg: GateConfig, parent_toke
     return None
 
 
-def heldout_gate(base_mean: float, cand_mean: float, noise: float, noise_mult: float = 1.0) -> Decision:
-    """Ship only if the held-out improvement clears the held-out noise band."""
+SIGN_ALPHA = 0.05  # one-sided; with no task moving the other way, at least 5 tasks must move (0.5**5 = 0.031)
+_EPS = 1e-9
+
+
+def sign_test_p(up: int, down: int) -> float:
+    """One-sided exact sign test: the chance of >= `up` of the (up + down) differing tasks moving up if each
+    were a coin flip. Tasks with the same score in both versions carry no direction and are left out."""
+    n = up + down
+    if n == 0:
+        return 1.0
+    return sum(math.comb(n, i) for i in range(up, n + 1)) / 2 ** n
+
+
+def task_moves(base_rates: dict[str, float], cand_rates: dict[str, float]) -> tuple[int, int]:
+    """(tasks the candidate scored higher on, tasks it scored lower on)."""
+    ids = base_rates.keys() & cand_rates.keys()
+    up = sum(cand_rates[t] > base_rates[t] + _EPS for t in ids)
+    down = sum(cand_rates[t] < base_rates[t] - _EPS for t in ids)
+    return up, down
+
+
+def heldout_gate(base_mean: float, cand_mean: float, noise: float, noise_mult: float = 1.0,
+                 base_rates: dict[str, float] | None = None, cand_rates: dict[str, float] | None = None,
+                 alpha: float = SIGN_ALPHA) -> Decision:
+    """Ship only if the held-out improvement clears the held-out noise band AND enough held-out tasks
+    improved (one-sided sign test p < alpha). Without per-task rates, only the noise band is checked.
+
+    The second check matters at the ceiling: when the seed solves nearly every held-out task, the noise
+    band shrinks to almost nothing and one lucky rollout could clear it (Sonnet vs Haiku, 2026-12-08)."""
     delta = cand_mean - base_mean
     floor = noise_mult * noise
-    if delta > floor:
-        return Decision(True, f"held-out +{delta * 100:.1f} pts > noise {floor * 100:.1f} pts")
-    return Decision(False, f"held-out {delta * 100:+.1f} pts does not clear noise {floor * 100:.1f} pts")
+    if delta <= floor:
+        return Decision(False, f"held-out {delta * 100:+.1f} pts does not clear noise {floor * 100:.1f} pts")
+    band = f"held-out +{delta * 100:.1f} pts > noise {floor * 100:.1f} pts"
+    if base_rates is None or cand_rates is None:
+        return Decision(True, band)
+    up, down = task_moves(base_rates, cand_rates)
+    p = sign_test_p(up, down)
+    moved = f"{up} held-out task{'s' * (up != 1)} improved, {down} got worse"
+    if p >= alpha:
+        return Decision(False, f"{band}, but only {moved}: too few tasks to tell a real gain from luck "
+                               f"(sign test p = {p:.2f}, needs < {alpha:g})")
+    return Decision(True, f"{band}, {moved} (sign test p = {p:.3f})")

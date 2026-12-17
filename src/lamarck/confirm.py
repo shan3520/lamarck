@@ -4,7 +4,7 @@ A run's held-out check can land in the noise band (run 8: +5.0 pts against a 9.3
 Re-testing until it passes would be p-hacking, so confirmation is a single look, declared in
 advance: the seed and best harnesses get `extra_k` more rollouts on the *same* never-seen
 tasks, with seeds the run never used; these are pooled with the run's held-out rollouts, and
-the run's own gate (gain > noise band) is applied once. A second confirmation is refused.
+the run's own gate (gain > noise band, and enough tasks improved) is applied once. A second confirmation is refused.
 """
 
 from __future__ import annotations
@@ -46,7 +46,7 @@ def confirm(target: Target, archive: Archive, best_id: str, heldout: list[Task],
         results.append(done.merge(more))
     root_r, best_r = results
     noise = math.sqrt(noise_band(root_r) ** 2 + noise_band(best_r) ** 2)
-    d = heldout_gate(root_r.mean, best_r.mean, noise, gate.noise_mult)
+    d = heldout_gate(root_r.mean, best_r.mean, noise, gate.noise_mult, root_r.rates, best_r.rates)
     return Confirmation(best_id, len(heldout), k_done + extra_k, root_r.mean, best_r.mean, root_r.pass_rate, best_r.pass_rate,
                         (best_r.mean - root_r.mean) * 100, noise * 100 * gate.noise_mult, d.accept, d.reason)
 

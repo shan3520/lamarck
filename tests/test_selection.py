@@ -67,3 +67,15 @@ def test_per_success_cost_rule_replays_real_repo_run6():
 def test_per_success_rule_allows_any_cost_when_parent_solves_nothing():
     c = compare({"a": 0.0, "b": 0.0}, {"a": 0.5, "b": 0.0})
     assert screen(c, 0.0, 2, GateConfig(), token_delta_per_rollout=50_000, parent_tokens=1000).accept
+
+
+def test_heldout_gate_needs_enough_tasks_to_improve():
+    base = {f"t{i}": 1.0 for i in range(40)}
+    base["t0"] = 0.5
+    one = {**base, "t0": 1.0}  # the Sonnet vs Haiku shape: one task decides the whole gain
+    d = heldout_gate(sum(base.values()) / 40, 1.0, 0.009, 1.0, base, one)
+    assert not d.accept and "too few tasks" in d.reason
+    assert heldout_gate(sum(base.values()) / 40, 1.0, 0.009).accept  # the noise band alone would ship it
+    low = {f"t{i}": 0.0 for i in range(8)}
+    six_up = {f"t{i}": 1.0 if i < 6 else 0.0 for i in range(8)}
+    assert heldout_gate(0.0, 0.75, 0.1, 1.0, low, six_up).accept

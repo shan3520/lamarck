@@ -102,6 +102,9 @@ def write_run(result: RunResult, out: Path, title: str) -> None:
         "best_heldout": result.best.heldout_mean,
         "rollouts": result.total_rollouts,
         "tokens": result.total_tokens,
+        # per-task held-out scores, so the verdict (noise band + sign test over tasks) can be re-checked later
+        "root_heldout_rates": result.root_heldout.rates if result.root_heldout else None,
+        "best_heldout_rates": result.best_heldout.rates if result.best_heldout else None,
     }
     (out / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
@@ -359,7 +362,8 @@ def cmd_confirm(args) -> int:
         "run": str(run), "best": summary["best"], "heldout_tasks": [t.id for t in suite.heldout()],
         "k_done": k_done, "extra_k": args.extra_k, "seeds": [HELDOUT_SEED + k_done, HELDOUT_SEED + k_done + args.extra_k - 1],
         "rule": f"pool the run's {k_done} held-out rollouts per task with {args.extra_k} new ones (new seeds) for the seed and best "
-                f"harnesses; SHIP only if the held-out gain exceeds noise_mult ({gate.noise_mult}) x the combined bootstrap noise band. One look only.",
+                f"harnesses; SHIP only if the held-out gain exceeds noise_mult ({gate.noise_mult}) x the combined bootstrap noise band "
+                "and enough held-out tasks improved (one-sided sign test over tasks, p < 0.05). One look only.",
         "registered": time.strftime("%Y-%m-%d %H:%M"),
     }
     if plan_path.exists():

@@ -16,6 +16,7 @@ from dataclasses import asdict, dataclass, field
 
 from .evaluate import EvalResult, TrialCache, evaluate, noise_band
 from .harness import Harness
+from .selection import SIGN_ALPHA, sign_test_p, task_moves  # noqa: F401  (re-exported)
 from .targets.base import Target
 from .tasks import Task
 
@@ -61,27 +62,6 @@ class CompareResult:
 def _tokens(res: EvalResult) -> float:
     n = sum(len(v) for v in res.trials.values())
     return res.tokens / n if n else 0.0
-
-
-SIGN_ALPHA = 0.05  # one-sided; with no task moving the other way, at least 5 tasks must move (0.5**5 = 0.031)
-_EPS = 1e-9
-
-
-def sign_test_p(up: int, down: int) -> float:
-    """One-sided exact sign test: the chance of >= `up` of the (up + down) differing tasks moving up if each
-    were a coin flip. Tasks with the same score in both versions carry no direction and are left out."""
-    n = up + down
-    if n == 0:
-        return 1.0
-    return sum(math.comb(n, i) for i in range(up, n + 1)) / 2 ** n
-
-
-def task_moves(base_rates: dict[str, float], cand_rates: dict[str, float]) -> tuple[int, int]:
-    """(tasks the candidate scored higher on, tasks it scored lower on)."""
-    ids = base_rates.keys() & cand_rates.keys()
-    up = sum(cand_rates[t] > base_rates[t] + _EPS for t in ids)
-    down = sum(cand_rates[t] < base_rates[t] - _EPS for t in ids)
-    return up, down
 
 
 def decide(base_mean: float, cand_mean: float, noise: float, n_rollouts: int, min_rollouts: int = 20,

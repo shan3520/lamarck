@@ -291,7 +291,7 @@ class Evolver:
             root_h = self._eval(self.archive.root_harness, self.heldout, cfg.k_heldout, seed_offset=10_000)
             best_h = self._eval(self.archive.harness(best), self.heldout, cfg.k_heldout, seed_offset=10_000)
             noise = math.sqrt(noise_band(root_h) ** 2 + noise_band(best_h) ** 2)
-            decision = heldout_gate(root_h.mean, best_h.mean, noise, cfg.gate.noise_mult)
+            decision = heldout_gate(root_h.mean, best_h.mean, noise, cfg.gate.noise_mult, root_h.rates, best_h.rates)
             n_held = len(self.heldout) * cfg.k_heldout
             if n_held < cfg.gate.min_heldout_rollouts:
                 decision = Decision(False, f"inconclusive: only {n_held} held-out rollouts (need >= {cfg.gate.min_heldout_rollouts}); "
