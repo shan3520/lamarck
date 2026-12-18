@@ -108,3 +108,11 @@ Calibration on the recent pool: 39 tasks were solved 2 of 2, **1 was learnable**
 - 151 offline tests, including one where the agent can't see the hidden test and its own fake test at that path is overwritten.
 - `pip download cantools` fails under the agent's settings.
 - One Sonnet attempt on `git-9d624188ef-h`, at seed 99999 and outside calibration, passed. It was answered by `claude-sonnet-5-5` alone, used 179k tokens and took 99 s.
+
+## Outcome of amendment 2 (recorded 2026-12-18)
+Calibration with hidden tests:
+- **21 tasks solved 2 of 2, 3 learnable, 16 solved 0 of 2.**
+- The learnable tasks are `git-5920f7cd81-h` (whenever), `git-9eb96a1835-h` (cantools) and `git-588a14b897-h` (sqlite-utils).
+- 45 of 80 attempts passed, every one answered by `claude-sonnet-5-5`, with no technical failures.
+
+That is fewer than 6 learnable tasks, so under the stopping rule **the tips study is not run**. Results are in [round 3 of the calibration write-up](2026-12-08-claude-code-calibration.md#round-3-the-same-tasks-with-the-tests-hidden-2026-12-18). Any next step will be registered as amendment 3 before it runs.

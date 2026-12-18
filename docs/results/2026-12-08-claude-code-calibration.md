@@ -63,3 +63,39 @@ Per-task calibration results: [`examples/claude-md-study/round1-calibration-repo
 - **The snapshot without `.git` is not a full sandbox.** The agent can still reach the internet, and in one attempt it took code from a released version of the library. For this task that release came after the target change, so it contained a version of the answer. Here it didn't help, because the code didn't fit and the attempt failed. A search of the saved output found no other attempt that mentions it. Lamarck keeps only the end of each attempt's output, so this check is not complete. Studies where this matters should run the agent with no network access.
 
 Per-task results: [`round2-calibration-report.json`](../../examples/claude-md-study/round2-calibration-report.json).
+
+## Round 3: the same tasks with the tests hidden (2026-12-18)
+The same 40 recent tasks, under [amendment 2](2026-12-08-claude-md-study-plan.md#amendment-2-hidden-tests-registered-2026-12-17-before-any-calibration-attempt-on-them), registered before any attempt. What changed:
+- **Tests hidden:** the agent got only the commit message and the repository's test command. The real tests were written in after it finished.
+- **Less internet:** pip's package index was turned off and the web tools were blocked.
+- **No advisor:** the Opus advisor was off.
+
+| | Tests shown (round 2) | Tests hidden (round 3) |
+|---|---|---|
+| Attempts passed | 79 / 80 | **45 / 80** |
+| Tasks solved on both attempts | 39 | 21 |
+| Solved on 1 of 2 ("learnable") | 1 | **3** |
+| Failed both attempts | 0 | **16** |
+| Time per attempt | median 51 s | median 56 s, longest 6.3 min |
+| API-equivalent price, 80 attempts | $16.35 | $12.95 |
+
+Every attempt was answered by `claude-sonnet-5-5` alone, with no technical failures.
+
+**By repository:**
+- sqlite-utils: 10 solved, 1 learnable, 4 failed both.
+- cantools: 7 solved, 1 learnable, 6 failed both.
+- whenever: 4 solved, 1 learnable, 6 failed both.
+
+### What round 3 shows
+- **Hiding the tests is what made the tasks hard.** The tasks, model and instructions were the same as round 2, but the pass rate fell from 99% to 56%.
+- **The tasks split into "always" and "never".** 37 of 40 tasks went 2/2 or 0/2. Only 3 are learnable, which is fewer than the 6 the stopping rule needs, so **the tips study is again not run**.
+- **Most failures are near misses on details the description doesn't give.**
+  - Half of the 35 failed attempts failed 3 or fewer of the hidden tests: an exit code, an error message's wording, the exact SQL text, one edge case.
+  - Only 3 failed attempts hit a missing name (an import or attribute the description never mentions).
+  - So many "walls" are probably underspecified rather than beyond the model. They might still be solvable with better habits, such as following the repository's existing conventions. Even so, they are not counted as learnable, because the registered definition isn't changed after seeing data.
+- **The network block worked.**
+  - Sonnet again broke the cantools file split (`git-3bf1b93748-h`) by deleting the 2,400-line original before copying it. Both attempts.
+  - This time `pip download cantools` failed, so it couldn't take a released version. It stopped and asked for the file back.
+- **A remaining leak path:** in one of those attempts, the agent started searching the whole drive for a copy of the file, and the search was stopped before it finished. The repositories the tasks come from sit on the same drive, with full history. A study that must rule out copying should run the agent in a container that can't see them.
+
+Per-task results: [`round3-calibration-report.json`](../../examples/claude-md-study/round3-calibration-report.json).
