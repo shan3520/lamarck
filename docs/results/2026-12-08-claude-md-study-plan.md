@@ -234,3 +234,6 @@ A modest benefit can still be missed, so NO CLEAR DIFFERENCE would not show that
 ### Checked before registering
 - All 80 tasks still fail before the real fix and pass after it, under the task environment's Python (one run each, after three each in amendment 1).
 - None of the 80 shares a commit with the 40 used before, and no prompt names a hidden test file.
+
+## Outcome of amendment 4 (recorded 2026-12-25)
+**NO CLEAR DIFFERENCE:** 50 of 80 tasks solved without the tip, 52 with it (+2.5 points, noise band 7.6). 3 tasks were solved only with the tip and 1 only without it. All 160 attempts were answered by `claude-sonnet-5-5`, with no technical failures, and Claude Code stayed at 2.1.358. Nothing was changed or added after the first attempt. Full write-up: [2026-12-25-repo-conventions-tip.md](2026-12-25-repo-conventions-tip.md).
