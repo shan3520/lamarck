@@ -1,0 +1,623 @@
+{
+  "verdict": "NO CLEAR DIFFERENCE",
+  "reason": "+2.5 pts is inside the noise band of 7.6 pts",
+  "tasks": 80,
+  "k": 1,
+  "base_mean": 0.625,
+  "cand_mean": 0.65,
+  "base_pass": 0.625,
+  "cand_pass": 0.65,
+  "delta_pts": 2.500000000000002,
+  "noise_pts": 7.615319952524866,
+  "base_tokens": 281103.1,
+  "cand_tokens": 298703.625,
+  "infra_errors": 0,
+  "rows": [
+    {
+      "task_id": "git-3db0c57a3b-h",
+      "base_passes": 0,
+      "cand_passes": 0,
+      "k": 1
+    },
+    {
+      "task_id": "git-75ba588462-h",
+      "base_passes": 0,
+      "cand_passes": 0,
+      "k": 1
+    },
+    {
+      "task_id": "git-77d241959c-h",
+      "base_passes": 0,
+      "cand_passes": 0,
+      "k": 1
+    },
+    {
+      "task_id": "git-f10459cffb-h",
+      "base_passes": 0,
+      "cand_passes": 0,
+      "k": 1
+    },
+    {
+      "task_id": "git-ac280a2506-h",
+      "base_passes": 0,
+      "cand_passes": 0,
+      "k": 1
+    },
+    {
+      "task_id": "git-b75edf4b30-h",
+      "base_passes": 1,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-577f3011e5-h",
+      "base_passes": 1,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-ce80148ee3-h",
+      "base_passes": 0,
+      "cand_passes": 0,
+      "k": 1
+    },
+    {
+      "task_id": "git-a2e6ea2eca-h",
+      "base_passes": 1,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-1a75f8ca33-h",
+      "base_passes": 0,
+      "cand_passes": 0,
+      "k": 1
+    },
+    {
+      "task_id": "git-b37b8cf8c8-h",
+      "base_passes": 0,
+      "cand_passes": 0,
+      "k": 1
+    },
+    {
+      "task_id": "git-d100264e9c-h",
+      "base_passes": 1,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-fcfccea813-h",
+      "base_passes": 0,
+      "cand_passes": 0,
+      "k": 1
+    },
+    {
+      "task_id": "git-57192ef4e3-h",
+      "base_passes": 0,
+      "cand_passes": 0,
+      "k": 1
+    },
+    {
+      "task_id": "git-60811e7305-h",
+      "base_passes": 0,
+      "cand_passes": 0,
+      "k": 1
+    },
+    {
+      "task_id": "git-f7ff3e2027-h",
+      "base_passes": 1,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-7a52214624-h",
+      "base_passes": 0,
+      "cand_passes": 0,
+      "k": 1
+    },
+    {
+      "task_id": "git-2b52b5ed6f-h",
+      "base_passes": 0,
+      "cand_passes": 0,
+      "k": 1
+    },
+    {
+      "task_id": "git-0566a9f128-h",
+      "base_passes": 1,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-98b7de104e-h",
+      "base_passes": 0,
+      "cand_passes": 0,
+      "k": 1
+    },
+    {
+      "task_id": "git-815b6a7d3d-h",
+      "base_passes": 0,
+      "cand_passes": 0,
+      "k": 1
+    },
+    {
+      "task_id": "git-7d43fd50e1-h",
+      "base_passes": 1,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-f66ddcb215-h",
+      "base_passes": 0,
+      "cand_passes": 0,
+      "k": 1
+    },
+    {
+      "task_id": "git-be27a96484-h",
+      "base_passes": 1,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-d36639ed73-h",
+      "base_passes": 1,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-07b603e562-h",
+      "base_passes": 1,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-221774f25a-h",
+      "base_passes": 1,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-b74b727035-h",
+      "base_passes": 0,
+      "cand_passes": 0,
+      "k": 1
+    },
+    {
+      "task_id": "git-d2ac3765ed-h",
+      "base_passes": 0,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-354938f3e6-h",
+      "base_passes": 1,
+      "cand_passes": 0,
+      "k": 1
+    },
+    {
+      "task_id": "git-87cf1c5a00-h",
+      "base_passes": 0,
+      "cand_passes": 0,
+      "k": 1
+    },
+    {
+      "task_id": "git-788c393a30-h",
+      "base_passes": 1,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-7a97d77b93-h",
+      "base_passes": 1,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-a22278b431-h",
+      "base_passes": 0,
+      "cand_passes": 0,
+      "k": 1
+    },
+    {
+      "task_id": "git-f726ea4a65-h",
+      "base_passes": 0,
+      "cand_passes": 0,
+      "k": 1
+    },
+    {
+      "task_id": "git-5b61530965-h",
+      "base_passes": 1,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-0ec0180405-h",
+      "base_passes": 1,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-0bad21280f-h",
+      "base_passes": 0,
+      "cand_passes": 0,
+      "k": 1
+    },
+    {
+      "task_id": "git-30cc95c0a6-h",
+      "base_passes": 1,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-d516e58543-h",
+      "base_passes": 1,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-c16edb2dc4-h",
+      "base_passes": 1,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-8e015d024c-h",
+      "base_passes": 1,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-f5bd18a167-h",
+      "base_passes": 1,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-29ca9d27e2-h",
+      "base_passes": 1,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-397cdcc491-h",
+      "base_passes": 0,
+      "cand_passes": 0,
+      "k": 1
+    },
+    {
+      "task_id": "git-b3aa3f47b7-h",
+      "base_passes": 0,
+      "cand_passes": 0,
+      "k": 1
+    },
+    {
+      "task_id": "git-619770bf42-h",
+      "base_passes": 1,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-16bbfb582d-h",
+      "base_passes": 0,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-01df952e3c-h",
+      "base_passes": 1,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-404e935b63-h",
+      "base_passes": 1,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-b1471b0c4f-h",
+      "base_passes": 1,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-e4935e0644-h",
+      "base_passes": 1,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-3ca481a756-h",
+      "base_passes": 1,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-b1420b93f6-h",
+      "base_passes": 1,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-d12c1fecd5-h",
+      "base_passes": 0,
+      "cand_passes": 0,
+      "k": 1
+    },
+    {
+      "task_id": "git-50938ee6f8-h",
+      "base_passes": 1,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-8384d98a21-h",
+      "base_passes": 1,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-d9a0fd26e0-h",
+      "base_passes": 1,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-1ed95e4ad2-h",
+      "base_passes": 1,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-45af93d463-h",
+      "base_passes": 1,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-3de8507c6b-h",
+      "base_passes": 1,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-6225eba5c8-h",
+      "base_passes": 0,
+      "cand_passes": 0,
+      "k": 1
+    },
+    {
+      "task_id": "git-8572d1e39c-h",
+      "base_passes": 1,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-d1b570f917-h",
+      "base_passes": 1,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-4155755d22-h",
+      "base_passes": 0,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-96793668ed-h",
+      "base_passes": 1,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-7d86118168-h",
+      "base_passes": 1,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-840f5c01a3-h",
+      "base_passes": 1,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-f1cdceaca9-h",
+      "base_passes": 1,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-e762656d06-h",
+      "base_passes": 1,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-884574685f-h",
+      "base_passes": 1,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-3f12201d72-h",
+      "base_passes": 1,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-e6be6267a4-h",
+      "base_passes": 1,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-eb05ffcdfd-h",
+      "base_passes": 1,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-8e2838bcfe-h",
+      "base_passes": 1,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-adc10df981-h",
+      "base_passes": 0,
+      "cand_passes": 0,
+      "k": 1
+    },
+    {
+      "task_id": "git-ebafb84c93-h",
+      "base_passes": 1,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-30bfc87d75-h",
+      "base_passes": 0,
+      "cand_passes": 0,
+      "k": 1
+    },
+    {
+      "task_id": "git-7115474256-h",
+      "base_passes": 1,
+      "cand_passes": 1,
+      "k": 1
+    },
+    {
+      "task_id": "git-a0387791e5-h",
+      "base_passes": 1,
+      "cand_passes": 1,
+      "k": 1
+    }
+  ],
+  "base_models": [
+    "claude-sonnet-5-5"
+  ],
+  "cand_models": [
+    "claude-sonnet-5-5"
+  ],
+  "tasks_better": 3,
+  "tasks_worse": 1,
+  "sign_p": 0.3125,
+  "plan": {
+    "base": "variants/baseline",
+    "candidate": "variants/repo-conventions",
+    "base_fingerprint": "ab809409ea8c",
+    "candidate_fingerprint": "899256406c4f",
+    "base_agent": {
+      "type": "command",
+      "harness_file": "CLAUDE.md",
+      "timeout": 3600,
+      "agent_cmd": "claude -p --model claude-sonnet-5-5 --output-format json --permission-mode acceptEdits --allowedTools Bash PowerShell --disallowedTools WebFetch WebSearch --strict-mcp-config --no-session-persistence --settings \"{{\\\"advisorModel\\\":\\\"\\\"}}\" < {prompt_file}",
+      "env": {
+        "PIP_NO_INDEX": "1",
+        "PIP_INDEX_URL": "http://127.0.0.1:9/simple",
+        "UV_OFFLINE": "1"
+      }
+    },
+    "candidate_agent": {
+      "type": "command",
+      "harness_file": "CLAUDE.md",
+      "timeout": 3600,
+      "agent_cmd": "claude -p --model claude-sonnet-5-5 --output-format json --permission-mode acceptEdits --allowedTools Bash PowerShell --disallowedTools WebFetch WebSearch --strict-mcp-config --no-session-persistence --settings \"{{\\\"advisorModel\\\":\\\"\\\"}}\" < {prompt_file}",
+      "env": {
+        "PIP_NO_INDEX": "1",
+        "PIP_INDEX_URL": "http://127.0.0.1:9/simple",
+        "UV_OFFLINE": "1"
+      }
+    },
+    "tasks": [
+      "git-3db0c57a3b-h",
+      "git-75ba588462-h",
+      "git-77d241959c-h",
+      "git-f10459cffb-h",
+      "git-ac280a2506-h",
+      "git-b75edf4b30-h",
+      "git-577f3011e5-h",
+      "git-ce80148ee3-h",
+      "git-a2e6ea2eca-h",
+      "git-1a75f8ca33-h",
+      "git-b37b8cf8c8-h",
+      "git-d100264e9c-h",
+      "git-fcfccea813-h",
+      "git-57192ef4e3-h",
+      "git-60811e7305-h",
+      "git-f7ff3e2027-h",
+      "git-7a52214624-h",
+      "git-2b52b5ed6f-h",
+      "git-0566a9f128-h",
+      "git-98b7de104e-h",
+      "git-815b6a7d3d-h",
+      "git-7d43fd50e1-h",
+      "git-f66ddcb215-h",
+      "git-be27a96484-h",
+      "git-d36639ed73-h",
+      "git-07b603e562-h",
+      "git-221774f25a-h",
+      "git-b74b727035-h",
+      "git-d2ac3765ed-h",
+      "git-354938f3e6-h",
+      "git-87cf1c5a00-h",
+      "git-788c393a30-h",
+      "git-7a97d77b93-h",
+      "git-a22278b431-h",
+      "git-f726ea4a65-h",
+      "git-5b61530965-h",
+      "git-0ec0180405-h",
+      "git-0bad21280f-h",
+      "git-30cc95c0a6-h",
+      "git-d516e58543-h",
+      "git-c16edb2dc4-h",
+      "git-8e015d024c-h",
+      "git-f5bd18a167-h",
+      "git-29ca9d27e2-h",
+      "git-397cdcc491-h",
+      "git-b3aa3f47b7-h",
+      "git-619770bf42-h",
+      "git-16bbfb582d-h",
+      "git-01df952e3c-h",
+      "git-404e935b63-h",
+      "git-b1471b0c4f-h",
+      "git-e4935e0644-h",
+      "git-3ca481a756-h",
+      "git-b1420b93f6-h",
+      "git-d12c1fecd5-h",
+      "git-50938ee6f8-h",
+      "git-8384d98a21-h",
+      "git-d9a0fd26e0-h",
+      "git-1ed95e4ad2-h",
+      "git-45af93d463-h",
+      "git-3de8507c6b-h",
+      "git-6225eba5c8-h",
+      "git-8572d1e39c-h",
+      "git-d1b570f917-h",
+      "git-4155755d22-h",
+      "git-96793668ed-h",
+      "git-7d86118168-h",
+      "git-840f5c01a3-h",
+      "git-f1cdceaca9-h",
+      "git-e762656d06-h",
+      "git-884574685f-h",
+      "git-3f12201d72-h",
+      "git-e6be6267a4-h",
+      "git-eb05ffcdfd-h",
+      "git-8e2838bcfe-h",
+      "git-adc10df981-h",
+      "git-ebafb84c93-h",
+      "git-30bfc87d75-h",
+      "git-7115474256-h",
+      "git-a0387791e5-h"
+    ],
+    "k": 1,
+    "seeds": [
+      30000,
+      30000
+    ],
+    "rule": "BETTER / WORSE only if the score difference exceeds noise_mult (1.0) x the combined bootstrap noise band, enough tasks moved the same way (one-sided sign test over tasks, p < 0.05) and each version has >= 20 attempts; otherwise NO CLEAR DIFFERENCE / INCONCLUSIVE.",
+    "registered": "2026-12-24 21:28"
+  }
+}
