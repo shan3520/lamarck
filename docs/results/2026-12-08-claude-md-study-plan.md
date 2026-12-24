@@ -116,3 +116,69 @@ Calibration with hidden tests:
 - 45 of 80 attempts passed, every one answered by `claude-sonnet-5-5`, with no technical failures.
 
 That is fewer than 6 learnable tasks, so under the stopping rule **the tips study is not run**. Results are in [round 3 of the calibration write-up](2026-12-08-claude-code-calibration.md#round-3-the-same-tasks-with-the-tests-hidden-2026-12-18). Any next step will be registered as amendment 3 before it runs.
+
+## Amendment 3: one tip on all 40 hidden-test tasks (registered 2026-12-24, before any attempt of this test)
+**Status: registered, not started.** It uses about 160 Sonnet attempts, so it starts only when the author decides to spend them.
+
+### What happened since amendment 2
+Amendment 2 named bigger code changes as the next step if the tasks stayed at the ceiling. They didn't: they split into always solved and never solved. Bigger tasks were looked at anyway, and dropped:
+- **Few usable tasks.** Raising the mining limit from 15 to 60 changed files gave 46 more tasks, and 3 passed validation. 38 failed even with the real fix, 3 already passed before it, and 2 were flaky. In a sample of 10 dropped tasks re-run, most failures came from this machine (Windows time zones, missing package metadata), not from the change being tested.
+- **Size makes tasks unsolvable, not sometimes solvable.** In round 3, 14 of the 18 tasks with 40 or more changed source lines were solved 0 of 2, and only 1 was solved 1 of 2.
+- **Showing the hidden tests' names (`hide-tests --names`) didn't clearly help.** In a pilot outside calibration (seed 99999), Sonnet passed 1 of 4 tasks that round 3 never solved. Four earlier pilot attempts are void: their tests ran under a Python without the libraries' dependencies.
+- **The model changed during that pilot.** `--model sonnet` meant Sonnet 5.5 for the first two attempts and Sonnet 5.6 for the last two, including the one that passed. So the pilot can't separate the names from the newer model.
+
+### Question
+Does adding one line to a plain `CLAUDE.md` change how many of these tasks Claude Code solves?
+
+> Follow the repository's existing conventions for names, errors and output.
+
+**The tip was written after reading round 3's failures on these same 40 tasks**, many of which missed an unstated name, message or output format. A BETTER here would therefore be an in-sample result. It must be confirmed on tasks not used here before anyone claims the tip helps.
+
+This replaces the five tips registered above. None of them has been run.
+
+### Design
+| | |
+|---|---|
+| Base | `variants/baseline` (`ab809409ea8c`) |
+| Candidate | `variants/repo-conventions` (`899256406c4f`): the baseline plus the line above |
+| Tasks | all 40 in `tasks.recent-hidden.json`, the round 3 set, with tests hidden and names not shown |
+| Attempts | 2 per task and version, seeds 30000 and 30001, 160 in total. The baseline is run again; round 3's attempts are not reused |
+| Agent | `lamarck-tip.json`: round 3's settings, with the model named exactly (`claude-sonnet-5-5`) |
+
+Run from `examples/claude-md-study`, with the task environment's Python:
+```bash
+.taskenv/Scripts/python.exe -m lamarck.cli compare -c lamarck-tip.json --base variants/baseline --candidate variants/repo-conventions -k 2 --wait --out compares/repo-conventions
+```
+
+### Verdict rule
+- **BETTER / WORSE:** the score difference exceeds 2 × the combined bootstrap noise band, **and** enough tasks move the same way (one-sided sign test over tasks, p < 0.05). That means at least 5 tasks if none move the other way.
+- **INCONCLUSIVE:**
+  - more than 10% of either side's attempts fail for technical reasons;
+  - the answering model changes within a version;
+  - or the two versions were answered by different models. Lamarck doesn't check this last one yet: it runs all baseline attempts first and compares models only within a version. It is checked by hand from the models listed in the report, and overrides the printed verdict.
+- **NO CLEAR DIFFERENCE:** anything else.
+- **One look.** No attempts, tasks or wording changes are added after seeing results. Usage-limit pauses are allowed, and saved attempts are never re-run.
+
+### What this test can and can't detect
+Simulated with Lamarck's own decision rule and solve rates fitted to round 3 (`power.py`, 4,000 simulated studies per row):
+
+| If the tip really... | BETTER | WORSE | No clear difference |
+|---|---|---|---|
+| changes nothing | 1% | 1% | 98% |
+| makes 3 of the 16 never-solved tasks solvable (75% of the time) | 11% | 0% | 89% |
+| makes 5 solvable | 29% | 0% | 71% |
+| makes 8 solvable | 65% | 0% | 35% |
+| breaks 6 of the 21 always-solved tasks | 0% | 39% | 61% |
+
+- **The most likely result is NO CLEAR DIFFERENCE.** Several never-solved tasks need an exact name or text that no convention reveals, such as a warning class called `PickleOffsetMismatchWarning`.
+- **That result would not show that the tip is useless.** It would only make a large effect unlikely.
+- **More attempts per task help little.** With 4 attempts instead of 2, at twice the cost, the odds in this table stay about the same, because the number of tasks is the limit. They rise only for weaker effects: if 8 tasks become solvable half the time, from 42% to 56%.
+
+### Reporting
+- Published whatever the result: the verdict, the per-task table, tokens per attempt, technical failures, and the models that answered.
+- The Claude Code version is recorded at the start and the end. It was 2.1.358 at registration.
+- **Known limit:** the agent isn't in a container, so it could still find the original repositories on the same drive, as one round 3 attempt began to. Both versions have the same access.
+
+### Checked before registering
+- All 40 tasks still fail before the real fix and pass after it, under the task environment's Python (one run each).
+- `claude-sonnet-5-5` still answers when named exactly (one trivial prompt, not a task).

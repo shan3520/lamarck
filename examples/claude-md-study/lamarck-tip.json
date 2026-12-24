@@ -1,0 +1,21 @@
+{
+  "harness_dir": "variants/baseline",
+  "tasks": "tasks.recent-hidden.json",
+  "target": {
+    "type": "command",
+    "harness_file": "CLAUDE.md",
+    "timeout": 3600,
+    "agent_cmd": "claude -p --model claude-sonnet-5-5 --output-format json --permission-mode acceptEdits --allowedTools Bash PowerShell --disallowedTools WebFetch WebSearch --strict-mcp-config --no-session-persistence --settings \"{{\\\"advisorModel\\\":\\\"\\\"}}\" < {prompt_file}",
+    "env": {
+      "PIP_NO_INDEX": "1",
+      "PIP_INDEX_URL": "http://127.0.0.1:9/simple",
+      "UV_OFFLINE": "1"
+    }
+  },
+  "evolve": {
+    "workers": 2
+  },
+  "gate": {
+    "noise_mult": 2.0
+  }
+}
