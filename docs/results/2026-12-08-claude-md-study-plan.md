@@ -118,7 +118,7 @@ Calibration with hidden tests:
 That is fewer than 6 learnable tasks, so under the stopping rule **the tips study is not run**. Results are in [round 3 of the calibration write-up](2026-12-08-claude-code-calibration.md#round-3-the-same-tasks-with-the-tests-hidden-2026-12-18). Any next step will be registered as amendment 3 before it runs.
 
 ## Amendment 3: one tip on all 40 hidden-test tasks (registered 2026-12-24, before any attempt of this test)
-**Status: registered, not started.** It uses about 160 Sonnet attempts, so it starts only when the author decides to spend them.
+**Status: replaced by [amendment 4](#amendment-4-the-same-tip-on-80-fresh-tasks-registered-2026-12-24-before-any-attempt-of-this-test) on the day it was registered. No attempt of it was ever run.**
 
 ### What happened since amendment 2
 Amendment 2 named bigger code changes as the next step if the tasks stayed at the ceiling. They didn't: they split into always solved and never solved. Bigger tasks were looked at anyway, and dropped:
@@ -182,3 +182,55 @@ Simulated with Lamarck's own decision rule and solve rates fitted to round 3 (`p
 ### Checked before registering
 - All 40 tasks still fail before the real fix and pass after it, under the task environment's Python (one run each).
 - `claude-sonnet-5-5` still answers when named exactly (one trivial prompt, not a task).
+
+## Amendment 4: the same tip on 80 fresh tasks (registered 2026-12-24, before any attempt of this test)
+**This replaces amendment 3 before any of its attempts ran.** The question, the tip, the baseline and the agent are the same. The tasks, the attempts per task and the noise factor change, for two reasons:
+- **The tip had already seen amendment 3's tasks.** It was written after reading failures on those 40. These 80 have never been given to an agent in this study.
+- **More tasks beat more attempts.** For the same 160 attempts, this design has about twice the chance of detecting a real effect (table below).
+
+### Design
+| | |
+|---|---|
+| Base | `variants/baseline` (`ab809409ea8c`) |
+| Candidate | `variants/repo-conventions` (`899256406c4f`): the baseline plus "Follow the repository's existing conventions for names, errors and output." |
+| Tasks | 80, in `tasks.fresh-hidden.json`, with tests hidden and names not shown |
+| Attempts | 1 per task and version, seed 30000, 160 in total |
+| Agent | `lamarck-tip-fresh.json`: Claude Code with `claude-sonnet-5-5` named exactly, the same command as amendment 3 |
+| Noise factor | 1 × the combined band, not 2 ×. The factor of 2 was there because five tips were compared at once. This is one comparison |
+
+**How the 80 were chosen.** Amendment 1 validated 144 tasks, and 104 of them were never used. The 80 with the most changed source lines were taken (10 to 611 lines, ties by task id). They are 61 from sqlite-utils and 19 from cantools. The 24 smallest were left out because in round 3 tasks under 40 lines were nearly always solved (18 of 22 on both attempts), so they can't show an improvement. A first draw by hash was discarded for that reason, before any attempt on any of these tasks.
+
+Run from `examples/claude-md-study`, with the task environment's Python:
+```bash
+.taskenv/Scripts/python.exe -m lamarck.cli compare -c lamarck-tip-fresh.json --base variants/baseline --candidate variants/repo-conventions -k 1 --wait -y --out compares/repo-conventions-fresh
+```
+
+### Verdict rule
+- **BETTER / WORSE:** the score difference exceeds 1 × the combined noise band, **and** enough tasks move the same way (one-sided sign test over tasks, p < 0.05). With one attempt per task, Lamarck's noise band resamples tasks, which is the more cautious of its two methods.
+- **INCONCLUSIVE, NO CLEAR DIFFERENCE and "one look":** as in amendment 3, including the check by hand that both versions were answered by the same model.
+
+### What this test can and can't detect
+From `power_fresh.py`, 4,000 simulated studies per row. "Solvable" means solved 75% of the time. The first block assumes the share of never-solved tasks seen in round 3, which is also what these tasks' sizes predict (about 32 of 80). The second assumes the tasks turn out easier.
+
+| Never solved without the tip | If the tip really... | BETTER | WORSE |
+|---|---|---|---|
+| 32 of 80 | changes nothing | under 1% | under 1% |
+| | makes 6 of them solvable | 19% | 0% |
+| | makes 10 solvable | 54% | 0% |
+| | makes 16 solvable | 91% | 0% |
+| | breaks 12 always-solved tasks | 0% | 71% |
+| 16 of 80 | changes nothing | 1% | 1% |
+| | makes 5 of them solvable | 16% | 0% |
+| | makes 8 solvable | 40% | 0% |
+
+A modest benefit can still be missed, so NO CLEAR DIFFERENCE would not show that the tip is useless.
+
+### Reporting and limits
+- Published whatever the result, with the same contents as amendment 3. Claude Code was 2.1.358 at registration.
+- **Two libraries only.** The result covers sqlite-utils and cantools, mostly the first.
+- **Not in a container.** The agent could still find the original repositories on the same drive. Both versions have the same access.
+- **Order.** Lamarck runs all baseline attempts before the candidate's, so a change in the service between them could affect one side only.
+
+### Checked before registering
+- All 80 tasks still fail before the real fix and pass after it, under the task environment's Python (one run each, after three each in amendment 1).
+- None of the 80 shares a commit with the 40 used before, and no prompt names a hidden test file.
