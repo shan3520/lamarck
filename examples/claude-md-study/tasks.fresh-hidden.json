@@ -1,0 +1,2238 @@
+{
+  "tasks": [
+    {
+      "id": "git-3db0c57a3b-h",
+      "prompt": "table.checks, table.column_checks, table.table_checks, closes #834\n\nRefs #762\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_create_table_parser.py tests/test_introspect.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "f726ea4a65c3ce9eaff67057908ee8f2fe7f81e0",
+        "commit": "3db0c57a3bc9d8468db430ebe0ffd0da213fdda3",
+        "test_files": [
+          "tests/test_create_table_parser.py",
+          "tests/test_introspect.py"
+        ],
+        "src_files": [
+          "docs/changelog.rst",
+          "docs/python-api.rst",
+          "sqlite_utils/create_table_parser.py",
+          "sqlite_utils/db.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-3db0c57a3b"
+      }
+    },
+    {
+      "id": "git-75ba588462-h",
+      "prompt": "Preserve composite UNIQUE constraints in transforms\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_create_table_parser.py tests/test_transform.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "2b52b5ed6f4a6e553e3620d8424374fc7cbf95fd",
+        "commit": "75ba58846206b2c1beb39836134e763bf34177aa",
+        "test_files": [
+          "tests/test_create_table_parser.py",
+          "tests/test_transform.py"
+        ],
+        "src_files": [
+          "docs/changelog.rst",
+          "sqlite_utils/create_table_parser.py",
+          "sqlite_utils/db.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-75ba588462"
+      }
+    },
+    {
+      "id": "git-77d241959c-h",
+      "prompt": "Match column names case-insensitively, closes #760\n\nColumn names passed to Python API methods are now resolved against the\ntable schema case-insensitively, mirroring how SQLite itself compares\nidentifiers (ASCII-only case folding). Fixes KeyError populating\nlast_pk from insert()/upsert(), silently ignored transform()\nrename/drop/types options, duplicate column errors from\ncreate_table(transform=True), redundant lookup() indexes, and\ncase-sensitive foreign key validation.\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_column_casing.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "50938ee6f846ddd792921f5a0353c73134dbbeda",
+        "commit": "77d241959c90d34f3b2122c57a5f134ead61f9f0",
+        "test_files": [
+          "tests/test_column_casing.py"
+        ],
+        "src_files": [
+          "docs/changelog.rst",
+          "sqlite_utils/db.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-77d241959c"
+      }
+    },
+    {
+      "id": "git-f10459cffb-h",
+      "prompt": "table.foreign_keys now handles compound foreign keys, refs #594\n\nThis is a breaking change, since the return type is now a dataclass\nand not a namedtuple.\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_foreign_keys.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "623331b3f4ee78e1ed2618ccfc2e18e0bd77cd36",
+        "commit": "f10459cffbdaaada4a61b6b1b1b4bdb59041e88d",
+        "test_files": [
+          "tests/test_foreign_keys.py"
+        ],
+        "src_files": [
+          "docs/changelog.rst",
+          "docs/python-api.rst",
+          "docs/upgrading.rst",
+          "sqlite_utils/db.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-f10459cffb"
+      }
+    },
+    {
+      "id": "git-ac280a2506-h",
+      "prompt": "`dbc.py`: avoid a magic dict for relation attributes\n\nSigned-off-by: Andreas Lauser <andreas.lauser@mercedes-benz.com>\nApproved-by: Alexander Walz <alexander.walz@mercedes-benz.com>\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q -o pythonpath=src\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q -o pythonpath=src tests/test_database.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/cantools",
+        "base": "814211a8ebcacbc46568959ef4c74903927bdc6c",
+        "commit": "ac280a25069d0bdddfda670f3273434e4fe24d2b",
+        "test_files": [
+          "tests/test_database.py"
+        ],
+        "src_files": [
+          "docs/conf.py",
+          "src/cantools/database/can/formats/dbc.py",
+          "src/cantools/database/can/formats/dbc_specifics.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-ac280a2506"
+      }
+    },
+    {
+      "id": "git-b75edf4b30-h",
+      "prompt": "add_foreign_key() accepts compound keys, composite FK indexes, refs #594\n\ntable.add_foreign_key() and db.add_foreign_keys() now accept lists of\ncolumn names to create compound foreign keys:\n\n    table.add_foreign_key(\n        [\"campus_name\", \"dept_code\"], \"departments\"\n    )\n\nOmitting the other columns uses the compound primary key of the other\ntable. Duplicate detection compares the full column lists.\n\ndb.index_foreign_keys() now creates a single composite index across the\ncolumns of a compound foreign key, rather than an index per column.\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_foreign_keys.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "7d43fd50e186c359cd0c61a6655f15f0d156da87",
+        "commit": "b75edf4b30dd500747f6f9f5f1dcb52c03a5b442",
+        "test_files": [
+          "tests/test_foreign_keys.py"
+        ],
+        "src_files": [
+          "docs/python-api.rst",
+          "sqlite_utils/db.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-b75edf4b30"
+      }
+    },
+    {
+      "id": "git-577f3011e5-h",
+      "prompt": "Create tables with compound foreign keys, refs #594\n\ncreate_table() and friends now accept compound foreign keys, specified\nas lists of column names in the existing tuple forms:\n\n    foreign_keys=[\n        ([\"campus_name\", \"dept_code\"], \"departments\"),\n        ([\"campus_name\", \"dept_code\"], \"departments\", [\"campus_name\", \"dept_code\"]),\n    ]\n\nThe two-item form guesses the compound primary key of the other table.\nCompound keys are rendered as table-level FOREIGN KEY constraints,\nwhile single-column keys keep their inline REFERENCES clauses.\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_foreign_keys.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "d5bf51df35a527aae19417c97eb3949ffb6df5bc",
+        "commit": "577f3011e5bbc5a043b7e4f9d10b06da76e21bf1",
+        "test_files": [
+          "tests/test_foreign_keys.py"
+        ],
+        "src_files": [
+          "docs/python-api.rst",
+          "sqlite_utils/db.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-577f3011e5"
+      }
+    },
+    {
+      "id": "git-ce80148ee3-h",
+      "prompt": "Preserve database metadata when adding CAN databases\n\nCombine nodes, buses and format metadata across DBC, KCD, SYM and ARXML imports. Reject incompatible DBC definitions before modifying the destination, and retain existing message and version behavior.\n\nBuilds on the earlier work by justuswessling in #721.\nFixes #162.\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q -o pythonpath=src\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q -o pythonpath=src tests/test_database_merge.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/cantools",
+        "base": "a417da41c6b84bbb0d2bf5060445797a38b955ac",
+        "commit": "ce80148ee343c36ed0d8d768c0fb2637eca84505",
+        "test_files": [
+          "tests/test_database_merge.py"
+        ],
+        "src_files": [
+          "src/cantools/database/can/database.py",
+          "src/cantools/database/can/formats/dbc/dbc_specifics.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-ce80148ee3"
+      }
+    },
+    {
+      "id": "git-a2e6ea2eca-h",
+      "prompt": "Raise ValueError instead of AssertionError for invalid arguments\n\nUser-facing argument validation in db.py previously used bare\nassert statements, which vanish entirely under python -O and raise\nAssertionError - an exception type callers should not have to\ncatch for input validation. Fifteen validation sites now raise\nValueError with the same messages. Internal invariants (an\nunreachable branch and a post-update rowcount check) remain\nasserts.\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01UnLnhsH25Nnv7LHhekUfPd\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_convert.py tests/test_create.py tests/test_create_view.py tests/test_m2m.py tests/test_recreate.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "f1cdceaca9fb6e46eef12e16e06a6aad959160dc",
+        "commit": "a2e6ea2eca5f2a49c116c9af1a37aba4b1a7eaac",
+        "test_files": [
+          "tests/test_convert.py",
+          "tests/test_create.py",
+          "tests/test_create_view.py",
+          "tests/test_m2m.py",
+          "tests/test_recreate.py"
+        ],
+        "src_files": [
+          "docs/changelog.rst",
+          "sqlite_utils/db.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-a2e6ea2eca"
+      }
+    },
+    {
+      "id": "git-1a75f8ca33-h",
+      "prompt": "Fix FTS4 triggers for updates and deletes (#923)\n\n* Fix FTS4 triggers for updates and deletes\n* Fix trigger suffix type inference\n* Update trigger introspection tests for FTS4\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_fts.py tests/test_introspect.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "7f9b96fac6313d974ce02af0371e69d250f97751",
+        "commit": "1a75f8ca33d9988d78b4b010d3bc21eb47b69662",
+        "test_files": [
+          "tests/test_fts.py",
+          "tests/test_introspect.py"
+        ],
+        "src_files": [
+          "sqlite_utils/db.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-1a75f8ca33"
+      }
+    },
+    {
+      "id": "git-b37b8cf8c8-h",
+      "prompt": "Preserve column before/after comments through .transform()\n\nRefs #762\n\nThe before comment comes before the column definition - the after\ncomment is anything after it but before its trailing comma.\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_create_table_parser.py tests/test_transform.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "b432e686ca3d3449df74899393ab05cb4f40f6d7",
+        "commit": "b37b8cf8c83515a022e7ec0b1599004bb2f7eb55",
+        "test_files": [
+          "tests/test_create_table_parser.py",
+          "tests/test_transform.py"
+        ],
+        "src_files": [
+          "docs/changelog.rst",
+          "docs/python-api.rst",
+          "sqlite_utils/create_table_parser.py",
+          "sqlite_utils/db.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-b37b8cf8c8"
+      }
+    },
+    {
+      "id": "git-d100264e9c-h",
+      "prompt": "Normalize compound foreign key columns to tuples, promote tuples in docs\n\nForeignKey.columns and .other_columns are now tuples rather than lists,\nboth when introspected and when constructed directly (lists are\nnormalized in __post_init__). Tuples are now the documented form for\nspecifying compound foreign keys everywhere - in create_table()\nforeign_keys=, add_foreign_key() and drop_foreign_keys=:\n\n    foreign_keys=[((\"campus_name\", \"dept_code\"), \"departments\")]\n\nLists continue to work as input but are no longer documented.\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_foreign_keys.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "c16edb2dc4a96490b69cdce2a5e8287ed3133924",
+        "commit": "d100264e9c11f73c2f86328846a33e500eeb2118",
+        "test_files": [
+          "tests/test_foreign_keys.py"
+        ],
+        "src_files": [
+          "docs/changelog.rst",
+          "docs/python-api.rst",
+          "docs/upgrading.rst",
+          "sqlite_utils/db.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-d100264e9c"
+      }
+    },
+    {
+      "id": "git-fcfccea813-h",
+      "prompt": "Support ANY column types for strict tables\n\nCloses #790, #820\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_cli.py tests/test_column_affinity.py tests/test_create.py tests/test_extract.py tests/test_transform.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "57192ef4e36c334bc2946a10547bf64d63621127",
+        "commit": "fcfccea8132e4aa6167a14f9afec5a690de7485c",
+        "test_files": [
+          "tests/test_cli.py",
+          "tests/test_column_affinity.py",
+          "tests/test_create.py",
+          "tests/test_extract.py",
+          "tests/test_transform.py"
+        ],
+        "src_files": [
+          "docs/changelog.rst",
+          "docs/cli-reference.rst",
+          "docs/cli.rst",
+          "docs/python-api.rst",
+          "sqlite_utils/__init__.py",
+          "sqlite_utils/cli.py",
+          "sqlite_utils/db.py",
+          "sqlite_utils/utils.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-fcfccea813"
+      }
+    },
+    {
+      "id": "git-57192ef4e3-h",
+      "prompt": "table.transform(rename=...) now preserves indexes, closes #822\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_transform.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "e4784ec1200b7408a037c50009dc07d88a5ac577",
+        "commit": "57192ef4e36c334bc2946a10547bf64d63621127",
+        "test_files": [
+          "tests/test_transform.py"
+        ],
+        "src_files": [
+          "docs/changelog.rst",
+          "sqlite_utils/db.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-57192ef4e3"
+      }
+    },
+    {
+      "id": "git-60811e7305-h",
+      "prompt": "Fix rowid pk and last_rowid regressions in insert/upsert\n\nCloses #781, #783\n\nRefs https://github.com/simonw/sqlite-utils/issues/769#issuecomment-4900618685\n\n* Fix rowid pk and last_rowid regressions in insert/upsert\n\nTwo behaviour regressions in the 4.0 insert/upsert rewrite broke callers\n(notably Datasette's write API) that operate on tables without an explicit\nprimary key. Both are fixed here with regression tests.\n\n1. rowid (and its aliases _rowid_/oid) were rejected as a primary key.\n   Table.pks already reports [\"rowid\"] for a rowid table, but the new pk\n   validation raised InvalidColumns because rowid is not listed among the\n   table's columns, and the insert success path then raised KeyError when\n   looking up the pk value. rowid aliases are now accepted for rowid tables\n   and resolve directly to the rowid.\n\n2. An ignored insert (INSERT OR IGNORE that matched an existing row) no\n   longer populated last_rowid, and only set last_pk when an explicit pk=\n   was passed. It now locates the existing conflicting row by its primary\n   key values and reports that row's rowid and pk, rather than relying on\n   the connection's last inserted rowid.\n\nAdd a shared ROWID_ALIASES constant for the rowid alias names.\n\nCo-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01E7af8SxFZqiCerJB6MqKnY\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_create.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "d314d04215f7337d42c847214861ec7ffe0bf757",
+        "commit": "60811e730509667f702bc08f9bf5fc3fe13b7f45",
+        "test_files": [
+          "tests/test_create.py"
+        ],
+        "src_files": [
+          "sqlite_utils/db.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-60811e7305"
+      }
+    },
+    {
+      "id": "git-f7ff3e2027-h",
+      "prompt": "db.execute() write statements now commit automatically\n\nRaw write statements previously opened an implicit transaction that\nstayed open until something committed it - the write was visible on\nthe same connection, making it look saved, but was silently rolled\nback when the connection closed. execute() now commits any implicit\ntransaction it opens, so raw writes behave like every other write\nin the library: committed as soon as they run, unless an explicit\ntransaction (db.begin() or db.atomic()) is open, in which case they\njoin it.\n\nRow-returning writes such as INSERT ... RETURNING via db.query()\ncommit once their rows have been iterated. atomic(), commit() and\nrollback() now issue literal COMMIT/ROLLBACK statements, which have\nidentical semantics in every sqlite3 connection mode. The CLI bulk\ncommand uses db.atomic() instead of 'with db.conn:'.\n\nThis simplifies the transaction contract to: everything commits\nimmediately unless you explicitly opened a transaction. Docs\nupdated throughout; changelog and upgrading guide cover the\nbreaking change for code that relied on rolling back uncommitted\nexecute() writes.\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01UnLnhsH25Nnv7LHhekUfPd\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_atomic.py tests/test_constructor.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "bcd9a26560ff9fad9993a3b5bf90c5f238982903",
+        "commit": "f7ff3e2027aefb9905ebb2e611e5bbb0a62382c5",
+        "test_files": [
+          "tests/test_atomic.py",
+          "tests/test_constructor.py"
+        ],
+        "src_files": [
+          "docs/changelog.rst",
+          "docs/python-api.rst",
+          "docs/upgrading.rst",
+          "sqlite_utils/cli.py",
+          "sqlite_utils/db.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-f7ff3e2027"
+      }
+    },
+    {
+      "id": "git-7a52214624-h",
+      "prompt": "drop-index command and table.drop_index(index_name)\n\nCloses #626\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_cli.py tests/test_create.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "d302835d57bcf53c36c0dc67356ec292f55a5931",
+        "commit": "7a52214624ae0e2c3fdf07215c1bcfc1393dbd93",
+        "test_files": [
+          "tests/test_cli.py",
+          "tests/test_create.py"
+        ],
+        "src_files": [
+          "docs/changelog.rst",
+          "docs/cli-reference.rst",
+          "docs/cli.rst",
+          "docs/python-api.rst",
+          "sqlite_utils/cli.py",
+          "sqlite_utils/db.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-7a52214624"
+      }
+    },
+    {
+      "id": "git-2b52b5ed6f-h",
+      "prompt": "Preserve AUTOINCREMENT through transforms\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_create_table_parser.py tests/test_transform.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "fcfccea8132e4aa6167a14f9afec5a690de7485c",
+        "commit": "2b52b5ed6f4a6e553e3620d8424374fc7cbf95fd",
+        "test_files": [
+          "tests/test_create_table_parser.py",
+          "tests/test_transform.py"
+        ],
+        "src_files": [
+          "docs/changelog.rst",
+          "sqlite_utils/create_table_parser.py",
+          "sqlite_utils/db.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-2b52b5ed6f"
+      }
+    },
+    {
+      "id": "git-0566a9f128-h",
+      "prompt": "Improve db.query() error handling and transaction safety\n\ndb.query() rejected statements roll back, RETURNING commits immediately.\n\nFixes two transaction bugs in db.query():\n\n- A non-row-returning statement such as an UPDATE was executed and\n  auto-committed by execute() before the ValueError was raised, so the\n  write took effect despite being rejected. query() now runs the\n  statement inside a savepoint and rolls it back before raising, so a\n  rejected statement has no effect on the database - in every\n  connection mode, including autocommit=True.\n\n- INSERT ... RETURNING only committed once the returned generator was\n  fully exhausted, so calling query() without iterating - or partially\n  iterating with next() - left the transaction open and the write could\n  be rolled back on close. The write is now completed and committed at\n  call time, as the documentation already promised. Plain SELECTs are\n  still fetched lazily.\n\nTransaction control statements, VACUUM, ATTACH and DETACH never return\nrows, so query() now rejects them without executing them. PRAGMA\nstatements skip the savepoint guard because some of them - such as\npragma journal_mode=wal - refuse to run inside a transaction.\n\nClaude-Session: https://claude.ai/code/session_012U3iRfJoTZ5vd22cBSF2nJ\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_query.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "04f8971546418962aaf6579d4028c7117d6c3a20",
+        "commit": "0566a9f128e19475f5cb423043820fb4119051cc",
+        "test_files": [
+          "tests/test_query.py"
+        ],
+        "src_files": [
+          "docs/changelog.rst",
+          "docs/python-api.rst",
+          "docs/upgrading.rst",
+          "sqlite_utils/db.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-0566a9f128"
+      }
+    },
+    {
+      "id": "git-98b7de104e-h",
+      "prompt": "Store global DBC comments on Database.comment\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q -o pythonpath=src\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q -o pythonpath=src tests/test_database.py tests/test_database_merge.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/cantools",
+        "base": "9a838b8b8074f54b34b23b551cd66173e8c755b5",
+        "commit": "98b7de104e9fe88b4b5ba2634d8fe0f2502cc9e0",
+        "test_files": [
+          "tests/test_database.py",
+          "tests/test_database_merge.py"
+        ],
+        "src_files": [
+          "docs/index.rst",
+          "src/cantools/database/__init__.py",
+          "src/cantools/database/can/database.py",
+          "src/cantools/database/can/formats/dbc/dbc_loader.py",
+          "src/cantools/database/can/formats/dbc/dbc_writer.py",
+          "src/cantools/database/can/internal_database.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-98b7de104e"
+      }
+    },
+    {
+      "id": "git-815b6a7d3d-h",
+      "prompt": "JSON output no longer escapes non-ASCII characters, new --ascii option (#777)\n\nCloses #625\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01JaHan1NhaTRAxJ9LQtSLf9\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_cli.py tests/test_cli_convert.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "d516e585433792c2bc2e99f2bc6eaa3227c462ae",
+        "commit": "815b6a7d3dcd262b9ef415482d197a2141b60427",
+        "test_files": [
+          "tests/test_cli.py",
+          "tests/test_cli_convert.py"
+        ],
+        "src_files": [
+          "docs/changelog.rst",
+          "docs/cli-reference.rst",
+          "docs/cli.rst",
+          "sqlite_utils/cli.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-815b6a7d3d"
+      }
+    },
+    {
+      "id": "git-7d43fd50e1-h",
+      "prompt": "transform() now round-trips compound foreign keys, refs #594\n\nCompound foreign keys are passed through table.transform() intact\ninstead of being degraded to per-column single foreign keys:\n\n- rename= applies to each member column of a compound key\n- drop= of any member column drops the whole constraint, matching\n  the existing single-column behavior\n- drop_foreign_keys= accepts a bare column name (drops any foreign\n  key that column participates in) or a tuple of columns (drops the\n  compound key with exactly those columns)\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_foreign_keys.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "577f3011e5bbc5a043b7e4f9d10b06da76e21bf1",
+        "commit": "7d43fd50e186c359cd0c61a6655f15f0d156da87",
+        "test_files": [
+          "tests/test_foreign_keys.py"
+        ],
+        "src_files": [
+          "docs/python-api.rst",
+          "sqlite_utils/db.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-7d43fd50e1"
+      }
+    },
+    {
+      "id": "git-f66ddcb215-h",
+      "prompt": "Transform now refuses to run inside a transaction if destructive foreign keys exist (#795)\n\n* Transform now refuses to run inside a transaction if destructive foreign keys exist\n\nCloses #794\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_014StVTWQJpFhfZJK2CYVBwv\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_transform.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "d71420065903ff54247b5062b8c6af6165b7e638",
+        "commit": "f66ddcb215e76dcbc1fa1dff4359f2ac3dc702e5",
+        "test_files": [
+          "tests/test_transform.py"
+        ],
+        "src_files": [
+          "docs/python-api.rst",
+          "sqlite_utils/db.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-f66ddcb215"
+      }
+    },
+    {
+      "id": "git-be27a96484-h",
+      "prompt": "Capture and preserve foreign key ON DELETE/ON UPDATE actions\n\nForeignKey gains on_delete and on_update fields (default \"NO ACTION\"),\npopulated from PRAGMA foreign_key_list. create_table_sql() renders the\ncorresponding clauses for both inline and compound table-level foreign\nkeys, which means table.transform() now preserves actions such as\nON DELETE CASCADE - previously they were silently stripped whenever a\ntable was transformed.\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_foreign_keys.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "b75edf4b30dd500747f6f9f5f1dcb52c03a5b442",
+        "commit": "be27a96484b69fcc062b54c384e8713a9d500d9a",
+        "test_files": [
+          "tests/test_foreign_keys.py"
+        ],
+        "src_files": [
+          "docs/python-api.rst",
+          "sqlite_utils/db.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-be27a96484"
+      }
+    },
+    {
+      "id": "git-d36639ed73-h",
+      "prompt": "Run each migration inside a transaction\n\nMigrations.apply() now wraps each migration function and its\n_sqlite_migrations tracking row in db.atomic(), so they commit\ntogether: a failing migration rolls back cleanly, is not recorded,\nand stays pending, eliminating the double-apply hazard where a\npartially-failed migration left committed side effects behind.\n\nMigrations that cannot run inside a transaction (VACUUM, journal\nmode changes, manual transaction management) can opt out by\nregistering with @migrations(transactional=False).\n\nAlso fixed the test fixtures which used db.query() for INSERT\nstatements - query() is a lazy generator, so those inserts never\nactually executed.\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01UnLnhsH25Nnv7LHhekUfPd\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_migrations.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "b17c37144eded6af1a326699e8fa732b039ff4be",
+        "commit": "d36639ed73a1e05e425dd3cfa666a389c9fa26d6",
+        "test_files": [
+          "tests/test_migrations.py"
+        ],
+        "src_files": [
+          "docs/migrations.rst",
+          "sqlite_utils/migrations.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-d36639ed73"
+      }
+    },
+    {
+      "id": "git-07b603e562-h",
+      "prompt": "Preserve duplicate column names in query results\n\nQueries returning duplicate column names - e.g. joins between tables\nsharing column names - silently lost values because rows were built\nwith dict(zip(keys, row)), where the last duplicate wins.\n\nLater occurrences are now renamed with a numeric suffix: id, id\nbecomes id, id_2 - skipping any suffix that would collide with a\nreal column in the same query.\n\nThe new utils.dedupe_keys() helper transforms the key list once per\nquery, so the per-row dict construction is unchanged and there is no\nmeasurable performance impact.\n\nApplied in Database.query() (including the PRAGMA and RETURNING\npaths), Table.rows_where(), Table.search() and the CLI's JSON output.\nCSV, TSV and table output keep the original duplicate headers.\n\nCloses #624\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_cli.py tests/test_fts.py tests/test_query.py tests/test_rows.py tests/test_utils.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "a00ed60efc3a242de38f666bc4ce1e431f86dcea",
+        "commit": "07b603e562af19f80c3d00eb59b9cf29331127ce",
+        "test_files": [
+          "tests/test_cli.py",
+          "tests/test_fts.py",
+          "tests/test_query.py",
+          "tests/test_rows.py",
+          "tests/test_utils.py"
+        ],
+        "src_files": [
+          "docs/cli.rst",
+          "docs/python-api.rst",
+          "sqlite_utils/cli.py",
+          "sqlite_utils/db.py",
+          "sqlite_utils/utils.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-07b603e562"
+      }
+    },
+    {
+      "id": "git-221774f25a-h",
+      "prompt": "Fix for table.insert(..., pk=..., ignore=True), closes #554\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_create.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "6225eba5c8daf97a5e459e9fcce2e46bcd022f50",
+        "commit": "221774f25a53c76874b28af1c2dd170c76bbd9f1",
+        "test_files": [
+          "tests/test_create.py"
+        ],
+        "src_files": [
+          "docs/changelog.rst",
+          "sqlite_utils/db.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-221774f25a"
+      }
+    },
+    {
+      "id": "git-b74b727035-h",
+      "prompt": ".transform(strict=) and sqlite-utils transform --strict/--no-strict (#788)\n\n* .transform(strict=) and sqlite-utils transform --strict/--no-strict\n\nCloses #787\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_cli.py tests/test_transform.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "dc61f75a0ba84bca00f88da374df29610e8164cb",
+        "commit": "b74b72703588863464880232e596001d958df180",
+        "test_files": [
+          "tests/test_cli.py",
+          "tests/test_transform.py"
+        ],
+        "src_files": [
+          "docs/changelog.rst",
+          "docs/cli-reference.rst",
+          "docs/cli.rst",
+          "docs/python-api.rst",
+          "sqlite_utils/cli.py",
+          "sqlite_utils/db.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-b74b727035"
+      }
+    },
+    {
+      "id": "git-d2ac3765ed-h",
+      "prompt": "sqlite-utils insert/upsert --type colunm-name type option, closes #131\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_cli_insert.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "092f0919c3c254de0801dda60e7bbf8b73818c6c",
+        "commit": "d2ac3765ed9f0516bb0cbc2508a5c3907fb6a71a",
+        "test_files": [
+          "tests/test_cli_insert.py"
+        ],
+        "src_files": [
+          "docs/changelog.rst",
+          "docs/cli-reference.rst",
+          "docs/cli.rst",
+          "sqlite_utils/cli.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-d2ac3765ed"
+      }
+    },
+    {
+      "id": "git-354938f3e6-h",
+      "prompt": "Preserve column COLLATE through transforms (#955)\n\ntable.transform() rebuilt each column from PRAGMA table_info, which does\nnot report collation, so a column declared \"name TEXT COLLATE NOCASE\"\nbecame plain \"name TEXT\" and comparisons on it turned case-sensitive.\n\nParse column collations from the existing schema with a new\nparse_column_collations() helper and pass them to create_table_sql()\nvia a private _column_collations argument. Collations follow renamed\ncolumns and are dropped with dropped columns.\n\nRefs #954\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_cli.py tests/test_create_table_parser.py tests/test_transform.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "af0d6a0c1fdd04cba37e60432bb1b93800fedc9a",
+        "commit": "354938f3e60409ebced97085b50542ba8c8ad4e8",
+        "test_files": [
+          "tests/test_cli.py",
+          "tests/test_create_table_parser.py",
+          "tests/test_transform.py"
+        ],
+        "src_files": [
+          "docs/python-api.rst",
+          "sqlite_utils/create_table_parser.py",
+          "sqlite_utils/db.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-354938f3e6"
+      }
+    },
+    {
+      "id": "git-87cf1c5a00-h",
+      "prompt": "Replace SQL prefix matching with a first-token scanner\n\nquery() and execute() classified statements using\nsql.lstrip().upper().startswith(...), which a leading SQL comment\ndefeated: db.query('/* c */ COMMIT') inside db.atomic() committed\nthe caller's transaction and masked the ValueError with a 'no such\nsavepoint' error, comment-prefixed PRAGMAs ran inside the savepoint\nguard where journal mode changes are refused, and a comment-prefixed\nBEGIN passed to db.execute() was instantly auto-committed.\n\nThe new _first_keyword() helper skips leading whitespace and -- or\n/* */ comments - the only things SQLite's tokenizer allows before\nthe first token - and returns that token for exact comparison, so\nkeyword detection now matches what SQLite itself will see.\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_atomic.py tests/test_query.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "a8e3a643f2a7ad1933eb900713f18f1650e45c1b",
+        "commit": "87cf1c5a007ff724ed803111898d9658d53e320a",
+        "test_files": [
+          "tests/test_atomic.py",
+          "tests/test_query.py"
+        ],
+        "src_files": [
+          "sqlite_utils/db.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-87cf1c5a00"
+      }
+    },
+    {
+      "id": "git-788c393a30-h",
+      "prompt": "Add db.begin(), db.commit() and db.rollback() methods\n\nManual transaction control previously required mixing raw\ndb.execute(\"begin\") strings with methods on db.conn. These thin\nwrappers give the documentation and callers a single consistent\nidiom. Docs updated to use them throughout.\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01UnLnhsH25Nnv7LHhekUfPd\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_atomic.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "6c88067ab76b9597fb1c538c53164632526a2891",
+        "commit": "788c393a30dde58257ca76fa249ee0842c17b2e3",
+        "test_files": [
+          "tests/test_atomic.py"
+        ],
+        "src_files": [
+          "docs/changelog.rst",
+          "docs/migrations.rst",
+          "docs/python-api.rst",
+          "sqlite_utils/db.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-788c393a30"
+      }
+    },
+    {
+      "id": "git-7a97d77b93-h",
+      "prompt": "Add allow_unknown_mux option to decode() and decode_message()\n\nWith allow_unknown_mux=True, a multiplexer value that isn't in the\ndatabase no longer raises DecodeError. The multiplexer and the signals\nthat don't depend on it are still returned, and the signals of the\nunknown value are left out.\n\nCloses #895\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q -o pythonpath=src\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q -o pythonpath=src tests/test_database.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/cantools",
+        "base": "a2a35a63aa82c6ce37015f4e7d8de1d8719770b2",
+        "commit": "7a97d77b934c816ede6896f481632b0076b9bce7",
+        "test_files": [
+          "tests/test_database.py"
+        ],
+        "src_files": [
+          "src/cantools/database/can/database.py",
+          "src/cantools/database/can/message.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-7a97d77b93"
+      }
+    },
+    {
+      "id": "git-a22278b431-h",
+      "prompt": "only swallow format errors while probing a database string\n\nload_string() tries each supported format in turn and remembers why every\none of them failed, so that it can report all five reasons together. Each\nattempt was wrapped in a bare `except Exception`, which also caught errors\nthat say nothing about the format: #814 reports an OSError raised by a\nlogging handler while cantools emits a warning of its own, surfacing as\n`UnsupportedDatabaseFormatError: DBC: \"[Errno 1] Incorrect function\"` on a\nfile that parses fine.\n\nEach probe now recognises what a parser raises when the content is not in\nits format. That set was established by feeding each parser every other\nformat plus junk and an empty string, and recording what came out:\ncantools' own Error, textparser.ParseError and ElementTree.ParseError, plus\nValueError and KeyError, which arxml, kcd and cdd use for a wrong root tag.\nThe last two are wider than one would like, but they are what those parsers\nraise today, and narrowing them further would change exceptions callers can\nalready see.\n\nAnything else keeps the behaviour it has today, reaching the combined\nUnsupportedDatabaseFormatError, and additionally emits a warning carrying\nthe traceback and asking for a bug report. A parser raising something\nunforeseen is then visible instead of being reported as a bad format.\n\nAuto-detection is unaffected: loading all 131 database files under tests/\nwithout an explicit format gives the same result for every one of them.\n\nSigned-off-by: George Vasiliades <1221374+Poseidonas@users.noreply.github.com>\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q -o pythonpath=src\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q -o pythonpath=src tests/test_database.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/cantools",
+        "base": "3f407d8e76487208c376ec74411fb134bdf832c9",
+        "commit": "a22278b43115e936e2366c68d91087c846d18594",
+        "test_files": [
+          "tests/test_database.py"
+        ],
+        "src_files": [
+          "src/cantools/database/__init__.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-a22278b431"
+      }
+    },
+    {
+      "id": "git-f726ea4a65-h",
+      "prompt": "transform() now works for tables referenced by views (#832)\n\nCloses #831\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_transform.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "6a456830ca33eb5edaa634a9b0febe5d71bea2be",
+        "commit": "f726ea4a65c3ce9eaff67057908ee8f2fe7f81e0",
+        "test_files": [
+          "tests/test_transform.py"
+        ],
+        "src_files": [
+          "docs/changelog.rst",
+          "docs/cli.rst",
+          "docs/python-api.rst",
+          "sqlite_utils/db.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-f726ea4a65"
+      }
+    },
+    {
+      "id": "git-5b61530965-h",
+      "prompt": "db.add_foreign_keys() no longer drops ON DELETE/ON UPDATE actions\n\nForeignKey objects passed to db.add_foreign_keys() were flattened to\nplain (table, column, other_table, other_column) tuples before being\nhanded to transform(), silently discarding their on_delete and\non_update actions. The method now carries ForeignKey objects through\nto transform() intact - tuple inputs are converted to ForeignKey\nobjects up front, which also simplifies the validation loop.\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_foreign_keys.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "2f599fc7c6aeede4e97bd91487e5de5f5e190dca",
+        "commit": "5b61530965df0d56a09e71f29cc970b4ea3e43d4",
+        "test_files": [
+          "tests/test_foreign_keys.py"
+        ],
+        "src_files": [
+          "sqlite_utils/db.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-5b61530965"
+      }
+    },
+    {
+      "id": "git-0ec0180405-h",
+      "prompt": "add_foreign_key() on_delete= and on_update= parameters, closes #530\n\ntable.add_foreign_key() now accepts on_delete= and on_update= to\ncreate foreign keys with ON DELETE/ON UPDATE actions:\n\n    table.add_foreign_key(\"author_id\", \"authors\", \"id\", on_delete=\"CASCADE\")\n\nWorks for compound foreign keys too.\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_foreign_keys.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "658185d297a307d0b9d43fd83019a5acab032f18",
+        "commit": "0ec01804055d7a09acc6c4068562c8bbb05dfdd7",
+        "test_files": [
+          "tests/test_foreign_keys.py"
+        ],
+        "src_files": [
+          "docs/changelog.rst",
+          "docs/python-api.rst",
+          "sqlite_utils/db.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-0ec0180405"
+      }
+    },
+    {
+      "id": "git-0bad21280f-h",
+      "prompt": "migrate --stop-before: validate names and fix legacy compatibility\n\nAn unknown --stop-before value previously matched nothing and every\nmigration was silently applied, including the one the user meant to\nstop before. The CLI now errors unless each value matches a known\nmigration.\n\nThe CLI also always passed stop_before as a list, but older\nduck-typed sqlite-migrate Migrations objects compare it against a\nsingle string name - so the flag was silently ignored for exactly\nthe migration files the compatibility shim exists to support. Legacy\nsets now receive a single string, with an error if multiple values\ntarget one legacy set.\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01UnLnhsH25Nnv7LHhekUfPd\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_cli_migrate.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "fd867282b3ae8ba05e60eee39471181008102c47",
+        "commit": "0bad21280fc29e42a58358a68f702cd270bb9094",
+        "test_files": [
+          "tests/test_cli_migrate.py"
+        ],
+        "src_files": [
+          "docs/migrations.rst",
+          "sqlite_utils/cli.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-0bad21280f"
+      }
+    },
+    {
+      "id": "git-30cc95c0a6-h",
+      "prompt": "migrate --list is now read-only\n\npending() and applied() no longer create the _sqlite_migrations\ntable or perform the one-way legacy schema upgrade - that now only\nhappens in apply(). The CLI --list path no longer creates the\ndatabase file when it does not exist. applied() results are now\nexplicitly ordered by insertion.\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01UnLnhsH25Nnv7LHhekUfPd\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_cli_migrate.py tests/test_migrations.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "0bad21280fc29e42a58358a68f702cd270bb9094",
+        "commit": "30cc95c0a6c4fc1947f43feb1dc9798305a1b9e8",
+        "test_files": [
+          "tests/test_cli_migrate.py",
+          "tests/test_migrations.py"
+        ],
+        "src_files": [
+          "docs/changelog.rst",
+          "docs/migrations.rst",
+          "sqlite_utils/cli.py",
+          "sqlite_utils/migrations.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-30cc95c0a6"
+      }
+    },
+    {
+      "id": "git-d516e58543-h",
+      "prompt": "Honor --no-headers for --fmt and --table output (#566) (#751)\n\nCo-authored-by: Claude Opus 4.8 (1M context) <noreply@anthropic.com>\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_cli.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "5f81752cf5e2a9a3f6ef5bff481887582b71b03f",
+        "commit": "d516e585433792c2bc2e99f2bc6eaa3227c462ae",
+        "test_files": [
+          "tests/test_cli.py"
+        ],
+        "src_files": [
+          "docs/cli-reference.rst",
+          "sqlite_utils/cli.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-d516e58543"
+      }
+    },
+    {
+      "id": "git-c16edb2dc4-h",
+      "prompt": "Better type signatures for compound foreign key columns\n\nNew ForeignKeyColumns type alias - a column name or a list/tuple of\ncolumn names - used by add_foreign_key(), add_foreign_keys() (via the\nForeignKeyTuple alias, replacing its Any slots) and the\nForeignKeyIndicator union, which it also simplifies. Tuples now\ntype-check anywhere lists are accepted.\n\nForeignKey.__post_init__ normalizes tuple columns/other_columns to\nlists so direct construction with tuples compares equal to\nintrospected foreign keys.\n\nRefs https://github.com/simonw/sqlite-utils/pull/770/changes#r3525703477\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_foreign_keys.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "42c1dd0d5feeebf295bc3c64a9a4b71544edcabf",
+        "commit": "c16edb2dc4a96490b69cdce2a5e8287ed3133924",
+        "test_files": [
+          "tests/test_foreign_keys.py"
+        ],
+        "src_files": [
+          "sqlite_utils/db.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-c16edb2dc4"
+      }
+    },
+    {
+      "id": "git-8e015d024c-h",
+      "prompt": "Compound primary keys now resolve in PRIMARY KEY declaration order\n\nPRAGMA table_info sets is_pk to the 1-based position of each column\nwithin the PRIMARY KEY, which can differ from table column order.\ntable.pks previously returned table column order, so an implicit\ncompound FOREIGN KEY ... REFERENCES other was introspected with its\nreferenced columns inverted, and transform() baked that inverted order\ninto the rewritten schema - failing with IntegrityError on valid data,\nor silently reversing the constraint with foreign keys off.\n\ntable.pks, compound foreign key guessing (create, add_foreign_key) and\ntransform() now all use declaration order, and transform() no longer\nreorders a compound PRIMARY KEY (b, a) into table column order.\n\nRefs https://github.com/simonw/sqlite-utils/issues/769#issuecomment-4900034150\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_foreign_keys.py tests/test_introspect.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "66934918c689238b19a74b2f09794002cc985094",
+        "commit": "8e015d024c34f2a5e5059e0f10fcdf41410613fe",
+        "test_files": [
+          "tests/test_foreign_keys.py",
+          "tests/test_introspect.py"
+        ],
+        "src_files": [
+          "docs/changelog.rst",
+          "sqlite_utils/db.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-8e015d024c"
+      }
+    },
+    {
+      "id": "git-f5bd18a167-h",
+      "prompt": "rows_from_file(): honour ignore_extras= and extras_key= for TSV and auto-detect (#973)\n\nThe TSV branch and the format-detection branch both recursed into the\nCSV branch without forwarding ignore_extras= or extras_key=, so the\ninner call used its defaults and raised RowError before the outer\n_extra_key_strategy() wrapper ever saw the row. Forward both arguments\nand drop the outer wrappers, which were dead code, so extras are handled\nexactly once on the shared CSV path.\n\nTests now cover explicit CSV, explicit TSV and auto-detected CSV/TSV\nwith the default, ignore_extras=True and extras_key=, plus the\nboth-options ValueError and the no-op behaviour for JSON/NL.\n\nRefs #892\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_rows_from_file.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "cfcf5d7c7c32e50585deccc6ce7f24177ad13f1e",
+        "commit": "f5bd18a167c2b58d01080235054d6f20fca4b590",
+        "test_files": [
+          "tests/test_rows_from_file.py"
+        ],
+        "src_files": [
+          "sqlite_utils/utils.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-f5bd18a167"
+      }
+    },
+    {
+      "id": "git-29ca9d27e2-h",
+      "prompt": "foreign_keys= accepts mixed ForeignKey objects, tuples and strings again\n\nresolve_foreign_keys() used all-or-nothing isinstance checks, so mixing\nForeignKey objects with tuples raised \"foreign_keys= should be a list of\ntuples\" - a regression from 3.x, where ForeignKey was a namedtuple and\npassed the tuple check. Each item is now normalized individually, which\nalso allows bare column-name strings in a mixed list.\n\nRefs https://github.com/simonw/sqlite-utils/issues/769#issuecomment-4900034150\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_foreign_keys.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "404e935b6348c57e507fba36eb06daf462257af8",
+        "commit": "29ca9d27e24be818a26fff41450664ef771a03a0",
+        "test_files": [
+          "tests/test_foreign_keys.py"
+        ],
+        "src_files": [
+          "docs/changelog.rst",
+          "sqlite_utils/db.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-29ca9d27e2"
+      }
+    },
+    {
+      "id": "git-397cdcc491-h",
+      "prompt": "Polish: clearer errors, corrected docstrings, setuptools pin\n\n- insert/upsert into a name that is actually a view now shows a\n  clean error instead of a traceback\n- db.view() on a name that is a table now says so in its error\n- Database.__getitem__ docstring documents that views are returned\n  for view names; hash_id docstring corrected (it is a column name,\n  not a boolean)\n- Registering two migrations with the same name in one set now\n  raises ValueError at registration time instead of executing both\n  and failing with IntegrityError at apply time\n- build-system requires setuptools>=77, needed for the PEP 639\n  license expression\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01UnLnhsH25Nnv7LHhekUfPd\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_cli_insert.py tests/test_create.py tests/test_migrations.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "30cc95c0a6c4fc1947f43feb1dc9798305a1b9e8",
+        "commit": "397cdcc491342825e460cb9a08ef06da7552a409",
+        "test_files": [
+          "tests/test_cli_insert.py",
+          "tests/test_create.py",
+          "tests/test_migrations.py"
+        ],
+        "src_files": [
+          "pyproject.toml",
+          "sqlite_utils/cli.py",
+          "sqlite_utils/db.py",
+          "sqlite_utils/migrations.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-397cdcc491"
+      }
+    },
+    {
+      "id": "git-b3aa3f47b7-h",
+      "prompt": "migrate --stop-before an already-applied migration is now an error\n\nThe CLI validated --stop-before names against both pending and applied\nmigrations, but Migrations.apply() only looked for the stop name among\npending ones - naming an applied migration passed validation and then\nsilently applied every migration after it, the exact outcome the option\nexists to prevent. apply() now raises ValueError before applying\nanything if a stop_before name matches an applied migration in its set;\nnames not in the set are still ignored, since unqualified CLI values are\noffered to every set. The migrate command reports it as a clean error.\n\nRefs https://github.com/simonw/sqlite-utils/issues/769#issuecomment-4900034150\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_cli_migrate.py tests/test_migrations.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "3de8507c6b7d28288d220d5627d4efe4f21b7abc",
+        "commit": "b3aa3f47b717bba2c166f11e59a35bcd2f8e6b09",
+        "test_files": [
+          "tests/test_cli_migrate.py",
+          "tests/test_migrations.py"
+        ],
+        "src_files": [
+          "docs/changelog.rst",
+          "docs/migrations.rst",
+          "sqlite_utils/cli.py",
+          "sqlite_utils/migrations.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-b3aa3f47b7"
+      }
+    },
+    {
+      "id": "git-619770bf42-h",
+      "prompt": "sqlite-utils query - to read SQL from stdin, closes #765\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_cli.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "353baf280d3765b9680a49276945a0e96bc9e238",
+        "commit": "619770bf427e47657099f1a4fdaa8777ec4c68d8",
+        "test_files": [
+          "tests/test_cli.py"
+        ],
+        "src_files": [
+          "docs/changelog.rst",
+          "docs/cli-reference.rst",
+          "docs/cli.rst",
+          "sqlite_utils/cli.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-619770bf42"
+      }
+    },
+    {
+      "id": "git-16bbfb582d-h",
+      "prompt": "add_foreign_keys() errors instead of silently dropping action changes\n\nThe existing-foreign-key dedup compared only columns and other_table, so\nrequesting an FK that already exists with different ON DELETE/ON UPDATE\nactions was a silent no-op - and with add_foreign_key() raising \"already\nexists\", there was no signal that the requested actions were dropped.\nAn exact match (including actions) is still skipped for idempotency;\na mismatch now raises AlterError pointing at table.transform().\n\nAlso validates that compound foreign keys passed as 4-tuples have the\nsame number of columns on both sides - extra other-columns were being\nsilently discarded, e.g. (\"t\", (\"a\",), \"other\", (\"a\", \"b\")) created a\nsingle-column key referencing just \"a\".\n\nRefs https://github.com/simonw/sqlite-utils/issues/769#issuecomment-4900034150\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_foreign_keys.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "a0387791e511a17eb96e0ed667da222550a00412",
+        "commit": "16bbfb582d6acf33a8c05317b64d93c85e184a5c",
+        "test_files": [
+          "tests/test_foreign_keys.py"
+        ],
+        "src_files": [
+          "docs/changelog.rst",
+          "docs/python-api.rst",
+          "sqlite_utils/db.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-16bbfb582d"
+      }
+    },
+    {
+      "id": "git-01df952e3c-h",
+      "prompt": "dbc: dump the SPN of signals\n\nA signal's spn was read from the DBC \"SPN\" attribute but never written\nback, so as_dbc_string() dropped it. Write it like GenSigStartValue:\nadd the SPN attribute definition when a signal has an SPN, and emit the\nattribute when it differs from the default or was already present.\n\nFixes #397\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q -o pythonpath=src\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q -o pythonpath=src tests/test_database.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/cantools",
+        "base": "10cf2e3bce84268f93e36c7d0ca79b54db63efa5",
+        "commit": "01df952e3ca446f40f8074a05df0c22dff9b1430",
+        "test_files": [
+          "tests/test_database.py"
+        ],
+        "src_files": [
+          "src/cantools/database/can/formats/dbc/dbc_writer.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-01df952e3c"
+      }
+    },
+    {
+      "id": "git-404e935b63-h",
+      "prompt": "ForeignKey is now a frozen dataclass, restoring hashability\n\nThe namedtuple-to-dataclass change made ForeignKey unhashable, breaking\nset(table.foreign_keys) and dict-key usage that worked in 3.x. frozen=True\nrestores immutability and hashability. Equality and hashing cover all\ncompared fields including on_delete/on_update - two foreign keys differing\nonly in their actions are different constraints.\n\nRefs https://github.com/simonw/sqlite-utils/issues/769#issuecomment-4900034150\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_foreign_keys.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "8e015d024c34f2a5e5059e0f10fcdf41410613fe",
+        "commit": "404e935b6348c57e507fba36eb06daf462257af8",
+        "test_files": [
+          "tests/test_foreign_keys.py"
+        ],
+        "src_files": [
+          "docs/changelog.rst",
+          "docs/upgrading.rst",
+          "sqlite_utils/db.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-404e935b63"
+      }
+    },
+    {
+      "id": "git-b1471b0c4f-h",
+      "prompt": "sym: use the longest Len of a multiplexed message\n\nEach section of a multiplexed SYM message can state its own Len, but\nonly the Len of the first section was read. Signals from the later\nsections were then checked against that length, so loading failed with\n\"The signal x does not fit in message y\".\n\nTake the largest Len of the first section and the sections continuing\nit. Non-multiplexed messages and sections without a Len read as before.\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q -o pythonpath=src\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q -o pythonpath=src tests/test_database.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/cantools",
+        "base": "b9c73ae4fb4d1728cc36bf6be62bdd18de877b2a",
+        "commit": "b1471b0c4fff01b9a72672dc7590f1ff171e6eca",
+        "test_files": [
+          "tests/test_database.py"
+        ],
+        "src_files": [
+          "src/cantools/database/can/formats/sym.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-b1471b0c4f"
+      }
+    },
+    {
+      "id": "git-e4935e0644-h",
+      "prompt": "transform: coerce empty strings to NULL when converting TEXT columns to numeric types (#805)\n\n* transform: coerce empty strings to NULL when converting TEXT columns to numeric types\n\nWhen a TEXT column is transformed to INTEGER, FLOAT, or REAL and a row\ncontains an empty string, the empty string is now converted to NULL during\nthe INSERT...SELECT copy, matching the expected behavior described in #488.\n\nFixes #488\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_transform.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "75ba58846206b2c1beb39836134e763bf34177aa",
+        "commit": "e4935e064407bc995f77795c025c33cef52d742e",
+        "test_files": [
+          "tests/test_transform.py"
+        ],
+        "src_files": [
+          "docs/changelog.rst",
+          "docs/cli.rst",
+          "docs/python-api.rst",
+          "sqlite_utils/db.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-e4935e0644"
+      }
+    },
+    {
+      "id": "git-3ca481a756-h",
+      "prompt": "kcd: declare senders and receivers that are not in the node list\n\nThe KCD dump looked up each sender and receiver in the node list and\nraised KeyError for a name that was not there. SYM files have no node\nlist, so converting any SYM file whose messages name a sender to KCD\nfailed, and so did a DBC file that names a sender missing from BU_.\n\nKCD refers to nodes by id, so append the missing names to the node\nlist, after the declared nodes, in the order they first appear.\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q -o pythonpath=src\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q -o pythonpath=src tests/test_database.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/cantools",
+        "base": "29bc44be34029f319dc9f31473860f11da51e59a",
+        "commit": "3ca481a756b3695999c0573055fedd588d5e8979",
+        "test_files": [
+          "tests/test_database.py"
+        ],
+        "src_files": [
+          "src/cantools/database/can/formats/kcd.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-3ca481a756"
+      }
+    },
+    {
+      "id": "git-b1420b93f6-h",
+      "prompt": "dbc: add the CAN FD definitions only where VFrameFormat is missing\n\nA DBC file that marks its CAN FD frames with \"VFrameFormat\" but has no\n\"BusType\" or \"CANFD_BRS\" attribute would otherwise gain a \"CANFD_BRS\"\ndefinition when it is dumped. Keep the BusType check as it was and add\nthe definitions for CAN FD frames only when the database has no\n\"VFrameFormat\" definition, which is the case where the frames would\nlose their frame format.\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q -o pythonpath=src\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q -o pythonpath=src tests/test_database.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/cantools",
+        "base": "eb05ffcdfdd84bdb78269584d7171654c9efa7c9",
+        "commit": "b1420b93f6fb117e12ea1dcd18d1387c3be6f1c4",
+        "test_files": [
+          "tests/test_database.py"
+        ],
+        "src_files": [
+          "src/cantools/database/can/formats/dbc/dbc_writer.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-b1420b93f6"
+      }
+    },
+    {
+      "id": "git-d12c1fecd5-h",
+      "prompt": "Fix SYM alphabetic-leading hexadecimal values in numeric contexts\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q -o pythonpath=src\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q -o pythonpath=src tests/test_database.py tests/test_sym_hex_numbers.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/cantools",
+        "base": "a768cf9682222e1fac16953ce0c21cb0f8617d35",
+        "commit": "d12c1fecd5f419c8b11d432a12ee18445ecbc829",
+        "test_files": [
+          "tests/test_database.py",
+          "tests/test_sym_hex_numbers.py"
+        ],
+        "src_files": [
+          "src/cantools/database/can/formats/sym.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-d12c1fecd5"
+      }
+    },
+    {
+      "id": "git-50938ee6f8-h",
+      "prompt": "Rename ensure_autocommit_off() to ensure_autocommit_on(), closes #705\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_wal.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "02281f77ed7bfb56ff74a2f09a00aa03298e3268",
+        "commit": "50938ee6f846ddd792921f5a0353c73134dbbeda",
+        "test_files": [
+          "tests/test_wal.py"
+        ],
+        "src_files": [
+          "docs/changelog.rst",
+          "docs/upgrading.rst",
+          "sqlite_utils/db.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-50938ee6f8"
+      }
+    },
+    {
+      "id": "git-8384d98a21-h",
+      "prompt": "kcd: capture the full text of a Notes element\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q -o pythonpath=src\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q -o pythonpath=src tests/test_database.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/cantools",
+        "base": "c1dcd3968abc66aae9558605711a6bb7c718a6b7",
+        "commit": "8384d98a21b196c9dd3bbe691e4456a0710d0549",
+        "test_files": [
+          "tests/test_database.py"
+        ],
+        "src_files": [
+          "src/cantools/database/can/formats/kcd.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-8384d98a21"
+      }
+    },
+    {
+      "id": "git-d9a0fd26e0-h",
+      "prompt": "Transaction cleanup no longer masks transaction-destroying errors\n\nA RAISE(ROLLBACK) trigger or INSERT OR ROLLBACK conflict rolls back the\nentire transaction and destroys every savepoint. The cleanup paths in\natomic() and query() then raised OperationalError (\"no such savepoint\" /\n\"cannot rollback - no transaction is active\"), masking the original\nIntegrityError - breaking user code that catches sqlite3.IntegrityError.\nCleanup now checks conn.in_transaction first: if the error already\ndestroyed the transaction there is nothing left to undo, and the\noriginal exception propagates.\n\nRefs https://github.com/simonw/sqlite-utils/issues/769#issuecomment-4900034150\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_query.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "c2a17744095553c7fcc4706cc5da1d20045a299e",
+        "commit": "d9a0fd26e09a7e1c07b7356d0cd25a22695f89c5",
+        "test_files": [
+          "tests/test_query.py"
+        ],
+        "src_files": [
+          "docs/changelog.rst",
+          "sqlite_utils/db.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-d9a0fd26e0"
+      }
+    },
+    {
+      "id": "git-1ed95e4ad2-h",
+      "prompt": "Fix pks_and_rows_where() on views\n\nThe previous compound-pk-ordering commit switched pks_and_rows_where()\nto Table-only properties, but the method is defined on Queryable and\nviews exposed it too - calling it on a View raised AttributeError.\n\nRestored Queryable-safe logic, and stopped double-quoting the\nsynthesized rowid column: SQLite turns a double-quoted identifier that\ndoes not resolve into a string literal, so on a view the generated\nselect \"rowid\" silently produced the string 'rowid' and a confusing\nKeyError, where 3.x's [rowid] quoting raised OperationalError cleanly.\n\nRefs https://github.com/simonw/sqlite-utils/issues/769#issuecomment-4900034150\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_rows.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "29ca9d27e24be818a26fff41450664ef771a03a0",
+        "commit": "1ed95e4ad2676b7f2f0725919bba9c4b051456c4",
+        "test_files": [
+          "tests/test_rows.py"
+        ],
+        "src_files": [
+          "docs/changelog.rst",
+          "sqlite_utils/db.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-1ed95e4ad2"
+      }
+    },
+    {
+      "id": "git-45af93d463-h",
+      "prompt": "db.query() now executes its SQL immediately\n\nPreviously query() was a generator function, so nothing - including\nthe SQL itself - ran until the result was first iterated. A write\nstatement passed to query() silently did nothing, and SQL errors\nsurfaced far from the call site. The SQL now executes as soon as\nquery() is called, while rows are still fetched lazily during\niteration.\n\nStatements that return no rows now raise a ValueError directing\ncallers to execute() instead. As a side effect, statements like\nINSERT ... RETURNING now work naturally with query().\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01UnLnhsH25Nnv7LHhekUfPd\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_query.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "862944bc38381ea4cb23fe050e0481c4a7495447",
+        "commit": "45af93d46314db8af0b9621462d20f0840227b42",
+        "test_files": [
+          "tests/test_query.py"
+        ],
+        "src_files": [
+          "docs/python-api.rst",
+          "sqlite_utils/db.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-45af93d463"
+      }
+    },
+    {
+      "id": "git-3de8507c6b-h",
+      "prompt": "insert(pk=, alter=True) can add the pk column from records again\n\nThe InvalidColumns check added for #732 fired before alter=True had a\nchance to add the missing pk column - a regression from 3.x, where\ninsert({\"id\": 5, \"a\": 2}, pk=\"id\", alter=True) against a table without\nan id column worked. With alter=True the check is now deferred until the\nfirst batch of record keys is known: a pk column supplied by the records\npasses, one found in neither the table nor the records still raises\nInvalidColumns before anything is inserted. An empty record iterator\nwith alter=True returns without error, matching the 3.x no-op.\n\nRefs https://github.com/simonw/sqlite-utils/issues/769#issuecomment-4900034150\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_create.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "884574685fde886863dcadb0d297960c88ba5446",
+        "commit": "3de8507c6b7d28288d220d5627d4efe4f21b7abc",
+        "test_files": [
+          "tests/test_create.py"
+        ],
+        "src_files": [
+          "docs/changelog.rst",
+          "sqlite_utils/db.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-3de8507c6b"
+      }
+    },
+    {
+      "id": "git-6225eba5c8-h",
+      "prompt": "Raise InvalidColumns on insert(pk=\"invalid\")\n\nCloses #732\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_create.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "815b6a7d3dcd262b9ef415482d197a2141b60427",
+        "commit": "6225eba5c8daf97a5e459e9fcce2e46bcd022f50",
+        "test_files": [
+          "tests/test_create.py"
+        ],
+        "src_files": [
+          "docs/changelog.rst",
+          "sqlite_utils/db.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-6225eba5c8"
+      }
+    },
+    {
+      "id": "git-8572d1e39c-h",
+      "prompt": "extract() no longer duplicates NULL-containing rows in shared lookups\n\nThe lookup-table insert relied on INSERT OR IGNORE and the unique index\nto dedupe against existing rows, but SQLite unique indexes treat NULLs\nas distinct - extracting a second table into the same lookup table\nre-inserted every NULL-containing value, growing orphan rows on each\nextract. The insert now also has an IS-based NOT EXISTS guard, matching\nhow the foreign keys themselves are resolved.\n\nRefs https://github.com/simonw/sqlite-utils/issues/769#issuecomment-4900034150\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_extract.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "16bbfb582d6acf33a8c05317b64d93c85e184a5c",
+        "commit": "8572d1e39c3c807bc0643249411fb33bd0881eb6",
+        "test_files": [
+          "tests/test_extract.py"
+        ],
+        "src_files": [
+          "docs/changelog.rst",
+          "sqlite_utils/db.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-8572d1e39c"
+      }
+    },
+    {
+      "id": "git-d1b570f917-h",
+      "prompt": "Fix crash on candump ERRORFRAME lines in logreader\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q -o pythonpath=src\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q -o pythonpath=src tests/test_logreader.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/cantools",
+        "base": "e1f765862f17a2a5233e7d9718609b7262750312",
+        "commit": "d1b570f917be0e5a8339f2ecec4798f6cba7c8f8",
+        "test_files": [
+          "tests/test_logreader.py"
+        ],
+        "src_files": [
+          "src/cantools/logreader.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-d1b570f917"
+      }
+    },
+    {
+      "id": "git-4155755d22-h",
+      "prompt": "dbc: add the CAN FD choices to a loaded VFrameFormat enum that lacks them\n\nA database loaded from a DBC with the classic CANdb++ VFrameFormat\nenumeration (StandardCAN, ExtendedCAN, reserved, J1939PG) wrote its CAN FD\nmessages without an FD frame format, so they loaded back as classic CAN.\nWhen a CAN FD message is written, extend such an enumeration to the\nindices of the default definition, which puts StandardCAN_FD and\nExtendedCAN_FD at 14 and 15 and keeps the existing indices.\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q -o pythonpath=src\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q -o pythonpath=src tests/test_database.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/cantools",
+        "base": "a82b95fc5262ce489f12617f8dfed60248f92ceb",
+        "commit": "4155755d22875d32329bef6f3e493abd1f020d7a",
+        "test_files": [
+          "tests/test_database.py"
+        ],
+        "src_files": [
+          "src/cantools/database/can/formats/dbc/dbc_writer.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-4155755d22"
+      }
+    },
+    {
+      "id": "git-96793668ed-h",
+      "prompt": "Raise TransactionError instead of RuntimeError from enable_wal/disable_wal\n\nA dedicated sqlite_utils.db.TransactionError exception is clearer\nto catch than a generic RuntimeError, and gives future\ntransaction-state guards a home.\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01UnLnhsH25Nnv7LHhekUfPd\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_wal.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "788c393a30dde58257ca76fa249ee0842c17b2e3",
+        "commit": "96793668ed89b47f5a299105d37ab55cebeb70f6",
+        "test_files": [
+          "tests/test_wal.py"
+        ],
+        "src_files": [
+          "docs/changelog.rst",
+          "docs/python-api.rst",
+          "docs/upgrading.rst",
+          "sqlite_utils/db.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-96793668ed"
+      }
+    },
+    {
+      "id": "git-7d86118168-h",
+      "prompt": "Fix failed db.execute() write leaves a phantom transaction open\n\nRefs https://github.com/simonw/sqlite-utils/issues/769#issuecomment-4900034150\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_atomic.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "f2fbcf60d8bbc95ca996fd078b42fc60831c4f6c",
+        "commit": "7d861181687e88194931c52ebfd57eb31f34c8d8",
+        "test_files": [
+          "tests/test_atomic.py"
+        ],
+        "src_files": [
+          "docs/changelog.rst",
+          "sqlite_utils/db.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-7d86118168"
+      }
+    },
+    {
+      "id": "git-840f5c01a3-h",
+      "prompt": "dbc: convert GenSigStartValue to the type of its definition\n\nThe previous commit dumps Signal.raw_initial with its own type, so the\nFLOAT fallback definition gets an integer literal for an integer start\nvalue. Convert the value like the loader does instead: int for INT, HEX\nand ENUM, otherwise float.\n\nCompared to the previous commit, only the dumps of 4 ARXML files in\ntests/files change: 19 GenSigStartValue lines are floats again, as on\nmaster.\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q -o pythonpath=src\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q -o pythonpath=src tests/test_database.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/cantools",
+        "base": "e1835d95d9c0e5fc206cff38c239be4d8580c4ae",
+        "commit": "840f5c01a3248c36eb8ec1bbda7966c3076a696d",
+        "test_files": [
+          "tests/test_database.py"
+        ],
+        "src_files": [
+          "src/cantools/database/can/formats/dbc/dbc_writer.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-840f5c01a3"
+      }
+    },
+    {
+      "id": "git-f1cdceaca9-h",
+      "prompt": "Remove the no-op -d/--detect-types flag from insert and upsert\n\nType detection has been the default for CSV/TSV data since 4.0a1,\nmaking this flag a no-op kept only for backwards compatibility.\n4.0 is the release where it can be removed - the flag now errors,\nprompting scripts to drop it. --no-detect-types is unchanged. The\ndead detect_types parameter has been removed from\ninsert_upsert_implementation.\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01UnLnhsH25Nnv7LHhekUfPd\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_cli.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "397cdcc491342825e460cb9a08ef06da7552a409",
+        "commit": "f1cdceaca9fb6e46eef12e16e06a6aad959160dc",
+        "test_files": [
+          "tests/test_cli.py"
+        ],
+        "src_files": [
+          "docs/changelog.rst",
+          "docs/cli-reference.rst",
+          "sqlite_utils/cli.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-f1cdceaca9"
+      }
+    },
+    {
+      "id": "git-e762656d06-h",
+      "prompt": "optimize() and rebuild_fts() now commit their changes\n\nBoth ran their INSERT INTO fts(fts) statements via a bare execute()\nwith no commit, leaving the connection inside an open implicit\ntransaction - the FTS operation and all subsequent writes were then\nsilently rolled back when the connection closed. Both are now\nwrapped in db.atomic(), matching delete_where() and the other\nwrite operations.\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01UnLnhsH25Nnv7LHhekUfPd\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_fts.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "45af93d46314db8af0b9621462d20f0840227b42",
+        "commit": "e762656d0687d86607c6c2acdefc086584f31d70",
+        "test_files": [
+          "tests/test_fts.py"
+        ],
+        "src_files": [
+          "sqlite_utils/db.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-e762656d06"
+      }
+    },
+    {
+      "id": "git-884574685f-h",
+      "prompt": "insert/upsert --csv no longer rewrites column types of existing tables\n\nType detection is the 4.0 default for CSV/TSV data, and the detected-type\ntransform ran even when the target table already existed - inserting a\nCSV into a table with a TEXT zip column converted the column to INTEGER,\ncorrupting values with leading zeros ('01234' became 1234) with no\nwarning. Detected types now only apply to tables the command created.\n\nRefs https://github.com/simonw/sqlite-utils/issues/769#issuecomment-4900034150\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_cli_insert.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "1ed95e4ad2676b7f2f0725919bba9c4b051456c4",
+        "commit": "884574685fde886863dcadb0d297960c88ba5446",
+        "test_files": [
+          "tests/test_cli_insert.py"
+        ],
+        "src_files": [
+          "docs/changelog.rst",
+          "docs/cli.rst",
+          "sqlite_utils/cli.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-884574685f"
+      }
+    },
+    {
+      "id": "git-3f12201d72-h",
+      "prompt": "arxml: keep integral enumeration limits integers\n\nSince text table limits are parsed with allow_float=True, a limit\nwritten as \"0.0\" becomes the float key 0.0. Encoding such a signal by\nits choice name raises \"TypeError: an integer is required\", and the\nDBC and KCD writers emit \"0.0\" values that their loaders reject.\n\nReturn an int for integral scale limits, as before allow_float, and\nkeep non-integral limits such as 4095.5 as floats.\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q -o pythonpath=src\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q -o pythonpath=src tests/test_database.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/cantools",
+        "base": "3fcf1d1f013faffad13ff9b2425388df96dd734a",
+        "commit": "3f12201d72898c7d94766233f62809b920d77e3b",
+        "test_files": [
+          "tests/test_database.py"
+        ],
+        "src_files": [
+          "src/cantools/database/can/formats/arxml/system_loader.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-3f12201d72"
+      }
+    },
+    {
+      "id": "git-e6be6267a4-h",
+      "prompt": "Use quote_identifier() in indexes/xindexes PRAGMA statements (#825)\n\nCloses #824\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_introspect.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "c5063f67b10ff194392dcbce7b64f409f866dd72",
+        "commit": "e6be6267a4eda2d35e57a50400208fe1bb66d6d3",
+        "test_files": [
+          "tests/test_introspect.py"
+        ],
+        "src_files": [
+          "sqlite_utils/db.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-e6be6267a4"
+      }
+    },
+    {
+      "id": "git-eb05ffcdfd-h",
+      "prompt": "dbc: write VFrameFormat for CAN FD frames from any source\n\nThe DBC writer added the \"VFrameFormat\" attribute definition only when\nthe database carried the DBC attribute BusType \"CAN FD\". A database\nloaded from ARXML, or created in code, has no such attribute, so\n\"cantools convert system-4.2.arxml out.dbc\" wrote its CAN FD frames\nwithout a frame format and they loaded back as classic CAN.\n\nAlso add the definition when any message is a CAN FD frame, the same\nway the writer already adds GenMsgCycleTime when a message has a cycle\ntime. Output for databases without CAN FD frames is unchanged.\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q -o pythonpath=src\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q -o pythonpath=src tests/test_database.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/cantools",
+        "base": "15be02c3644f4062ace0768c337479a7626133e7",
+        "commit": "eb05ffcdfdd84bdb78269584d7171654c9efa7c9",
+        "test_files": [
+          "tests/test_database.py"
+        ],
+        "src_files": [
+          "src/cantools/database/can/formats/dbc/dbc_writer.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-eb05ffcdfd"
+      }
+    },
+    {
+      "id": "git-8e2838bcfe-h",
+      "prompt": "dbc: overwrite a loaded VFrameFormat when the frame format changes\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q -o pythonpath=src\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q -o pythonpath=src tests/test_database.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/cantools",
+        "base": "146d2f76cfea943640f09406dbd5b15de82ce1e7",
+        "commit": "8e2838bcfea349500ec8fa8c5862608faefb6fbf",
+        "test_files": [
+          "tests/test_database.py"
+        ],
+        "src_files": [
+          "src/cantools/database/can/formats/dbc/dbc_writer.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-8e2838bcfe"
+      }
+    },
+    {
+      "id": "git-adc10df981-h",
+      "prompt": "Fix for db.query(\"; COMMIT\") bypasses the first-token scanner\n\nRefs https://github.com/simonw/sqlite-utils/issues/769#issuecomment-4900034150\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_atomic.py tests/test_query.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "7d861181687e88194931c52ebfd57eb31f34c8d8",
+        "commit": "adc10df98102c76c86c77108615792ba238a0ae3",
+        "test_files": [
+          "tests/test_atomic.py",
+          "tests/test_query.py"
+        ],
+        "src_files": [
+          "docs/changelog.rst",
+          "sqlite_utils/db.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-adc10df981"
+      }
+    },
+    {
+      "id": "git-ebafb84c93-h",
+      "prompt": "Allow sqlite-utils upsert to infer --pk from existing table\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_cli.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "aa300942bfcba0bd788951db0b9070cf291c193a",
+        "commit": "ebafb84c93bd3666e0e6acd24bfafe070f25cdee",
+        "test_files": [
+          "tests/test_cli.py"
+        ],
+        "src_files": [
+          "docs/cli-reference.rst",
+          "docs/cli.rst",
+          "sqlite_utils/cli.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-ebafb84c93"
+      }
+    },
+    {
+      "id": "git-30bfc87d75-h",
+      "prompt": "Read relative timestamps in compact candump logs\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q -o pythonpath=src\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q -o pythonpath=src tests/test_logreader.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/cantools",
+        "base": "146d2f76cfea943640f09406dbd5b15de82ce1e7",
+        "commit": "30bfc87d75a373bdee0af6b618b9d2bbfe3919db",
+        "test_files": [
+          "tests/test_logreader.py"
+        ],
+        "src_files": [
+          "src/cantools/logreader.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-30bfc87d75"
+      }
+    },
+    {
+      "id": "git-7115474256-h",
+      "prompt": "logreader: skip error frames in candump -l logs\n\ncandump -l writes an error frame as an eight digit id with\nCAN_ERR_FLAG set and prints no ERRORFRAME marker, so the log pattern\nreturned it as a data frame with a 30 bit frame id.\n\nSkip it the same way as an error frame in the other candump formats.\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q -o pythonpath=src\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q -o pythonpath=src tests/test_logreader.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/cantools",
+        "base": "e1b2d5d89d0d503379db63b8bc40a3c8fbb12bfd",
+        "commit": "71154742560a72dc0f8a6494df246a54ca55f3d9",
+        "test_files": [
+          "tests/test_logreader.py"
+        ],
+        "src_files": [
+          "src/cantools/logreader.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-7115474256"
+      }
+    },
+    {
+      "id": "git-a0387791e5-h",
+      "prompt": "ensure_autocommit_on() raises TransactionError inside a transaction\n\nAssigning conn.isolation_level commits any pending transaction as a side\neffect, so entering the context manager with a transaction open silently\ncommitted the caller's work and made a later rollback() a no-op. All\ninternal callers already ensure no transaction is open; the public API\nnow enforces it, matching enable_wal() and disable_wal().\n\nRefs https://github.com/simonw/sqlite-utils/issues/769#issuecomment-4900034150\n\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>\n\nImplement this change in the repository. After you finish, hidden tests will check it. You may run the existing tests and add your own.\nThe test suite runs with: {python} -m pytest -q\n",
+      "verifier": {
+        "type": "command",
+        "cmd": "{python} -m pytest -q tests/test_wal.py"
+      },
+      "split": "train",
+      "tags": [
+        "git",
+        "hidden-tests"
+      ],
+      "meta": {
+        "repo": "repos/sqlite-utils",
+        "base": "b3aa3f47b717bba2c166f11e59a35bcd2f8e6b09",
+        "commit": "a0387791e511a17eb96e0ed667da222550a00412",
+        "test_files": [
+          "tests/test_wal.py"
+        ],
+        "src_files": [
+          "docs/changelog.rst",
+          "sqlite_utils/db.py"
+        ],
+        "hidden_tests": true,
+        "shown_tests_id": "git-a0387791e5"
+      }
+    }
+  ]
+}
