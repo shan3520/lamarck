@@ -1,4 +1,5 @@
 # Lamarck
+[![tests](https://github.com/shan3520/lamarck/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/shan3520/lamarck/actions/workflows/tests.yml)
 
 **Find out whether a change to your AI coding agent actually makes it better.**
 
@@ -155,7 +156,7 @@ Free tiers may log prompts. Don't send private code to them.
 ```bash
 .venv/Scripts/python -m pytest -q
 ```
-151 tests, all offline. Tests never see real credentials or `.env`. The simulated world in `src/lamarck/sim.py` exercises the engine deterministically.
+151 tests, all offline. GitHub Actions runs them on Linux and Windows, with Python 3.10 and 3.14, for every pull request and every push to `main`. Tests never see real credentials or `.env`. The simulated world in `src/lamarck/sim.py` exercises the engine deterministically.
 
 ## License
 [Apache License 2.0](LICENSE). You may use, modify and distribute Lamarck, including commercially, under its terms. Copyright and research credits are in [NOTICE.md](NOTICE.md).
