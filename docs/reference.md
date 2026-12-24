@@ -38,6 +38,7 @@ Makes harder versions of git-mined tasks.
 - **How it's checked:** after the agent finishes, the real test files are written over whatever is at those paths, and then run. So the agent can neither see nor edit them.
 - **New ids:** each converted task's id ends in `-h`, so attempts saved for the shown-tests version are never replayed.
 - **Some tasks become impossible rather than hard.** Hidden tests may check names the description never mentions. Calibration sets those aside, because they are solved on no attempt.
+- **`--names`:** a middle step. The test code stays hidden, but the prompt also lists the names of the tests the commit adds or changes (for example `tests/test_upsert.py::test_upsert_empty_record_errors`), at most 40 of them. If the commit changed test data rather than single test functions, the test file names are listed instead. These tasks' ids end in `-n`.
 
 ### `lamarck validate-tasks TASKS --out FILE`
 Keeps only tasks whose tests **fail** on the base snapshot (with the new tests written in) and **pass** at the fixing commit. Prints `OK` / `DROP` and the reason for each task.

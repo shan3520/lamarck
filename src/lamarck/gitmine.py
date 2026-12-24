@@ -167,9 +167,48 @@ def validate_suite(suite: TaskSuite, max_seconds: float = 120.0, log=print, repe
 
 
 HIDDEN_SUFFIX = "-h"
+NAMED_SUFFIX = "-n"
 
 
-def hide_tests(suite: TaskSuite) -> TaskSuite:
+def _test_functions(source: str) -> dict[str, str]:
+    """Test functions in a Python test file, by pytest-style name ("test_x" or "TestC::test_x"), with a dump of
+    their syntax tree (comparing those ignores formatting and is fast on test files thousands of lines long)."""
+    import ast
+
+    try:
+        tree = ast.parse(source)
+    except SyntaxError:
+        return {}
+    found: dict[str, str] = {}
+
+    def walk(body, prefix: str) -> None:
+        for node in body:
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name.startswith("test"):
+                found[prefix + node.name] = ast.dump(node)
+            elif isinstance(node, ast.ClassDef):  # pytest also collects unittest.TestCase classes of any name
+                walk(node.body, f"{prefix}{node.name}::")
+
+    walk(tree.body, "")
+    return found
+
+
+def changed_test_names(repo: str | Path, base: str, commit: str, test_files: list[str]) -> list[str]:
+    """Names of the tests a commit adds or changes ("path::name"): the ones its fix has to make pass.
+    Only Python test files are read; a file the commit adds counts every test in it."""
+    names = []
+    for f in test_files:
+        if not f.endswith(".py"):
+            continue
+        new = _test_functions(_git(repo, "show", f"{commit}:{f}"))
+        try:
+            old = _test_functions(_git(repo, "show", f"{base}:{f}"))
+        except RuntimeError:
+            old = {}
+        names += [f"{f}::{n}" for n, src in new.items() if old.get(n) != src]
+    return names
+
+
+def hide_tests(suite: TaskSuite, names: bool = False) -> TaskSuite:
     """Harder versions of git-mined tasks: the agent gets only the change description, not the tests.
 
     With the tests shown, a strong agent solves almost every task ("make these failing tests pass" is mostly
@@ -182,7 +221,12 @@ def hide_tests(suite: TaskSuite) -> TaskSuite:
     would silently replay attempts made with the tests shown.
 
     Expect some tasks to become impossible rather than hard: hidden tests may check exact names a commit
-    message never mentions. Calibration sets those aside (solved on no attempt)."""
+    message never mentions. Calibration sets those aside (solved on no attempt).
+
+    names=True is a middle step: the test code stays hidden, but the prompt lists the names of the tests the
+    commit adds or changes. With the tests fully hidden, most failed attempts missed a detail the description
+    never states (a class name, an exact error message, exact SQL); test names sometimes carry those hints.
+    Such tasks get the suffix "-n" instead of "-h"."""
     out = []
     for t in suite.tasks:
         if t.meta.get("hidden_tests"):
@@ -199,6 +243,16 @@ def hide_tests(suite: TaskSuite) -> TaskSuite:
         prompt = (f"{message}\n\nImplement this change in the repository. After you finish, hidden tests will check it. "
                   f"You may run the existing tests and add your own.\n"
                   + (f"The test suite runs with: {run_cmd}\n" if run_cmd else ""))
-        out.append(Task(f"{t.id}{HIDDEN_SUFFIX}", prompt, dict(t.verifier), t.split, [*t.tags, "hidden-tests"],
-                        {**meta, "hidden_tests": True, "shown_tests_id": t.id}))
+        tag, suffix, extra = "hidden-tests", HIDDEN_SUFFIX, {}
+        if names:
+            listed = changed_test_names(meta["repo"], meta["base"], meta["commit"], meta["test_files"])
+            if listed:
+                more = f"- ...and {len(listed) - 40} more\n" if len(listed) > 40 else ""
+                prompt += ("The hidden tests that must pass (names only; their code is not shown):\n"
+                           + "".join(f"- {n}\n" for n in listed[:40]) + more)
+            else:  # the commit changed test data or fixtures, not single test functions
+                prompt += "The hidden tests are in: " + ", ".join(meta["test_files"]) + " (their code is not shown)\n"
+            tag, suffix, extra = "named-tests", NAMED_SUFFIX, {"shown_test_names": listed}
+        out.append(Task(f"{t.id}{suffix}", prompt, dict(t.verifier), t.split, [*t.tags, tag],
+                        {**meta, "hidden_tests": True, "shown_tests_id": t.id, **extra}))
     return TaskSuite(out)

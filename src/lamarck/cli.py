@@ -154,10 +154,11 @@ def cmd_mine_git(args) -> int:
 def cmd_hide_tests(args) -> int:
     from .gitmine import hide_tests
 
-    suite = hide_tests(TaskSuite.load(args.tasks))
+    suite = hide_tests(TaskSuite.load(args.tasks), names=args.names)
     suite.save(args.out)
-    print(f"Wrote {len(suite.tasks)} hidden-test tasks -> {args.out}. The agent sees only the change description; "
-          "the tests are written in after it finishes. Task ids end in '-h', so earlier attempts are never reused.")
+    shown = "the change description and the names of the hidden tests" if args.names else "only the change description"
+    print(f"Wrote {len(suite.tasks)} hidden-test tasks -> {args.out}. The agent sees {shown}; the test code is "
+          f"written in after it finishes. Task ids end in '{'-n' if args.names else '-h'}', so earlier attempts are never reused.")
     return 0
 
 
@@ -529,6 +530,7 @@ def main(argv: list[str] | None = None) -> int:
     h = sub.add_parser("hide-tests", help="make harder versions of git-mined tasks: the agent gets the change description, not the tests")
     h.add_argument("tasks")
     h.add_argument("--out", required=True)
+    h.add_argument("--names", action="store_true", help="also list the names of the tests the commit adds or changes (their code stays hidden)")
     h.set_defaults(fn=cmd_hide_tests)
 
     v = sub.add_parser("validate-tasks", help="keep only tasks whose tests fail before the fix and pass after it")

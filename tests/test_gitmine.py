@@ -155,6 +155,41 @@ def test_hidden_tests_are_absent_during_the_run_and_restored_for_the_check(repo,
     assert good.passed
 
 
+def test_named_tests_list_only_the_tests_a_commit_adds_or_changes(repo, tmp_path):
+    from lamarck.gitmine import changed_test_names, hide_tests
+    from lamarck.tasks import TaskSuite
+
+    r = tmp_path / "r"
+    r.mkdir()
+    git(r, "init", "-q")
+    git(r, "config", "user.email", "t@example.com")
+    git(r, "config", "user.name", "t")
+    (r / "calc.py").write_text("def add(a, b):\n    return a + b\n")
+    (r / "test_calc.py").write_text("from calc import add\n\n\ndef test_add():\n    assert add(1, 2) == 3\n\n\n"
+                                    "class TestOld:\n    def test_keep(self):\n        assert True\n\n    def test_edit(self):\n        assert 1\n")
+    git(r, "add", ".")
+    git(r, "commit", "-qm", "initial")
+    (r / "calc.py").write_text("def add(a, b):\n    return a + b\n\n\ndef mul(a, b):\n    return a * b\n")
+    (r / "test_calc.py").write_text("from calc import add, mul\n\n\ndef test_add():\n    assert add(1, 2) == 3\n\n\n"
+                                    "def test_mul_of_negatives():\n    assert mul(-2, -3) == 6\n\n\n"
+                                    "class TestOld:\n    def test_keep(self):\n        assert True\n\n    def test_edit(self):\n        assert mul(1, 1)\n")
+    git(r, "add", ".")
+    git(r, "commit", "-qm", "Add mul()")
+    rev = lambda ref: subprocess.run(["git", "-C", str(r), "rev-parse", ref], capture_output=True, text=True).stdout.strip()
+    base, commit = rev("HEAD~1"), rev("HEAD")
+    assert changed_test_names(r, base, commit, ["test_calc.py"]) == ["test_calc.py::test_mul_of_negatives", "test_calc.py::TestOld::test_edit"]
+
+    shown = mine_git_tasks(r, MineConfig(heldout_fraction=0.0))
+    named = hide_tests(TaskSuite(list(shown.tasks)), names=True).tasks[0]
+    assert named.id == shown.tasks[0].id + "-n" and "named-tests" in named.tags and named.meta["hidden_tests"]
+    assert "- test_calc.py::test_mul_of_negatives" in named.prompt and "def test_" not in named.prompt  # names, never code
+    assert "test_add" not in named.prompt  # unchanged tests aren't listed
+
+    script, _ = _hidden_task(repo)  # its test file has no test functions, so the file is named instead
+    by_file = hide_tests(TaskSuite([script]), names=True).tasks[0]
+    assert "The hidden tests are in: test_mul.py" in by_file.prompt and by_file.meta["shown_test_names"] == []
+
+
 def test_command_target_passes_extra_env_to_the_agent(repo, tmp_path):
     shown, _ = _hidden_task(repo)
     show = tmp_path / "env.py"
